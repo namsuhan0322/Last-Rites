@@ -69,6 +69,23 @@ public static class UISoundRulesTests
             T.False(UISoundRules.ShouldHover(0, 5, UISoundRules.PointerKind.Clickable, true), "누르는 중");
             T.False(UISoundRules.ShouldHover(5, 0, UISoundRules.PointerKind.Nothing, false), "빈 곳");
         });
+        // [L1] 유니티 6000.6 EntityId 의 64비트 대상 번호도 잘리지 않고 구별되는지 (결정 L1-18)
+        T.Add("E1 UI 클릭 판정(L1-18): int 범위 밖 번호의 같은 대상 → 클릭음", () =>
+        {
+            T.Equal(SoundId.UIClick, UISoundRules.ClickSound(4294967296UL, 4294967296UL, UISoundRules.PointerKind.Clickable), "int 범위 밖 같은 대상");
+        });
+        T.Add("E2 UI 클릭 판정(L1-18): 아래 32비트가 0 · 1 로 다른 두 대상 → 소리 없음", () =>
+        {
+            T.Equal(SoundId.None, UISoundRules.ClickSound(4294967296UL, 4294967297UL, UISoundRules.PointerKind.Clickable), "다른 대상");
+        });
+        T.Add("E3 UI 호버(L1-18): 아래 32비트가 같은 두 대상 → 새 대상으로 보고 호버", () =>
+        {
+            T.Equal(true, UISoundRules.ShouldHover(4294967296UL, 8589934592UL, UISoundRules.PointerKind.Clickable, false), "위 32비트만 다른 새 대상");
+        });
+        T.Add("E6 UI 클릭 판정(L1-18): 번호 0UL 은 클릭 가능이어도 없음", () =>
+        {
+            T.Equal(SoundId.None, UISoundRules.ClickSound(0UL, 0UL, UISoundRules.PointerKind.Clickable), "0 = 없음");
+        });
         T.Add("UI 슬라이더 눈금: 10칸, 끌고 있을 때 칸이 바뀌면만(코드가 값을 넣을 때는 없음)", () =>
         {
             T.Equal(0, UISoundRules.SliderStep(0f), "0");

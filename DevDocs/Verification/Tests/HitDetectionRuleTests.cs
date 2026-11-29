@@ -94,5 +94,19 @@ public static class HitDetectionRuleTests
             T.Equal(SwingHitResult.Hit, r.Register(1, 1, false), "몸통");
             T.Equal(SwingHitResult.HitWithoutForward, r.Register(10, 1, true), "약점");
         });
+        // [L1] 유니티 6000.6 EntityId 의 64비트 대상 번호: 아래 32비트가 같아도 다른 적 (결정 L1-18)
+        T.Add("E4 휘두르기(L1-18): 아래 32비트가 같은 다른 적 둘 → 둘 다 맞힘", () =>
+        {
+            var r = new SwingHitRegistry();
+            T.Equal(SwingHitResult.Hit, r.Register(4294967296UL, 4294967296UL, false), "적 1");
+            T.Equal(SwingHitResult.Hit, r.Register(8589934592UL, 8589934592UL, false), "적 2");
+        });
+        T.Add("E5 휘두르기(L1-18): 64비트 번호의 적 둘을 맞힌 뒤 첫째를 다시 → 건너뜀", () =>
+        {
+            var r = new SwingHitRegistry();
+            r.Register(4294967296UL, 4294967296UL, false);
+            r.Register(8589934592UL, 8589934592UL, false);
+            T.Equal(SwingHitResult.Skip, r.Register(4294967296UL, 4294967296UL, false), "적 1 다시");
+        });
     }
 }

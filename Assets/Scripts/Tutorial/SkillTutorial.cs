@@ -21,7 +21,7 @@ public class SkillTutorial : MonoBehaviour
     public TutorialSystem tutorialSystem;
     bool playing = false;
     bool alreadyTriggered = false;
-    public Cinemachine.CinemachineVirtualCamera playerCam;
+    public Unity.Cinemachine.CinemachineVirtualCamera playerCam; // [L1] Cinemachine 3 네임스페이스 (결정 L1-15)
     bool firstQUsed = false;
     bool stunTutorialShown = false;
     float defaultFOV;

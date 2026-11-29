@@ -16,8 +16,9 @@ public sealed class UIPointerSound
     private readonly List<RaycastResult> _hits = new List<RaycastResult>();
     private PointerEventData _pointer;
     private EventSystem _pointerOwner;
-    private int _pressed;   // 왼쪽 버튼을 누른 순간의 대상(0 = 없음)
-    private int _hover;     // 지난 프레임에 가리킨 대상
+    // [L1] 대상 번호는 EntityId 의 64비트 값이라 ulong (결정 L1-18)
+    private ulong _pressed;   // 왼쪽 버튼을 누른 순간의 대상(0 = 없음)
+    private ulong _hover;     // 지난 프레임에 가리킨 대상
 
     /// SoundPlayer.LateUpdate 에서 부름 — 버튼 onClick(EventSystem.Update) 이 끝난 뒤라 같은 프레임의 결과 소리와 함께 하나로 고른다
     public void Tick(SoundPlayer player)
@@ -26,7 +27,8 @@ public sealed class UIPointerSound
         if (es == null) { _pressed = 0; _hover = 0; return; }
 
         GameObject target = TopClickTarget(es, out var kind);
-        int id = target != null ? target.GetInstanceID() : 0;
+        // [L1] 6000.6 에서 GetInstanceID 가 오류 — EntityId 의 64비트 번호로, 0 = 없음 그대로 (결정 L1-18)
+        ulong id = target != null ? EntityId.ToULong(target.GetEntityId()) : 0UL;
         bool held = Input.GetMouseButton(0);
 
         if (Input.GetMouseButtonDown(0)) _pressed = id;

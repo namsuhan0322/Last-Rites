@@ -11,7 +11,8 @@ namespace UnityEditor.PostProcessing
         static void MenuCreatePostProcessingProfile()
         {
             var icon = EditorGUIUtility.FindTexture("ScriptableObject Icon");
-            ProjectWindowUtil.StartNameEditingIfProjectWindowExists(0, ScriptableObject.CreateInstance<DoCreatePostProcessingProfile>(), "New Post-Processing Profile.asset", icon, null);
+            // [L1] 6000.6 에서 int → EntityId 암묵 변환이 오류 — 옛 0 (없음) 자리에 EntityId.None (결정 L1-13)
+            ProjectWindowUtil.StartNameEditingIfProjectWindowExists(EntityId.None,ScriptableObject.CreateInstance<DoCreatePostProcessingProfile>(), "New Post-Processing Profile.asset", icon, null);
         }
 
         internal static PostProcessingProfile CreatePostProcessingProfileAtPath(string path)
@@ -24,9 +25,10 @@ namespace UnityEditor.PostProcessing
         }
     }
 
-    class DoCreatePostProcessingProfile : EndNameEditAction
+    // [L1] 유니티 6000.6 에서 EndNameEditAction 이 오류가 됨 (int 인스턴스 id → EntityId) — 새 AssetCreationEndAction 으로 (결정 L1-13).
+    class DoCreatePostProcessingProfile : AssetCreationEndAction
     {
-        public override void Action(int instanceId, string pathName, string resourceFile)
+        public override void Action(EntityId entityId, string pathName, string resourceFile)
         {
             PostProcessingProfile profile = PostProcessingFactory.CreatePostProcessingProfileAtPath(pathName);
             ProjectWindowUtil.ShowCreatedAsset(profile);

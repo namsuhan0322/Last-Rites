@@ -329,6 +329,9 @@ namespace LineworkLite.FreeOutline
 #endif
             private RTHandle cameraDepthRTHandle;
             
+            // [L1] 유니티 6000.4 부터 URP 가 옛 패스 함수 (OnCameraSetup · Execute) 를 없앰 — 렌더 그래프 길 (RecordRenderGraph) 만 남김.
+            //      모션 블러 패키지 (MotionBlurRenderPass) 와 같은 막기 (결정 L1-13).
+#if !UNITY_6000_4_OR_NEWER
             #pragma warning disable 618, 672
             public override void OnCameraSetup(CommandBuffer cmd, ref RenderingData renderingData)
             {
@@ -458,7 +461,8 @@ namespace LineworkLite.FreeOutline
                 CommandBufferPool.Release(clearStencilCmd);
             }
             #pragma warning restore 618, 672
-            
+#endif
+
             public void SetTarget(RTHandle depth)
             {
                 cameraDepthRTHandle = depth;
@@ -530,6 +534,8 @@ namespace LineworkLite.FreeOutline
             if (render) renderer.EnqueuePass(freeOutlinePass);
         }
         
+        // [L1] SetupRenderPasses 도 유니티 6000.4 부터 없음 — 렌더 그래프 길은 깊이 대상을 frameData 에서 받음 (결정 L1-13).
+#if !UNITY_6000_4_OR_NEWER
         #pragma warning disable 618, 672
         public override void SetupRenderPasses(ScriptableRenderer renderer, in RenderingData renderingData)
         {
@@ -539,6 +545,7 @@ namespace LineworkLite.FreeOutline
             freeOutlinePass.SetTarget(renderer.cameraDepthTargetHandle);
         }
         #pragma warning restore 618, 672
+#endif
         
         /// <summary>
         /// Clean up resources allocated to the Scriptable Renderer Feature such as materials.

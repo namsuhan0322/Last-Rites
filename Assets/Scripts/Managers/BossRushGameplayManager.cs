@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using Cinemachine;
+using Unity.Cinemachine; // [L1] Cinemachine 3 (유니티 6000.6 내장) 은 네임스페이스가 Unity.Cinemachine — 옛 CinemachineVirtualCamera 는 그대로 (결정 L1-15)
 using TMPro;
 using UnityEngine.UI;
 

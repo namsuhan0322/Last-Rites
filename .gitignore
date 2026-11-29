@@ -104,3 +104,9 @@ Assets/Scenes/LobbyScene/
 
 # 오클루전 커링 제외
 /[Aa]ssets/DownloadAssets/**/OcclusionCullingData.asset
+
+# game-pipeline L1: track DevDocs/Verification only (Mac checks)
+!/DevDocs/Verification/**/*.csproj
+/DevDocs/Verification/Generated/
+/DevDocs/Verification/**/bin/
+/DevDocs/Verification/**/obj/

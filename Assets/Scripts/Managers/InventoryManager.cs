@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class InventoryManager : SingletonMono<InventoryManager>
 {
@@ -19,13 +19,13 @@ public class InventoryManager : SingletonMono<InventoryManager>
         if (holder == null) holder = GetComponent<InventoryHolder>();
 
         holder.InitializeData(loadedData);
-        Debug.Log("[InventoryManager] ÀÎº¥Åä¸® µ¥ÀÌÅÍ ÃÊ±âÈ­ ¿Ï·á");
+        Debug.Log("[InventoryManager] ì¸ë²¤í† ë¦¬ ë°ì´í„° ì´ˆê¸°í™” ì™„ë£Œ");
     }
 
     public void AddItem(string id, int amount, bool autoSave = true)
     {
         InventorySystem.ProcessAddItem(holder.CurrentData, id, amount);
-        Debug.Log($"[Manager] {id} ¾ÆÀÌÅÛ {amount}°³ È¹µæ Ã³¸® ¿Ï·á.");
+        Debug.Log($"[Manager] {id} ì•„ì´í…œ {amount}ê°œ íšë“ ì²˜ë¦¬ ì™„ë£Œ.");
 
         if (autoSave)
         {
@@ -38,7 +38,7 @@ public class InventoryManager : SingletonMono<InventoryManager>
         if (holder != null && holder.CurrentData != null)
         {
             holder.CurrentData.currencyAmount += amount;
-            Debug.Log($"[Manager] ÀçÈ­ {amount} È¹µæ ¿Ï·á. (ÇöÀç ÃÑÇÕ: {holder.CurrentData.currencyAmount})");
+            Debug.Log($"[Manager] ì¬í™” {amount} íšë“ ì™„ë£Œ. (í˜„ì¬ ì´í•©: {holder.CurrentData.currencyAmount})");
 
             if (autoSave)
             {
@@ -47,7 +47,7 @@ public class InventoryManager : SingletonMono<InventoryManager>
         }
         else
         {
-            Debug.LogWarning("[Manager] ÀÎº¥Åä¸® µ¥ÀÌÅÍ°¡ ¾ø¾î ÀçÈ­¸¦ Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("[Manager] ì¸ë²¤í† ë¦¬ ë°ì´í„°ê°€ ì—†ì–´ ì¬í™”ë¥¼ ì¶”ê°€í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
         }
     }
 
@@ -68,7 +68,7 @@ public class InventoryManager : SingletonMono<InventoryManager>
             {
                 SaveGame();
             }
-            Debug.Log($"[InventoryManager] ¹«±â ID ÀúÀå ¿Ï·á: {weaponID}");
+            Debug.Log($"[InventoryManager] ë¬´ê¸° ID ì €ì¥ ì™„ë£Œ: {weaponID}");
         }
     }
 

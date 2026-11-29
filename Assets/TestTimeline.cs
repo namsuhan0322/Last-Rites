@@ -1,22 +1,22 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
 
 public class TestTimeline : MonoBehaviour
 {
-    #region ·¹ÆÛ·±½º
-    [Header("Å¸ÀÓ¶óÀÎ ¼³Á¤")]
+    #region ë ˆí¼ëŸ°ìŠ¤
+    [Header("íƒ€ì„ë¼ì¸ ì„¤ì •")]
     public PlayableDirector director;
 
-    [Header("Æ®¸®°Å ¼³Á¤")]
+    [Header("íŠ¸ë¦¬ê±° ì„¤ì •")]
     public string targetTag = "Player";
     public bool playOnce = true;
     private bool hasPlayed = false;
 
     #endregion
 
-    #region ÃÊ±âÈ­
+    #region ì´ˆê¸°í™”
     void Start()
     {
         if (director == null) director = GetComponent<PlayableDirector>();
@@ -24,14 +24,14 @@ public class TestTimeline : MonoBehaviour
 
     #endregion
 
-    #region ¿¬Ãâ
+    #region ì—°ì¶œ
     private void OnTriggerEnter(Collider other)
     {
         if (playOnce && hasPlayed) return;
 
         if (other.CompareTag(targetTag))
         {
-            // EventSystemManager¿Í ¿¬µ¿ÇÏ¿© ¿¬Ãâ ½ÃÀÛ
+            // EventSystemManagerì™€ ì—°ë™í•˜ì—¬ ì—°ì¶œ ì‹œì‘
             StartCoroutine(PlaySequenceRoutine());
         }
     }
@@ -44,13 +44,13 @@ public class TestTimeline : MonoBehaviour
         {
             director.Play();
 
-            // ÀÌº¥Æ® ½Ã½ºÅÛ È°¼ºÈ­
+            // ì´ë²¤íŠ¸ ì‹œìŠ¤í…œ í™œì„±í™”
             EventSystemManager.Instance?.StartEvent();
 
-            // director.durationÀº ÃÊ ´ÜÀ§ÀÇ ÀüÃ¼ ±æÀÌÀÔ´Ï´Ù.
+            // director.durationì€ ì´ˆ ë‹¨ìœ„ì˜ ì „ì²´ ê¸¸ì´ì…ë‹ˆë‹¤.
             yield return new WaitForSecondsRealtime((float)director.duration);
 
-            // ¿¬Ãâ Á¾·á ÈÄ °ÔÀÓ Àç°³
+            // ì—°ì¶œ ì¢…ë£Œ í›„ ê²Œì„ ì¬ê°œ
             EventSystemManager.Instance?.EndEvent();
         }
     }

@@ -1,19 +1,19 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [System.Serializable]
 public class GameProgressData
 {
-    [Header("ÁøÇà »óÈ²")]
-    public bool isTutorialCleared;  // Æ©Åä¸®¾ó Å¬¸®¾î ¿©ºÎ
-    public int clearedThemeLevel;   // Å¬¸®¾îÇÑ Å×¸¶ ÁøÇàµµ (0: ¾øÀ½, 1: Å×¸¶1 Å¬¸®¾î, 2: Å×¸¶2 Å¬¸®¾î...)
+    [Header("ì§„í–‰ ìƒí™©")]
+    public bool isTutorialCleared;  // íŠœí† ë¦¬ì–¼ í´ë¦¬ì–´ ì—¬ë¶€
+    public int clearedThemeLevel;   // í´ë¦¬ì–´í•œ í…Œë§ˆ ì§„í–‰ë„ (0: ì—†ìŒ, 1: í…Œë§ˆ1 í´ë¦¬ì–´, 2: í…Œë§ˆ2 í´ë¦¬ì–´...)
 
-    [Header("ºÎÈ° À§Ä¡")]
-    public bool hasSavedRespawn;    // ÇÑ ¹øÀÌ¶óµµ ¼¼ÀÌºê¸¦ Çß´ÂÁö ¿©ºÎ
+    [Header("ë¶€í™œ ìœ„ì¹˜")]
+    public bool hasSavedRespawn;    // í•œ ë²ˆì´ë¼ë„ ì„¸ì´ë¸Œë¥¼ í–ˆëŠ”ì§€ ì—¬ë¶€
     public float respawnPosX;
     public float respawnPosY;
     public float respawnPosZ;
 
-    [Header("Àåºñ »óÅÂ")]
+    [Header("ì¥ë¹„ ìƒíƒœ")]
     public int equippedWeaponID;
 
     public GameProgressData()

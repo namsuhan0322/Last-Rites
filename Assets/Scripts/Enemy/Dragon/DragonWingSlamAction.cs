@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -42,7 +42,7 @@ public partial class DragonWingSlamAction : Action
         timer = 0f;
 
         boss.StopMove();
-        boss.Idle(); // �߰�
+        boss.Idle(); // 추가
         boss.DisableAllWingHitboxes();
         boss.PlayWingSlam(moveType);
 

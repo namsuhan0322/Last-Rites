@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -27,16 +27,16 @@ public class TowerFloorButton : MonoBehaviour
             lockIcon.SetActive(!unlocked);
 
         if (floorText != null)
-            floorText.text = $"{floor}√˛";
+            floorText.text = $"{floor}Ï∏µ";
 
         if (stateText != null)
         {
             if (cleared)
-                stateText.text = "≈¨∏ÆæÓ";
+                stateText.text = "ÌÅ¥Î¶¨Ïñ¥";
             else if (unlocked)
-                stateText.text = "¿‘¿Â ∞°¥…";
+                stateText.text = "ÏûÖÏû• Í∞ÄÎä•";
             else
-                stateText.text = "¿·±Ë";
+                stateText.text = "Ïû†ÍπÄ";
         }
     }
 

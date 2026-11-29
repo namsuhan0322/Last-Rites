@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -62,7 +62,7 @@ public partial class DragonWingCrushBreathComboAction : Action
 
     protected override Status OnUpdate()
     {
-        // Ã³À½¿¡¸¸ ÇÃ·¹ÀÌ¾î À§Ä¡ ¹Ù¶óº¸±â
+        // ì²˜ìŒì—ë§Œ í”Œë ˆì´ì–´ ìœ„ì¹˜ ë°”ë¼ë³´ê¸°
         if (!faced)
         {
             Vector3 dir = targetPosition - boss.transform.position;

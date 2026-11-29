@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class GameProgressManager : SingletonMono<GameProgressManager>
 {
@@ -10,7 +10,7 @@ public class GameProgressManager : SingletonMono<GameProgressManager>
     public void InitializeData(GameProgressData data)
     {
         progressData = data ?? new GameProgressData();
-        Debug.Log("[GameProgressManager] ÁøÇàµµ µ¥ÀÌÅÍ ÃÊ±âÈ­ ¿Ï·á");
+        Debug.Log("[GameProgressManager] ì§„í–‰ë„ ë°ì´í„° ì´ˆê¸°í™” ì™„ë£Œ");
     }
 
     public void CompleteTutorial()
@@ -44,6 +44,6 @@ public class GameProgressManager : SingletonMono<GameProgressManager>
     {
         progressData.equippedWeaponID = weaponID;
         DataManager.Instance.SaveAllData();
-        Debug.Log($"[GameProgressManager] ¹«±â ID ÀúÀå ¿Ï·á: {weaponID}");
+        Debug.Log($"[GameProgressManager] ë¬´ê¸° ID ì €ì¥ ì™„ë£Œ: {weaponID}");
     }
 }

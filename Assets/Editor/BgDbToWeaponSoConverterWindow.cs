@@ -1,4 +1,4 @@
-using BansheeGz.BGDatabase;
+ï»¿using BansheeGz.BGDatabase;
 using DB_;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class BgDbToWeaponSoConverterWindow : EditorWindow
 {
-    #region ¼³Á¤ ÇÊµå
+    #region ì„¤ì • í•„ë“œ
     private string m_outputFolder = "Assets/WeaponSOs";
     private WeaponDatabaseSO m_targetDatabaseSo;
 
@@ -17,7 +17,7 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
     private bool m_verboseLog = true;
     #endregion
 
-    [MenuItem("Tools/BG DB ¡æ Create WeaponSO")]
+    [MenuItem("Tools/BG DB â†’ Create WeaponSO")]
     private static void OpenWindow()
     {
         var window = GetWindow<BgDbToWeaponSoConverterWindow>(true, "BG DB -> WeaponSO Converter");
@@ -26,13 +26,13 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
 
     private void OnGUI()
     {
-        EditorGUILayout.LabelField("BG Database ¡æ WeaponSO º¯È¯±â", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("BG Database â†’ WeaponSO ë³€í™˜ê¸°", EditorStyles.boldLabel);
         EditorGUILayout.Space();
 
-        EditorGUILayout.LabelField("Ãâ·Â Æú´õ (Assets/...)", EditorStyles.label);
+        EditorGUILayout.LabelField("ì¶œë ¥ í´ë” (Assets/...)", EditorStyles.label);
         EditorGUILayout.BeginHorizontal();
         m_outputFolder = EditorGUILayout.TextField(m_outputFolder);
-        if (GUILayout.Button("Æú´õ ¼±ÅÃ", GUILayout.Width(100)))
+        if (GUILayout.Button("í´ë” ì„ íƒ", GUILayout.Width(100)))
         {
             string select = EditorUtility.OpenFolderPanel("Select output folder", Application.dataPath, "");
             if (!string.IsNullOrEmpty(select))
@@ -40,7 +40,7 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
                 if (select.StartsWith(Application.dataPath))
                     m_outputFolder = "Assets" + select.Substring(Application.dataPath.Length);
                 else
-                    EditorUtility.DisplayDialog("¿À·ù", "¼±ÅÃÇÑ Æú´õ´Â ÇÁ·ÎÁ§Æ®ÀÇ Assets Æú´õ ³»ºÎ¿¡ ÀÖ¾î¾ß ÇÕ´Ï´Ù.", "È®ÀÎ");
+                    EditorUtility.DisplayDialog("ì˜¤ë¥˜", "ì„ íƒí•œ í´ë”ëŠ” í”„ë¡œì íŠ¸ì˜ Assets í´ë” ë‚´ë¶€ì— ìˆì–´ì•¼ í•©ë‹ˆë‹¤.", "í™•ì¸");
             }
         }
         EditorGUILayout.EndHorizontal();
@@ -49,14 +49,14 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
 
         m_targetDatabaseSo = (WeaponDatabaseSO)EditorGUILayout.ObjectField("Target WeaponDatabaseSO", m_targetDatabaseSo, typeof(WeaponDatabaseSO), false);
 
-        m_addToDatabase = EditorGUILayout.ToggleLeft("»ı¼ºµÈ SO¸¦ Database ¸®½ºÆ®¿¡ ÀÚµ¿ µî·Ï", m_addToDatabase);
-        m_overwriteExisting = EditorGUILayout.ToggleLeft("±âÁ¸ SO µ¤¾î¾²±â (ID/ÀÌ¸§ ÀÏÄ¡ ½Ã)", m_overwriteExisting);
-        m_verboseLog = EditorGUILayout.ToggleLeft("»ó¼¼ ·Î±× Ãâ·Â", m_verboseLog);
+        m_addToDatabase = EditorGUILayout.ToggleLeft("ìƒì„±ëœ SOë¥¼ Database ë¦¬ìŠ¤íŠ¸ì— ìë™ ë“±ë¡", m_addToDatabase);
+        m_overwriteExisting = EditorGUILayout.ToggleLeft("ê¸°ì¡´ SO ë®ì–´ì“°ê¸° (ID/ì´ë¦„ ì¼ì¹˜ ì‹œ)", m_overwriteExisting);
+        m_verboseLog = EditorGUILayout.ToggleLeft("ìƒì„¸ ë¡œê·¸ ì¶œë ¥", m_verboseLog);
 
         EditorGUILayout.Space();
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("º¯È¯ ½ÇÇà", GUILayout.Height(38)))
+        if (GUILayout.Button("ë³€í™˜ ì‹¤í–‰", GUILayout.Height(38)))
         {
             if (!Directory.Exists(m_outputFolder))
             {
@@ -67,14 +67,14 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
             ConvertAllBgWeaponToSo();
         }
 
-        if (GUILayout.Button("»õ DatabaseSO »ı¼º", GUILayout.Height(38), GUILayout.Width(180)))
+        if (GUILayout.Button("ìƒˆ DatabaseSO ìƒì„±", GUILayout.Height(38), GUILayout.Width(180)))
         {
             CreateNewDatabaseSo();
         }
         EditorGUILayout.EndHorizontal();
     }
 
-    #region º¯È¯ ·ÎÁ÷
+    #region ë³€í™˜ ë¡œì§
 
     private void ConvertAllBgWeaponToSo()
     {
@@ -84,13 +84,13 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
 
             if (entities.Count == 0)
             {
-                EditorUtility.DisplayDialog("¾Ë¸²", "BG Database¿¡¼­ Weapon µ¥ÀÌÅÍ¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.\nµ¥ÀÌÅÍ°¡ ºñ¾îÀÖ´ÂÁö È®ÀÎÇØÁÖ¼¼¿ä.", "È®ÀÎ");
+                EditorUtility.DisplayDialog("ì•Œë¦¼", "BG Databaseì—ì„œ Weapon ë°ì´í„°ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.\në°ì´í„°ê°€ ë¹„ì–´ìˆëŠ”ì§€ í™•ì¸í•´ì£¼ì„¸ìš”.", "í™•ì¸");
                 return;
             }
 
             if (m_addToDatabase && m_targetDatabaseSo == null)
             {
-                if (EditorUtility.DisplayDialog("DatabaseSO ¹ÌÁöÁ¤", "Target DatabaseSO°¡ ¾ø½À´Ï´Ù. »õ·Î »ı¼ºÇÏ½Ã°Ú½À´Ï±î?", "³×", "¾Æ´Ï¿ä"))
+                if (EditorUtility.DisplayDialog("DatabaseSO ë¯¸ì§€ì •", "Target DatabaseSOê°€ ì—†ìŠµë‹ˆë‹¤. ìƒˆë¡œ ìƒì„±í•˜ì‹œê² ìŠµë‹ˆê¹Œ?", "ë„¤", "ì•„ë‹ˆìš”"))
                     CreateNewDatabaseSo();
                 else
                     m_addToDatabase = false;
@@ -102,7 +102,7 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
 
             for (int i = 0; i < total; i++)
             {
-                EditorUtility.DisplayProgressBar("WeaponSO º¯È¯ Áß...", $"Ã³¸® Áß: {i + 1}/{total}", (float)i / total);
+                EditorUtility.DisplayProgressBar("WeaponSO ë³€í™˜ ì¤‘...", $"ì²˜ë¦¬ ì¤‘: {i + 1}/{total}", (float)i / total);
                 var entity = entities[i];
 
                 WeaponSO tempSo = ScriptableObject.CreateInstance<WeaponSO>();
@@ -125,7 +125,7 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
                 else if (existing != null && !m_overwriteExisting)
                 {
                     finalSo = existing;
-                    if (m_verboseLog) Debug.Log($"½ºÅµµÊ(ÀÌ¹Ì Á¸Àç): {assetPath}");
+                    if (m_verboseLog) Debug.Log($"ìŠ¤í‚µë¨(ì´ë¯¸ ì¡´ì¬): {assetPath}");
                 }
                 else
                 {
@@ -148,12 +148,12 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
             AssetDatabase.Refresh();
 
             EditorUtility.ClearProgressBar();
-            EditorUtility.DisplayDialog("¿Ï·á", $"º¯È¯ ¿Ï·á: ÃÑ {processed}°³ Ã³¸®µÊ.", "È®ÀÎ");
+            EditorUtility.DisplayDialog("ì™„ë£Œ", $"ë³€í™˜ ì™„ë£Œ: ì´ {processed}ê°œ ì²˜ë¦¬ë¨.", "í™•ì¸");
         }
         catch (Exception ex)
         {
             EditorUtility.ClearProgressBar();
-            Debug.LogError($"º¯È¯ Áß ¿À·ù ¹ß»ı: {ex}");
+            Debug.LogError($"ë³€í™˜ ì¤‘ ì˜¤ë¥˜ ë°œìƒ: {ex}");
         }
     }
 
@@ -171,7 +171,7 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
         }
         else
         {
-            Debug.LogWarning($"WeaponType ÆÄ½Ì ½ÇÆĞ ({typeStr}). ±âº»°ª(GreatSword) »ç¿ë. ID: {entity.WeaponID}");
+            Debug.LogWarning($"WeaponType íŒŒì‹± ì‹¤íŒ¨ ({typeStr}). ê¸°ë³¸ê°’(GreatSword) ì‚¬ìš©. ID: {entity.WeaponID}");
             so.weaponType = WeaponType.GreatSword;
         }
 
@@ -210,14 +210,14 @@ public class BgDbToWeaponSoConverterWindow : EditorWindow
         }
         catch (Exception ex)
         {
-            Debug.LogError($"DB Á¶È¸ ½ÇÆĞ: {ex.Message}");
+            Debug.LogError($"DB ì¡°íšŒ ì‹¤íŒ¨: {ex.Message}");
         }
         return result;
     }
 
     #endregion
 
-    #region À¯Æ¿¸®Æ¼
+    #region ìœ í‹¸ë¦¬í‹°
 
     private void AddSOsToDatabase(List<WeaponSO> newSOs)
     {

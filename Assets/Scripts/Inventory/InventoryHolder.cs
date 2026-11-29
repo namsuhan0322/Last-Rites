@@ -1,8 +1,8 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class InventoryHolder : MonoBehaviour
 {
-    // ¿ÜºÎ¿¡¼­ µ¥ÀÌÅÍ¸¦ Á÷Á¢ µ¤¾î¾²Áö ¸øÇÏµµ·Ï ÇÁ·ÎÆÛÆ¼·Î º¸È£
+    // ì™¸ë¶€ì—ì„œ ë°ì´í„°ë¥¼ ì§ì ‘ ë®ì–´ì“°ì§€ ëª»í•˜ë„ë¡ í”„ë¡œí¼í‹°ë¡œ ë³´í˜¸
     [field: SerializeField] public InventoryData CurrentData { get; private set; }
 
     public void InitializeData(InventoryData loadedData)

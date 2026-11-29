@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -14,19 +14,19 @@ public class InitialAISpawn
 public class AISpawner : MonoBehaviour
 {
 
-    [Header("µ¥ÀÌÅÍ")]
+    [Header("ë°ì´í„°")]
     [SerializeField] private AIDatabaseSO database;
 
-    [Header("ÇÁ¸®ÆÕ")]
+    [Header("í”„ë¦¬íŒ¹")]
     [SerializeField] private AIBase knightPrefab;
     [SerializeField] private AIBase healerPrefab;
     [SerializeField] private AIBase dealerPrefab;
     [SerializeField] private AIBase rangerPrefab;
 
-    [Header("ÃÊ±â ¼ÒÈ¯")]
+    [Header("ì´ˆê¸° ì†Œí™˜")]
     [SerializeField] private List<InitialAISpawn> initialSpawnList;
 
-    [Header("½ºÆù ¿É¼Ç")]
+    [Header("ìŠ¤í° ì˜µì…˜")]
     [SerializeField] private float spawnRadius = 3f;
     [SerializeField] private float minDistanceBetweenAI = 1.5f;
     [SerializeField] private LayerMask aiLayer;

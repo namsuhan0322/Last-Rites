@@ -1,14 +1,14 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class BlackSpiderBoss : Enemy
 {
-    [Header("·£´ı ±âº» °ø°İ ¼³Á¤")]
+    [Header("ëœë¤ ê¸°ë³¸ ê³µê²© ì„¤ì •")]
     public int attackPatternCount = 3;
     public float attackAnimTime = 1.0f;
     public float postAttackDelay = 1.5f;
 
-    [Header("¾ç¹ß ³»·ÁÂï±â")]
+    [Header("ì–‘ë°œ ë‚´ë ¤ì°ê¸°")]
     public GameObject stompIndicatorPrefab;
     public float doubleStompCooldown = 8f;
     public float doubleStompReadyTime = 0.8f;
@@ -18,13 +18,13 @@ public class BlackSpiderBoss : Enemy
 
     public float doubleStompRange = 5f;
 
-    [Header("2ÆäÀÌÁî ¼³Á¤")]
+    [Header("2í˜ì´ì¦ˆ ì„¤ì •")]
     public float phase2HpPercent = 0.4f;
     public float phaseRoarTime = 2.0f;
     public bool isPhase2 = false;
     private bool phase2Started = false;
 
-    [Header("Æø¹ß ½ºÅ³")]
+    [Header("í­ë°œ ìŠ¤í‚¬")]
     public GameObject explosionIndicatorPrefab;
     public float explosionReadyTime = 1.2f;
     public float explosionAnimTime = 1.5f;
@@ -32,7 +32,7 @@ public class BlackSpiderBoss : Enemy
     public float explosionRange = 6f;
     public int explosionDamage = 40;
 
-    [Header("È¸Àü ¼³Á¤")]
+    [Header("íšŒì „ ì„¤ì •")]
     public float turnSpeed = 8f;
     public float attackStartAngle = 8f;
     public float maxTurnTime = 1.0f;
@@ -99,7 +99,7 @@ public class BlackSpiderBoss : Enemy
         }
     }
 
-    //2ÆäÀÌÁö ÀÎ°¡?
+    //2í˜ì´ì§€ ì¸ê°€?
     void CheckPhase2()
     {
         if (phase2Started || isPhase2)
@@ -383,7 +383,7 @@ public class BlackSpiderBoss : Enemy
 
     public void PlayBossSpiderBombSound()
     {
-        SoundManager.Instance.PlaySound("WolfFireballExplosion"); //Æø¹ßÀ½ °ø¿ë
+        SoundManager.Instance.PlaySound("WolfFireballExplosion"); //í­ë°œìŒ ê³µìš©
     }
 
     public void PlayBossSpiderRoarSound()

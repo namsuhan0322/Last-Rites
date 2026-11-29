@@ -1,4 +1,4 @@
-// Blacksmith Enhance
+ï»¿// Blacksmith Enhance
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Enhance Data", menuName = "GameData/Blacksmith Enhance")]
@@ -8,7 +8,7 @@ public class BlacksmithEnhanceSO : ScriptableObject
     public int Success_Rate;
     public int Fall_Bonus;
 
-    [Header("°­È­ ÇÊ¿ä Àç·á & ÀçÈ­")]
+    [Header("ê°•í™” í•„ìš” ìž¬ë£Œ & ìž¬í™”")]
     public ItemDataSO Req_Mat;
     public int Req_Mat_Amt;
     public ItemDataSO Req_Cost;

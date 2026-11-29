@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
@@ -52,7 +52,7 @@ public class TowerLobbyUI : MonoBehaviour
         foreach (var item in floorItems)
             item.SetSelected(item.floor == selectedFloor);
 
-        titleText.text = $"Å¸¿ö {floor}Ãş";
+        titleText.text = $"íƒ€ì›Œ {floor}ì¸µ";
         descText.text = GetFloorDescription(floor);
 
         bool unlocked = TowerManager.Instance.IsFloorUnlocked(floor);
@@ -64,17 +64,17 @@ public class TowerLobbyUI : MonoBehaviour
         switch (floor)
         {
             case 1:
-                return "ÀÚ¿øÀ» ¾ò±â À§ÇÑ Å¸¿öÀÇ Ã¹ ¹øÂ° ÃşÀÔ´Ï´Ù.";
+                return "ìì›ì„ ì–»ê¸° ìœ„í•œ íƒ€ì›Œì˜ ì²« ë²ˆì§¸ ì¸µì…ë‹ˆë‹¤.";
             case 2:
-                return "ÀÚ¿øÀ» ¾ò±â À§ÇÑ Å¸¿öÀÇ µÎ ¹øÂ° ÃşÀÔ´Ï´Ù.";
+                return "ìì›ì„ ì–»ê¸° ìœ„í•œ íƒ€ì›Œì˜ ë‘ ë²ˆì§¸ ì¸µì…ë‹ˆë‹¤.";
             case 3:
-                return "ÀÚ¿øÀ» ¾ò±â À§ÇÑ Å¸¿öÀÇ ¼¼ ¹øÂ° ÃşÀÔ´Ï´Ù.";
+                return "ìì›ì„ ì–»ê¸° ìœ„í•œ íƒ€ì›Œì˜ ì„¸ ë²ˆì§¸ ì¸µì…ë‹ˆë‹¤.";
             case 4:
-                return "ÀÚ¿øÀ» ¾ò±â À§ÇÑ Å¸¿öÀÇ ³× ¹øÂ° ÃşÀÔ´Ï´Ù.";
+                return "ìì›ì„ ì–»ê¸° ìœ„í•œ íƒ€ì›Œì˜ ë„¤ ë²ˆì§¸ ì¸µì…ë‹ˆë‹¤.";
             case 5:
-                return "ÇöÀç °³¹æµÈ ¸¶Áö¸· Å¸¿ö ÃşÀÔ´Ï´Ù.";
+                return "í˜„ì¬ ê°œë°©ëœ ë§ˆì§€ë§‰ íƒ€ì›Œ ì¸µì…ë‹ˆë‹¤.";
             default:
-                return "Å¸¿ö¿¡ µµÀüÇÕ´Ï´Ù.";
+                return "íƒ€ì›Œì— ë„ì „í•©ë‹ˆë‹¤.";
         }
     }
 

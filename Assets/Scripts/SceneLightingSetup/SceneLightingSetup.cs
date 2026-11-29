@@ -1,22 +1,22 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class SceneLightingSetup : MonoBehaviour
 {
-    #region ·¹ÆÛ·±½º
-    [Header("ÇØ´ç ¾À skybox")]
+    #region ë ˆí¼ëŸ°ìŠ¤
+    [Header("í•´ë‹¹ ì”¬ skybox")]
     public Material sceneSkybox;
 
     #endregion
 
-    #region ÃÊ±âÈ­
+    #region ì´ˆê¸°í™”
     void Start()
     {
         if (SkyboxManager.Instance != null)
             SkyboxManager.Instance.SetSkybox(sceneSkybox);
         else
         {
-            // ÀÌ µğ¹ö±×°¡ ¶°µµ ¹«½ÃÇÏ¼¼¿ä. ´Ü¼øÈ÷ SkyboxManager°¡ ¾À¿¡ ¾ø¾î¼­ ¶ß´Â ¿¡·¯¹®±¸ÀÔ´Ï´Ù.
-            Debug.LogError("SkyboxManager°¡ ¾À¿¡ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù! Ã¹ ¾À¿¡ SkyboxManager¸¦ ¹èÄ¡Çß´ÂÁö È®ÀÎÇÏ¼¼¿ä.");
+            // ì´ ë””ë²„ê·¸ê°€ ë– ë„ ë¬´ì‹œí•˜ì„¸ìš”. ë‹¨ìˆœíˆ SkyboxManagerê°€ ì”¬ì— ì—†ì–´ì„œ ëœ¨ëŠ” ì—ëŸ¬ë¬¸êµ¬ì…ë‹ˆë‹¤.
+            Debug.LogError("SkyboxManagerê°€ ì”¬ì— ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤! ì²« ì”¬ì— SkyboxManagerë¥¼ ë°°ì¹˜í–ˆëŠ”ì§€ í™•ì¸í•˜ì„¸ìš”.");
 
             RenderSettings.skybox = sceneSkybox;
             DynamicGI.UpdateEnvironment();

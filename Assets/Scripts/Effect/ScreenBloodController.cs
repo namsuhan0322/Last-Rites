@@ -1,8 +1,8 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class ScreenBloodController : MonoBehaviour
 {
-    [Header("½ÉÀå ¹Úµ¿ ¼¼ÆÃ (ºó»ç »óÅÂ)")]
+    [Header("ì‹¬ì¥ ë°•ë™ ì„¸íŒ… (ë¹ˆì‚¬ ìƒíƒœ)")]
     public float heartbeatInterval = 2.0f;
 
     private ParticleSystem _particleSystem;

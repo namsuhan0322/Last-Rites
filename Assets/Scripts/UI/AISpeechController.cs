@@ -1,9 +1,9 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class AISpeechController : MonoBehaviour   // ÀÌ°Ç ±×³É ÅØ½ºÆ® Ã¤ÆÃ¿ë ½ºÅ©¸³Æ® ÇÔ¼ö
+public class AISpeechController : MonoBehaviour   // ì´ê±´ ê·¸ëƒ¥ í…ìŠ¤íŠ¸ ì±„íŒ…ìš© ìŠ¤í¬ë¦½íŠ¸ í•¨ìˆ˜
 {
     [Header("Speech")]
     [SerializeField] GameObject speechBubblePrefab;
@@ -27,7 +27,7 @@ public class AISpeechController : MonoBehaviour   // ÀÌ°Ç ±×³É ÅØ½ºÆ® Ã¤ÆÃ¿ë ½ºÅ
         tmp = currentBubble.GetComponentInChildren<TextMeshPro>();
     }
 
-    // ¿ÜºÎ È£Ãâ
+    // ì™¸ë¶€ í˜¸ì¶œ
     public void Speak(string message, float duration)
     {
         EnsureBubble();

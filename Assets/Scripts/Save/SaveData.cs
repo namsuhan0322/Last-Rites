@@ -1,34 +1,34 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [System.Serializable]
 public class SaveData
 {
-    // --- ±×·¡ÇÈ ¼³Á¤ ---
-    [Tooltip("ÇØ»óµµ (0: 4K, 1: QHD, 2: FHD, 3: HD)")]
+    // --- ê·¸ë˜í”½ ì„¤ì • ---
+    [Tooltip("í•´ìƒë„ (0: 4K, 1: QHD, 2: FHD, 3: HD)")]
     public int resolutionIndex;
-    [Tooltip("ÇÁ·¹ÀÓ (0: 60, 1: 120...)")]
+    [Tooltip("í”„ë ˆì„ (0: 60, 1: 120...)")]
     public int frameRateIndex;
-    [Tooltip("È­¸é ¸ğµå (0: ÀüÃ¼, 1: Å×µÎ¸®¾øÀ½...)")]
+    [Tooltip("í™”ë©´ ëª¨ë“œ (0: ì „ì²´, 1: í…Œë‘ë¦¬ì—†ìŒ...)")]
     public int displayModeIndex;
-    [Tooltip("¸ğ¼Çºí·¯ (0: ON, 1: OFF)")]
+    [Tooltip("ëª¨ì…˜ë¸”ëŸ¬ (0: ON, 1: OFF)")]
     public int motionBlurIndex;
 
-    // --- ½½¶óÀÌ´õ ¼³Á¤ ---
+    // --- ìŠ¬ë¼ì´ë” ì„¤ì • ---
     public float brightness;
     public float contrast;
 
-    // --- »ç¿îµå ¼³Á¤ ---
+    // --- ì‚¬ìš´ë“œ ì„¤ì • ---
     public int masterVolume;
     public int bgmVolume;
     public int sfxVolume;
 
-    // »ı¼ºÀÚ (ÃÊ±âÈ­ ½Ã ±âº»°ª ¼³Á¤)
+    // ìƒì„±ì (ì´ˆê¸°í™” ì‹œ ê¸°ë³¸ê°’ ì„¤ì •)
     public SaveData()
     {
-        resolutionIndex = -1;   // °¢ PCÀÇ ¸ğ´ÏÅÍ ÇØ»óµµ¿¡ µû¶ó µğÆúÆ® °ªÀÌ ´Ş¶óÁü
-        frameRateIndex = 0;     // 60FPS ±âº»
-        displayModeIndex = 0;   // ÀüÃ¼È­¸é ±âº»
-        motionBlurIndex = 0;    // ON ±âº»
+        resolutionIndex = -1;   // ê° PCì˜ ëª¨ë‹ˆí„° í•´ìƒë„ì— ë”°ë¼ ë””í´íŠ¸ ê°’ì´ ë‹¬ë¼ì§
+        frameRateIndex = 0;     // 60FPS ê¸°ë³¸
+        displayModeIndex = 0;   // ì „ì²´í™”ë©´ ê¸°ë³¸
+        motionBlurIndex = 0;    // ON ê¸°ë³¸
 
         brightness = 0.0f;
         contrast = 0.0f;

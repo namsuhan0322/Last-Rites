@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -27,29 +27,29 @@ public partial class DragonWingComboAction : Action
 
         if (boss == null)
         {
-            Debug.Log("[WingCombo] ½ÇÆÐ: boss ¾øÀ½");
+            Debug.Log("[WingCombo] ì‹¤íŒ¨: boss ì—†ìŒ");
             return Status.Failure;
         }
 
         if (!boss.HasPlayerInRange())
         {
-            Debug.Log("[WingCombo] ½ÇÆÐ: ÇÃ·¹ÀÌ¾î °¨Áö ¾ÈµÊ");
+            Debug.Log("[WingCombo] ì‹¤íŒ¨: í”Œë ˆì´ì–´ ê°ì§€ ì•ˆë¨");
             return Status.Failure;
         }
 
         if (!boss.CanUseAnyAttack())
         {
-            Debug.Log("[WingCombo] ½ÇÆÐ: °øÅë ÇöÅ¸ Áß");
+            Debug.Log("[WingCombo] ì‹¤íŒ¨: ê³µí†µ í˜„íƒ€ ì¤‘");
             return Status.Failure;
         }
 
         if (!boss.CanWingCombo())
         {
-            Debug.Log("[WingCombo] ½ÇÆÐ: WingCombo ÄðÅ¸ÀÓ Áß");
+            Debug.Log("[WingCombo] ì‹¤íŒ¨: WingCombo ì¿¨íƒ€ìž„ ì¤‘");
             return Status.Failure;
         }
 
-        Debug.Log("[WingCombo] ½ÇÇà ¼º°ø");
+        Debug.Log("[WingCombo] ì‹¤í–‰ ì„±ê³µ");
 
         timer = 0f;
         playedLeft = false;
@@ -66,21 +66,21 @@ public partial class DragonWingComboAction : Action
 
         if (!playedLeft)
         {
-            Debug.Log("[WingCombo] ¿ÞÂÊ ³¯°³ °ø°Ý ½ÇÇà");
+            Debug.Log("[WingCombo] ì™¼ìª½ ë‚ ê°œ ê³µê²© ì‹¤í–‰");
             playedLeft = true;
             boss.PlayLeftWingSlam();
         }
 
         if (!playedRight && timer >= boss.rightWingStartDelay)
         {
-            Debug.Log("[WingCombo] ¿À¸¥ÂÊ ³¯°³ °ø°Ý ½ÇÇà");
+            Debug.Log("[WingCombo] ì˜¤ë¥¸ìª½ ë‚ ê°œ ê³µê²© ì‹¤í–‰");
             playedRight = true;
             boss.PlayRightWingSlam();
         }
 
         if (timer >= boss.wingComboDuration)
         {
-            Debug.Log("[WingCombo] Á¾·á");
+            Debug.Log("[WingCombo] ì¢…ë£Œ");
             boss.DisableAllWingHitboxes();
 
             boss.StartWingComboCooldown();

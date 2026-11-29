@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections.Generic;
 
 [System.Serializable]
@@ -52,10 +52,10 @@ public class SceneConfig : SingletonMono<SceneConfig>
             GameManager.Instance.ChangeGameState(targetState);
         }
 
-        Debug.Log($"¾À '{sceneName}' -> »óÅÂ: {targetState}");
+        Debug.Log($"ì”¬ '{sceneName}' -> ìƒíƒœ: {targetState}");
     }
 
-    // ·±Å¸ÀÓ¿¡¼­ ¾À »óÅÂ º¯°æ
+    // ëŸ°íƒ€ì„ì—ì„œ ì”¬ ìƒíƒœ ë³€ê²½
     public void SetSceneState(string sceneName, GameState state)
     {
         sceneStates[sceneName] = state;

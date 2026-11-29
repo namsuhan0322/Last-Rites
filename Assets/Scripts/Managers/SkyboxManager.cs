@@ -1,40 +1,40 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class SkyboxManager : SingletonMono<SkyboxManager>
 {
-    #region ·¹ÆÛ·±½º
+    #region ë ˆí¼ëŸ°ìŠ¤
     protected override bool DontDestroy => true;
 
     private Material currentSkybox;
 
     #endregion
 
-    #region ÃÊ±âÈ­
+    #region ì´ˆê¸°í™”
     protected override void Awake()
     {
         base.Awake();
 
-        // ÀÌ¹Ì Instance°¡ Á¸ÀçÇÏ¿© ÀÌ °´Ã¼°¡ ÆÄ±«µÉ ¿î¸íÀÌ¶ó¸é ÃÊ±âÈ­¸¦ ¼öÇàÇÏÁö ¾ÊÀ½
+        // ì´ë¯¸ Instanceê°€ ì¡´ì¬í•˜ì—¬ ì´ ê°ì²´ê°€ íŒŒê´´ë  ìš´ëª…ì´ë¼ë©´ ì´ˆê¸°í™”ë¥¼ ìˆ˜í–‰í•˜ì§€ ì•ŠìŒ
         if (Instance != this) return;
 
-        // ÃÊ±â ½ºÄ«ÀÌ¹Ú½º ¼³Á¤
+        // ì´ˆê¸° ìŠ¤ì¹´ì´ë°•ìŠ¤ ì„¤ì •
         currentSkybox = RenderSettings.skybox;
     }
 
     #endregion
 
-    #region Skybox ±³Ã¼
-    // »õ·Î¿î ½ºÄ«ÀÌ¹Ú½º¸¦ Áï½Ã Àû¿ëÇÏ°í È¯°æ±¤À» ¾÷µ¥ÀÌÆ®ÇÕ´Ï´Ù.
+    #region Skybox êµì²´
+    // ìƒˆë¡œìš´ ìŠ¤ì¹´ì´ë°•ìŠ¤ë¥¼ ì¦‰ì‹œ ì ìš©í•˜ê³  í™˜ê²½ê´‘ì„ ì—…ë°ì´íŠ¸í•©ë‹ˆë‹¤.
     public void SetSkybox(Material newSkybox)
     {
-        // nullÀÌ ¾Æ´Ï°í, ÇöÀç ½ºÄ«ÀÌ¹Ú½º¿Í ´Ù¸¥ °æ¿ì¿¡¸¸ º¯°æ
+        // nullì´ ì•„ë‹ˆê³ , í˜„ì¬ ìŠ¤ì¹´ì´ë°•ìŠ¤ì™€ ë‹¤ë¥¸ ê²½ìš°ì—ë§Œ ë³€ê²½
         if (newSkybox != null && newSkybox != currentSkybox)
         {
             currentSkybox = newSkybox;
             RenderSettings.skybox = currentSkybox;
 
-            // ½ºÄ«ÀÌ¹Ú½º º¯°æ ÈÄ È¯°æ±¤(Ambient Light)À» °­Á¦·Î ¾÷µ¥ÀÌÆ®ÇÕ´Ï´Ù.
-            // ÀÌ°ÍÀ» ÇÏÁö ¾ÊÀ¸¸é ½ºÄ«ÀÌ¹Ú½º¸¸ ¹Ù²î°í Á¶¸íÀº ¾îµÓ°Ô À¯ÁöµÉ ¼ö ÀÖ½À´Ï´Ù.
+            // ìŠ¤ì¹´ì´ë°•ìŠ¤ ë³€ê²½ í›„ í™˜ê²½ê´‘(Ambient Light)ì„ ê°•ì œë¡œ ì—…ë°ì´íŠ¸í•©ë‹ˆë‹¤.
+            // ì´ê²ƒì„ í•˜ì§€ ì•Šìœ¼ë©´ ìŠ¤ì¹´ì´ë°•ìŠ¤ë§Œ ë°”ë€Œê³  ì¡°ëª…ì€ ì–´ë‘¡ê²Œ ìœ ì§€ë  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
             DynamicGI.UpdateEnvironment();
 
             Debug.Log($"Skybox changed to: {newSkybox.name}");

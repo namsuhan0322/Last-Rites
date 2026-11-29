@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -23,7 +23,7 @@ public partial class DragonFacePlayerAction : Action
         if (boss == null)
             return Status.Failure;
 
-        // ÇÃ·¹ÀÌ¾î°¡ °¨Áö/¶ô¿ÂµÇÁö ¾ÊÀ¸¸é ½ÇÆĞ
+        // í”Œë ˆì´ì–´ê°€ ê°ì§€/ë½ì˜¨ë˜ì§€ ì•Šìœ¼ë©´ ì‹¤íŒ¨
         if (!boss.HasPlayerInRange())
             return Status.Failure;
 
@@ -37,11 +37,11 @@ public partial class DragonFacePlayerAction : Action
         if (boss == null)
             return Status.Failure;
 
-        // ¶ô¿ÂÀÌ ¿ÏÀüÈ÷ ²÷°åÀ» ¶§¸¸ ½ÇÆĞ
+        // ë½ì˜¨ì´ ì™„ì „íˆ ëŠê²¼ì„ ë•Œë§Œ ì‹¤íŒ¨
         if (!boss.HasLockedTarget())
             return Status.Failure;
 
-        // ÄğÅ¸ÀÓ ÁßÀÌ¸é Patrol·Î ºüÁöÁö ¸»°í ÀüÅõ Idle·Î ´ë±â
+        // ì¿¨íƒ€ì„ ì¤‘ì´ë©´ Patrolë¡œ ë¹ ì§€ì§€ ë§ê³  ì „íˆ¬ Idleë¡œ ëŒ€ê¸°
         if (!boss.CanFacePlayer())
         {
             boss.Idle();

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class KeyOptionItem : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
@@ -19,20 +19,20 @@ public class KeyOptionItem : MonoBehaviour, IPointerEnterHandler, IPointerClickH
         SetSelectedState(false);
     }
 
-    // ¼±ÅÃ »óÅÂ º¯°æ
+    // ì„ íƒ ìƒíƒœ ë³€ê²½
     public void SetSelectedState(bool isSelected)
     {
         if (selectBg != null) selectBg.SetActive(isSelected);
         if (noSelectBg != null) noSelectBg.SetActive(!isSelected);
     }
 
-    // ¸¶¿ì½º ¿Ã·ÈÀ» ¶§
+    // ë§ˆìš°ìŠ¤ ì˜¬ë ¸ì„ ë•Œ
     public void OnPointerEnter(PointerEventData eventData)
     {
         onSelected?.Invoke(this);
     }
 
-    // Å¬¸¯ÇßÀ» ¶§
+    // í´ë¦­í–ˆì„ ë•Œ
     public void OnPointerClick(PointerEventData eventData)
     {
         onSelected?.Invoke(this);

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
@@ -60,7 +60,7 @@ public partial class DragonWingSlamBiteSideBreathComboAction : Action
     {
         timer += Time.deltaTime;
 
-        // 1. Ã¹ ¹øÂ° WingSlam
+        // 1. ì²« ë²ˆì§¸ WingSlam
         if (!playedFirstWing)
         {
             playedFirstWing = true;
@@ -71,7 +71,7 @@ public partial class DragonWingSlamBiteSideBreathComboAction : Action
                 boss.PlayRightWingSlam();
         }
 
-        // 2. µÎ ¹øÂ° WingSlam
+        // 2. ë‘ ë²ˆì§¸ WingSlam
         if (!playedSecondWing && timer >= boss.secondWingSlamDelay)
         {
             playedSecondWing = true;
@@ -82,7 +82,7 @@ public partial class DragonWingSlamBiteSideBreathComboAction : Action
                 boss.PlayLeftWingSlam();
         }
 
-        // 3. Bite ÁØºñ ½ÃÀÛ
+        // 3. Bite ì¤€ë¹„ ì‹œìž‘
         if (!startedFace && timer >= boss.biteAfterWingDelay)
         {
             Transform target = boss.GetLockedTarget();
@@ -96,7 +96,7 @@ public partial class DragonWingSlamBiteSideBreathComboAction : Action
             boss.StopMove();
         }
 
-        // 4. Bite Á÷Àü¿¡ ÇÃ·¹ÀÌ¾î ¹Ù¶óº¸±â
+        // 4. Bite ì§ì „ì— í”Œë ˆì´ì–´ ë°”ë¼ë³´ê¸°
         if (startedFace && !faced)
         {
             Vector3 dir = biteTargetPosition - boss.transform.position;
@@ -138,7 +138,7 @@ public partial class DragonWingSlamBiteSideBreathComboAction : Action
             return Status.Running;
         }
 
-        // 5. Bite ½ÇÇà
+        // 5. Bite ì‹¤í–‰
         if (faced && !playedBite)
         {
             playedBite = true;
@@ -155,7 +155,7 @@ public partial class DragonWingSlamBiteSideBreathComboAction : Action
             boss.PlaySideBreath();
         }
 
-        // 6. ÀüÃ¼ Á¾·á
+        // 6. ì „ì²´ ì¢…ë£Œ
         if (timer >= boss.wingSlamBiteSideBreathComboDuration)
         {
             boss.DisableAllWingHitboxes();

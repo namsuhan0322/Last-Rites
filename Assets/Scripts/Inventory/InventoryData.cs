@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 
 [System.Serializable]
 public class InventoryData
 {
-    public int currencyAmount = 0; // ¸ÁÀÚÀÇ À¯¹°
+    public int currencyAmount = 0; // ë§ìì˜ ìœ ë¬¼
     public int equippedWeaponID = 1;
     public string equippedAISoulID = "AI_001";
     public string equippedAttributeID = "";

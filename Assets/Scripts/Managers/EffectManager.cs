@@ -1,25 +1,25 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class EffectManager : SingletonMono<EffectManager>
 {
-    #region Å¬·¡½º
-    // °³º° ÀÌÆåÆ® ¼³Á¤ Á¤º¸
+    #region í´ë˜ìŠ¤
+    // ê°œë³„ ì´í™íŠ¸ ì„¤ì • ì •ë³´
     [System.Serializable]
     public class Effect
     {
-        public string _name;                // ÀÌÆåÆ® ÀÌ¸§ (½Äº°¿ë)
-        public GameObject _effectPrefab;    // ÀÌÆåÆ® ÇÁ¸®ÆÕ
-        public int _initialPoolSize = 5;    // ÃÊ±â Ç® Å©±â
+        public string _name;                // ì´í™íŠ¸ ì´ë¦„ (ì‹ë³„ìš©)
+        public GameObject _effectPrefab;    // ì´í™íŠ¸ í”„ë¦¬íŒ¹
+        public int _initialPoolSize = 5;    // ì´ˆê¸° í’€ í¬ê¸°
     }
 
-    // Ç®¿¡ ´ëÇÑ ·±Å¸ÀÓ µ¥ÀÌÅÍ
+    // í’€ì— ëŒ€í•œ ëŸ°íƒ€ì„ ë°ì´í„°
     public class EffectPoolData
     {
-        public Queue<GameObject> poolQueue; // ´ë±â ÁßÀÎ ÀÌÆåÆ® ¿ÀºêÁ§Æ®
-        public int currentSize;             // ÇöÀç Ç®¿¡ »ı¼ºµÈ ÀüÃ¼ °³¼ö
+        public Queue<GameObject> poolQueue; // ëŒ€ê¸° ì¤‘ì¸ ì´í™íŠ¸ ì˜¤ë¸Œì íŠ¸
+        public int currentSize;             // í˜„ì¬ í’€ì— ìƒì„±ëœ ì „ì²´ ê°œìˆ˜
 
         public EffectPoolData(int initial)
         {
@@ -30,16 +30,16 @@ public class EffectManager : SingletonMono<EffectManager>
 
     #endregion
 
-    #region ·¹ÆÛ·±½º
+    #region ë ˆí¼ëŸ°ìŠ¤
     protected override bool DontDestroy => true;
 
     [Header("References")]
-    public Effect[] effects; // ÀÎ½ºÆåÅÍ¿¡¼­ ¼³Á¤µÈ ÀÌÆåÆ® ¸ñ·Ï
-    private Dictionary<string, EffectPoolData> _effectPools; // ÀÌÆåÆ® ÀÌ¸§ ¡æ Ç® Á¤º¸ ¸ÅÇÎ
+    public Effect[] effects; // ì¸ìŠ¤í™í„°ì—ì„œ ì„¤ì •ëœ ì´í™íŠ¸ ëª©ë¡
+    private Dictionary<string, EffectPoolData> _effectPools; // ì´í™íŠ¸ ì´ë¦„ â†’ í’€ ì •ë³´ ë§¤í•‘
 
     #endregion
 
-    #region ÃÊ±âÈ­
+    #region ì´ˆê¸°í™”
     protected override void Awake()
     {
         base.Awake();
@@ -50,8 +50,8 @@ public class EffectManager : SingletonMono<EffectManager>
 
     #endregion
 
-    #region ÀÌÆåÆ®
-    // ¸ğµç ÀÌÆåÆ® Ç®À» ÃÊ±âÈ­
+    #region ì´í™íŠ¸
+    // ëª¨ë“  ì´í™íŠ¸ í’€ì„ ì´ˆê¸°í™”
     private void InitializeEffectPools()
     {
         _effectPools = new Dictionary<string, EffectPoolData>();
@@ -60,7 +60,7 @@ public class EffectManager : SingletonMono<EffectManager>
         {
             var poolData = new EffectPoolData(effect._initialPoolSize);
 
-            // ÃÊ±â Ç® Å©±â¸¸Å­ »ı¼º ÈÄ ºñÈ°¼ºÈ­
+            // ì´ˆê¸° í’€ í¬ê¸°ë§Œí¼ ìƒì„± í›„ ë¹„í™œì„±í™”
             for (int i = 0; i < effect._initialPoolSize; i++)
             {
                 GameObject obj = CreateNewInstance(effect._effectPrefab, effect._name);
@@ -71,7 +71,7 @@ public class EffectManager : SingletonMono<EffectManager>
         }
     }
 
-    // ÀÌÆåÆ® ÀÎ½ºÅÏ½º¸¦ »ı¼ºÇÏ°í ºñÈ°¼ºÈ­µÈ »óÅÂ·Î ¹İÈ¯
+    // ì´í™íŠ¸ ì¸ìŠ¤í„´ìŠ¤ë¥¼ ìƒì„±í•˜ê³  ë¹„í™œì„±í™”ëœ ìƒíƒœë¡œ ë°˜í™˜
     private GameObject CreateNewInstance(GameObject prefab, string effectName)
     {
         GameObject instance = Instantiate(prefab);
@@ -81,7 +81,7 @@ public class EffectManager : SingletonMono<EffectManager>
         return instance;
     }
 
-    // À§Ä¡¿Í È¸ÀüÀ» Àû¿ëÇÏ°í ÀÌÆåÆ® ¿ÀºêÁ§Æ®¸¦ È°¼ºÈ­
+    // ìœ„ì¹˜ì™€ íšŒì „ì„ ì ìš©í•˜ê³  ì´í™íŠ¸ ì˜¤ë¸Œì íŠ¸ë¥¼ í™œì„±í™”
     private void SetupEffectInstance(GameObject instance, Vector3 position, Quaternion rotation)
     {
         instance.transform.position = position;
@@ -89,7 +89,7 @@ public class EffectManager : SingletonMono<EffectManager>
         instance.SetActive(true);
     }
 
-    // ¿ÜºÎ¿¡¼­ È£ÃâµÇ´Â ÀÌÆåÆ® Àç»ı ÇÔ¼ö
+    // ì™¸ë¶€ì—ì„œ í˜¸ì¶œë˜ëŠ” ì´í™íŠ¸ ì¬ìƒ í•¨ìˆ˜
     public void PlayEffect(string effectName, Vector3 position, Quaternion rotation)
     {
         if (!_effectPools.ContainsKey(effectName))
@@ -101,7 +101,7 @@ public class EffectManager : SingletonMono<EffectManager>
         EffectPoolData poolData = _effectPools[effectName];
         GameObject effectInstance;
 
-        // Å¥¿¡ ³²¾ÆÀÖ´Â ¿ÀºêÁ§Æ® »ç¿ë, ¾øÀ¸¸é »õ·Î »ı¼º
+        // íì— ë‚¨ì•„ìˆëŠ” ì˜¤ë¸Œì íŠ¸ ì‚¬ìš©, ì—†ìœ¼ë©´ ìƒˆë¡œ ìƒì„±
         if (poolData.poolQueue.Count > 0)
         {
             effectInstance = poolData.poolQueue.Dequeue();
@@ -114,7 +114,7 @@ public class EffectManager : SingletonMono<EffectManager>
         }
 
         SetupEffectInstance(effectInstance, position, rotation);
-        StartCoroutine(ReturnToPoolAfterDelay(effectInstance, effectName));     // ÀÚµ¿ ¹İÈ¯ Ã³¸®
+        StartCoroutine(ReturnToPoolAfterDelay(effectInstance, effectName));     // ìë™ ë°˜í™˜ ì²˜ë¦¬
     }
 
     public void StopEffect(string effectName)
@@ -123,14 +123,14 @@ public class EffectManager : SingletonMono<EffectManager>
 
         EffectPoolData poolData = _effectPools[effectName];
 
-        // EffectManagerÀÇ ÀÚ½Äµé Áß, ÄÑÁ®ÀÖ°í ÀÌ¸§ÀÌ ÀÏÄ¡ÇÏ´Â ÀÌÆåÆ®¸¦ ÀüºÎ Ã£½À´Ï´Ù.
+        // EffectManagerì˜ ìì‹ë“¤ ì¤‘, ì¼œì ¸ìˆê³  ì´ë¦„ì´ ì¼ì¹˜í•˜ëŠ” ì´í™íŠ¸ë¥¼ ì „ë¶€ ì°¾ìŠµë‹ˆë‹¤.
         foreach (Transform child in transform)
         {
             if (child.gameObject.activeSelf && child.name == effectName)
             {
                 child.gameObject.SetActive(false);
 
-                // Å¥¿¡ µÎ ¹ø µé¾î°¡´Â °ÍÀ» ¹æÁö (¾ÈÀüÀåÄ¡)
+                // íì— ë‘ ë²ˆ ë“¤ì–´ê°€ëŠ” ê²ƒì„ ë°©ì§€ (ì•ˆì „ì¥ì¹˜)
                 if (!poolData.poolQueue.Contains(child.gameObject))
                 {
                     poolData.poolQueue.Enqueue(child.gameObject);
@@ -139,21 +139,21 @@ public class EffectManager : SingletonMono<EffectManager>
         }
     }
 
-    // ÀÌÆåÆ® Àç»ı ÈÄ ÀÏÁ¤ ½Ã°£ µÚ¿¡ Ç®·Î ¹İÈ¯
+    // ì´í™íŠ¸ ì¬ìƒ í›„ ì¼ì • ì‹œê°„ ë’¤ì— í’€ë¡œ ë°˜í™˜
     private IEnumerator ReturnToPoolAfterDelay(GameObject instance, string effectName)
     {
         if (instance == null) yield break;
 
-        // ÆÄÆ¼Å¬ Áö¼Ó ½Ã°£ °è»ê
+        // íŒŒí‹°í´ ì§€ì† ì‹œê°„ ê³„ì‚°
         ParticleSystem particle = instance.GetComponent<ParticleSystem>();
         float duration = particle != null ? particle.main.duration : 1f;
 
-        yield return new WaitForSeconds(duration + 0.5f);                   // ¿©À¯ ½Ã°£ Æ÷ÇÔ
+        yield return new WaitForSeconds(duration + 0.5f);                   // ì—¬ìœ  ì‹œê°„ í¬í•¨
 
         if (instance != null && _effectPools.ContainsKey(effectName))
         {
             instance.SetActive(false);
-            _effectPools[effectName].poolQueue.Enqueue(instance);           // ´Ù½Ã Ç®·Î ¹İÈ¯
+            _effectPools[effectName].poolQueue.Enqueue(instance);           // ë‹¤ì‹œ í’€ë¡œ ë°˜í™˜
         }
     }
 

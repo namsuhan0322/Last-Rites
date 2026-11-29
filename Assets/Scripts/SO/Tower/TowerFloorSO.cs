@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [CreateAssetMenu(fileName = "TowerFloorSO", menuName = "Tower/Tower Floor")]
 public class TowerFloorSO : ScriptableObject
@@ -11,6 +11,6 @@ public class TowerFloorSO : ScriptableObject
 
     public Sprite floorLargeImage;
 
-    [Header("º¸»ó ¾ÆÀÌÄÜ")]
+    [Header("ë³´ìƒ ì•„ì´ì½˜")]
     public Sprite clearIcon;
 }

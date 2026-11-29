@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class SaveManager : SingletonMono<SaveManager>
 {
@@ -7,41 +7,41 @@ public class SaveManager : SingletonMono<SaveManager>
     public void TrySave()
     {
         UISystemPopup.Instance.ShowPopup(
-            "¼³Á¤ ÀúÀå",
-            "ÇöÀç ¼³Á¤À» ÀúÀåÇÏ½Ã°Ú½À´Ï±î?",
-            () => { // [¿¹] ´­·¶À» ¶§
+            "ì„¤ì • ì €ì¥",
+            "í˜„ì¬ ì„¤ì •ì„ ì €ì¥í•˜ì‹œê² ìŠµë‹ˆê¹Œ?",
+            () => { // [ì˜ˆ] ëˆŒë €ì„ ë•Œ
                 SaveDataHolder.Instance.Save();
-                Debug.Log("ÀúÀå ¿Ï·á");
+                Debug.Log("ì €ì¥ ì™„ë£Œ");
             },
-            null // [¾Æ´Ï¿ä]´Â ±×³É ´İ±â
+            null // [ì•„ë‹ˆìš”]ëŠ” ê·¸ëƒ¥ ë‹«ê¸°
         );
     }
 
     public void TryReset()
     {
         UISystemPopup.Instance.ShowPopup(
-            "¼³Á¤ ÃÊ±âÈ­",
-            "¸ğµç ¼³Á¤À» ±âº»°ªÀ¸·Î µÇµ¹¸®½Ã°Ú½À´Ï±î?\nÀÌ ÀÛ¾÷Àº µÇµ¹¸± ¼ö ¾ø½À´Ï´Ù.",
-            () => { // [¿¹] ´­·¶À» ¶§
+            "ì„¤ì • ì´ˆê¸°í™”",
+            "ëª¨ë“  ì„¤ì •ì„ ê¸°ë³¸ê°’ìœ¼ë¡œ ë˜ëŒë¦¬ì‹œê² ìŠµë‹ˆê¹Œ?\nì´ ì‘ì—…ì€ ë˜ëŒë¦´ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.",
+            () => { // [ì˜ˆ] ëˆŒë €ì„ ë•Œ
                 ResetSettings();
             },
-            null // [¾Æ´Ï¿ä]´Â ±×³É ´İ±â
+            null // [ì•„ë‹ˆìš”]ëŠ” ê·¸ëƒ¥ ë‹«ê¸°
         );
     }
 
     public void ResetSettings()
     {
-        // 1. µ¥ÀÌÅÍ ÃÊ±âÈ­
+        // 1. ë°ì´í„° ì´ˆê¸°í™”
         SaveDataHolder.Instance.ResetData();
 
-        // 2. ±×·¡ÇÈ ¼³Á¤ UI ¹× Àû¿ë°ª °»½Å
+        // 2. ê·¸ë˜í”½ ì„¤ì • UI ë° ì ìš©ê°’ ê°±ì‹ 
         var graphics = FindObjectOfType<GraphicsSettingsManager>();
         if (graphics != null) graphics.InitUI();
 
-        // 3. »ç¿îµå ¼³Á¤ UI ¹× Àû¿ë°ª °»½Å
+        // 3. ì‚¬ìš´ë“œ ì„¤ì • UI ë° ì ìš©ê°’ ê°±ì‹ 
         var sound = FindObjectOfType<MixerController>();
         if (sound != null) sound.InitUI();
 
-        Debug.Log("¸ğµç ¼³Á¤ÀÌ ÃÊ±âÈ­µÇ¾ú½À´Ï´Ù.");
+        Debug.Log("ëª¨ë“  ì„¤ì •ì´ ì´ˆê¸°í™”ë˜ì—ˆìŠµë‹ˆë‹¤.");
     }
 }

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.IO;
 
 public class DataManager : SingletonMono<DataManager>
@@ -7,7 +7,7 @@ public class DataManager : SingletonMono<DataManager>
 
     private string saveFilePath;
 
-    // °ÔÀÓ ÀüÃ¼ µ¥ÀÌÅÍ
+    // ê²Œì„ ì „ì²´ ë°ì´í„°
     public PlaythroughSaveData CurrentGameData { get; private set; }
 
 
@@ -41,7 +41,7 @@ public class DataManager : SingletonMono<DataManager>
     {
         string json = JsonUtility.ToJson(CurrentGameData, true);
         File.WriteAllText(saveFilePath, json);
-        Debug.Log($"[DataManager] °ÔÀÓ ÀüÃ¼ µ¥ÀÌÅÍ ÀúÀå ¿Ï·á: {saveFilePath}");
+        Debug.Log($"[DataManager] ê²Œì„ ì „ì²´ ë°ì´í„° ì €ì¥ ì™„ë£Œ: {saveFilePath}");
     }
 
     public void LoadAllData()
@@ -52,28 +52,28 @@ public class DataManager : SingletonMono<DataManager>
             {
                 string json = File.ReadAllText(saveFilePath);
                 CurrentGameData = JsonUtility.FromJson<PlaythroughSaveData>(json);
-                Debug.Log("[DataManager] °ÔÀÓ µ¥ÀÌÅÍ ºÒ·¯¿À±â ¼º°ø");
+                Debug.Log("[DataManager] ê²Œì„ ë°ì´í„° ë¶ˆëŸ¬ì˜¤ê¸° ì„±ê³µ");
             }
             catch
             {
-                Debug.LogError("[DataManager] µ¥ÀÌÅÍ ¼Õ»óµÊ, ´º °ÔÀÓ ½ÃÀÛ");
+                Debug.LogError("[DataManager] ë°ì´í„° ì†ìƒë¨, ë‰´ ê²Œì„ ì‹œì‘");
                 CurrentGameData = new PlaythroughSaveData();
             }
         }
         else
         {
-            Debug.Log("[DataManager] ÀúÀåµÈ ÆÄÀÏ ¾øÀ½, ´º °ÔÀÓ ½ÃÀÛ");
+            Debug.Log("[DataManager] ì €ì¥ëœ íŒŒì¼ ì—†ìŒ, ë‰´ ê²Œì„ ì‹œì‘");
             CurrentGameData = new PlaythroughSaveData();
         }
     }
 
-    // °ÔÀÓ µ¥ÀÌÅÍ ¿ÏÀü ÃÊ±âÈ­
+    // ê²Œì„ ë°ì´í„° ì™„ì „ ì´ˆê¸°í™”
     public void ResetAllData()
     {
         CurrentGameData = new PlaythroughSaveData();
         SaveAllData();
 
-        // ÃÊ±âÈ­µÈ µ¥ÀÌÅÍ¸¦ ´Ù½Ã ¸Å´ÏÀúµé¿¡°Ô »Ñ¸²
+        // ì´ˆê¸°í™”ëœ ë°ì´í„°ë¥¼ ë‹¤ì‹œ ë§¤ë‹ˆì €ë“¤ì—ê²Œ ë¿Œë¦¼
         GameProgressManager.Instance.InitializeData(CurrentGameData.progressData);
         InventoryManager.Instance.InitializeData(CurrentGameData.inventoryData);
     }
@@ -88,7 +88,7 @@ public class DataManager : SingletonMono<DataManager>
             if (InventoryManager.Instance != null)
                 InventoryManager.Instance.InitializeData(CurrentGameData.inventoryData);
 
-            Debug.Log($"[DataManager] {scene.name} ¾À ·Îµå ¿Ï·á. µ¥ÀÌÅÍ¸¦ ¸Å´ÏÀúµé¿¡°Ô ´Ù½Ã µ¿±âÈ­Çß½À´Ï´Ù.");
+            Debug.Log($"[DataManager] {scene.name} ì”¬ ë¡œë“œ ì™„ë£Œ. ë°ì´í„°ë¥¼ ë§¤ë‹ˆì €ë“¤ì—ê²Œ ë‹¤ì‹œ ë™ê¸°í™”í–ˆìŠµë‹ˆë‹¤.");
         }
     }
 }

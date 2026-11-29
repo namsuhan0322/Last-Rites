@@ -1,18 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class ShopItemSlot : MonoBehaviour, IPointerClickHandler
 {
     [Header("UI References")]
-    public GameObject Select_Bg;    // ÇÁ¸®ÆÕ ÀÌ¸§°ú µ¿ÀÏÇÏ°Ô
-    public GameObject UnSelect_Bg;  // ÇÁ¸®ÆÕ ÀÌ¸§°ú µ¿ÀÏÇÏ°Ô
-    public Image Item_Icon;         // ÀÚ½Ä ¿ÀºêÁ§Æ®ÀÎ Item_IconÀÇ Image ÄÄÆ÷³ÍÆ®
+    public GameObject Select_Bg;    // í”„ë¦¬íŒ¹ ì´ë¦„ê³¼ ë™ì¼í•˜ê²Œ
+    public GameObject UnSelect_Bg;  // í”„ë¦¬íŒ¹ ì´ë¦„ê³¼ ë™ì¼í•˜ê²Œ
+    public Image Item_Icon;         // ìì‹ ì˜¤ë¸Œì íŠ¸ì¸ Item_Iconì˜ Image ì»´í¬ë„ŒíŠ¸
 
     public ScriptableObject myData { get; private set; }
     private System.Action<ShopItemSlot> onSelectedCallback;
 
-    // ÃÊ±âÈ­ ½Ã isOwned(º¸À¯ ¿©ºÎ)¸¦ ¹Ş¾Æ¼­ ½Ç·ç¿§ Ã³¸®
+    // ì´ˆê¸°í™” ì‹œ isOwned(ë³´ìœ  ì—¬ë¶€)ë¥¼ ë°›ì•„ì„œ ì‹¤ë£¨ì—£ ì²˜ë¦¬
     public void Initialize(ScriptableObject data, Sprite icon, bool isOwned, System.Action<ShopItemSlot> callback)
     {
         myData = data;
@@ -23,7 +23,7 @@ public class ShopItemSlot : MonoBehaviour, IPointerClickHandler
             Item_Icon.sprite = icon;
             Item_Icon.enabled = true;
 
-            // [ÇÙ½É] ¹Ìº¸À¯ ½Ã °ËÀº»ö ½Ç·ç¿§ Ã³¸®, º¸À¯ ½Ã ¿ø·¡ »ö»ó
+            // [í•µì‹¬] ë¯¸ë³´ìœ  ì‹œ ê²€ì€ìƒ‰ ì‹¤ë£¨ì—£ ì²˜ë¦¬, ë³´ìœ  ì‹œ ì›ë˜ ìƒ‰ìƒ
             Item_Icon.color = isOwned ? Color.white : Color.black;
         }
         else if (Item_Icon != null)

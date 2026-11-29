@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "BlacksmithInfusionDatabase", menuName = "Database/BlacksmithInfusionDatabase")]
@@ -18,7 +18,7 @@ public class BlacksmithInfusionDatabaseSO : ScriptableObject
         {
             infusionByName[infusion.infusionName] = infusion;
 
-            // Æ¯Á¤ ¹«±â¿¡ ¹Ù¸¦ ¼ö ÀÖ´Â ÀÎÇ»Àü ¸®½ºÆ® Ä³½Ì
+            // íŠ¹ì • ë¬´ê¸°ì— ë°”ë¥¼ ìˆ˜ ìˆëŠ” ì¸í“¨ì „ ë¦¬ìŠ¤íŠ¸ ìºì‹±
             if (!infusionByTargetWeapon.ContainsKey(infusion.Target_Weapon))
             {
                 infusionByTargetWeapon[infusion.Target_Weapon] = new List<BlacksmithInfusionSO>();

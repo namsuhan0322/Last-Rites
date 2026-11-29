@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+ï»¿#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 
@@ -14,22 +14,22 @@ namespace Project.Scripts.Fractures
             PreFractureSetup setup = (PreFractureSetup)target;
 
             GUILayout.Space(10);
-            if (GUILayout.Button("¿¡µğÅÍ¿¡¼­ ¹Ì¸® ºÎ¼ö±â (Bake Fracture)", GUILayout.Height(40)))
+            if (GUILayout.Button("ì—ë””í„°ì—ì„œ ë¯¸ë¦¬ ë¶€ìˆ˜ê¸° (Bake Fracture)", GUILayout.Height(40)))
             {
-                // ¿¡µğÅÍ »ó¿¡¼­ Fracture ·ÎÁ÷ ½ÇÇà
+                // ì—ë””í„° ìƒì—ì„œ Fracture ë¡œì§ ì‹¤í–‰
                 Fracture.FractureGameObject(
                     setup.gameObject, setup.anchor, setup.seed, setup.totalChunks,
                     setup.insideMaterial, setup.outsideMaterial, setup.jointBreakForce, setup.density
                 );
 
-                // ¿øº» ¸Ş½¬ ¼û±â±â
+                // ì›ë³¸ ë©”ì‰¬ ìˆ¨ê¸°ê¸°
                 setup.GetComponent<MeshRenderer>().enabled = false;
                 var coll = setup.GetComponent<Collider>();
                 if (coll) coll.enabled = false;
 
-                // ¾À ¼öÁ¤ »çÇ× ÀúÀå ¾Ë¸²
+                // ì”¬ ìˆ˜ì • ì‚¬í•­ ì €ì¥ ì•Œë¦¼
                 EditorUtility.SetDirty(setup.gameObject);
-                Debug.Log("¼º°øÀûÀ¸·Î ÆÄÆíÀÌ »ı¼ºµÇ¾ú½À´Ï´Ù! ÀÌ »óÅÂ¸¦ ÇÁ¸®ÆÕÀ¸·Î ÀúÀåÇÏ¼¼¿ä.");
+                Debug.Log("ì„±ê³µì ìœ¼ë¡œ íŒŒí¸ì´ ìƒì„±ë˜ì—ˆìŠµë‹ˆë‹¤! ì´ ìƒíƒœë¥¼ í”„ë¦¬íŒ¹ìœ¼ë¡œ ì €ì¥í•˜ì„¸ìš”.");
             }
         }
     }

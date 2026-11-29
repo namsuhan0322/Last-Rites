@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class DragonTornadoProjectile : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class DragonTornadoProjectile : MonoBehaviour
     private int damage;
     private LayerMask targetLayer;
 
-    [Header("µð¹ö±× Ç¥½Ã")]
+    [Header("ë””ë²„ê·¸ í‘œì‹œ")]
     [SerializeField] private bool showDebugLine = true;
     [SerializeField] private float debugLineWidth = 0.2f;
 

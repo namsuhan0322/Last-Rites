@@ -36,7 +36,7 @@ public class BossRushManager : MonoBehaviour
         }
 
         if (confirmBtn != null) confirmBtn.onClick.AddListener(OnConfirmEnter);
-        if (cancelBtn != null) cancelBtn.onClick.AddListener(ClosePopup);
+        if (cancelBtn != null) cancelBtn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UICancel); ClosePopup(); });
 
         ClearDetailPanel();
         if (popupPanel != null) popupPanel.SetActive(false);
@@ -95,11 +95,13 @@ public class BossRushManager : MonoBehaviour
         if (popupTitleText != null) popupTitleText.text = "연속 전투";
         if (popupDescText != null) popupDescText.text = "연속 전투 보스러쉬를\n시작하시겠습니까?";
 
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         if (popupPanel != null) popupPanel.SetActive(true);
     }
 
     private void ClosePopup()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         if (_spawnedSlot != null) _spawnedSlot.SetSelectedState(false);
         ClearDetailPanel();
         if (popupPanel != null) popupPanel.SetActive(false);
@@ -107,6 +109,7 @@ public class BossRushManager : MonoBehaviour
 
     private void OnConfirmEnter()
     {
+        SoundFx.PlayUI(SoundId.UIEnter);
         if (DataManager.Instance != null) DataManager.Instance.SaveAllData();
 
         if (ScenesManager.Instance != null) ScenesManager.Instance.LoadScene(bossRushSceneName);

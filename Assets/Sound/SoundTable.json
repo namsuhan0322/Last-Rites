@@ -1,0 +1,1915 @@
+{
+  "rows": [
+    {
+      "id": "MainBGM",
+      "number": 400,
+      "legacy": [
+        "MainBGM"
+      ],
+      "clips": [
+        "Main/Requiem of the Hollow Crown.mp3"
+      ],
+      "group": "Bgm",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WaitBossBGM",
+      "number": 401,
+      "legacy": [
+        "Wait Boss BGM"
+      ],
+      "clips": [
+        "BGM/Thema1/Shadow of the Grove 1.mp3"
+      ],
+      "group": "Bgm",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "Thema1BGM",
+      "number": 402,
+      "legacy": [
+        "Thema1BGM"
+      ],
+      "clips": [
+        "BGM/Thema1/Hunt in the Hollow Crown - Boss.mp3"
+      ],
+      "group": "Bgm",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "Thema2BGM",
+      "number": 403,
+      "legacy": [
+        "Thema2BGM"
+      ],
+      "clips": [
+        "BGM/Thema2/테마2 페이즈1 BGM.mp3"
+      ],
+      "group": "Bgm",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "LobbyBGM",
+      "number": 404,
+      "legacy": [
+        "LobbyBGM"
+      ],
+      "clips": [
+        "Lobby/Iron Oath of the Keep.mp3"
+      ],
+      "group": "Bgm",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "BossRushBGM",
+      "number": 405,
+      "legacy": [
+        "BossRushBGM"
+      ],
+      "clips": [
+        "BGM/BossRush/Boss Rush BGM.mp3"
+      ],
+      "group": "Bgm",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "TowerBGM",
+      "number": 406,
+      "legacy": [
+        "TowerBGM"
+      ],
+      "clips": [
+        "BGM/Tower/TowerBGM.mp3"
+      ],
+      "group": "Bgm",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "ButtonClick",
+      "number": 100,
+      "legacy": [
+        "ButtonClick"
+      ],
+      "clips": [
+        "SFX/UI/ButtonClick.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfBite",
+      "number": 200,
+      "legacy": [
+        "WolfBite"
+      ],
+      "clips": [
+        "BossSFX/Thema1/깨물기.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfSlam",
+      "number": 201,
+      "legacy": [
+        "WolfSlam"
+      ],
+      "clips": [
+        "BossSFX/Thema1/내려찍기 공격.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfJump",
+      "number": 202,
+      "legacy": [
+        "WolfJump"
+      ],
+      "clips": [
+        "BossSFX/Thema1/점프.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfPhase1Roar",
+      "number": 203,
+      "legacy": [
+        "WolfPhase1Roar"
+      ],
+      "clips": [
+        "BossSFX/Thema1/페이즈1 포효.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfPhase2Roar",
+      "number": 204,
+      "legacy": [
+        "WolfPhase2Roar"
+      ],
+      "clips": [
+        "BossSFX/Thema1/페이즈2 포효.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfTornado",
+      "number": 205,
+      "legacy": [
+        "WolfTornado"
+      ],
+      "clips": [
+        "BossSFX/Thema1/회오리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfJumpLand",
+      "number": 206,
+      "legacy": [
+        "WolfJumpLand"
+      ],
+      "clips": [
+        "BossSFX/Thema1/점프 내려찍을때 소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfFireball",
+      "number": 207,
+      "legacy": [
+        "WolfFireball"
+      ],
+      "clips": [
+        "BossSFX/Thema1/파이어볼.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfFireballExplosion",
+      "number": 208,
+      "legacy": [
+        "WolfFireballExplosion"
+      ],
+      "clips": [
+        "BossSFX/Thema1/파이어볼 폭발음.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfSwing",
+      "number": 209,
+      "legacy": [
+        "WolfSwing"
+      ],
+      "clips": [
+        "BossSFX/Thema1/휘두르기 공격.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfSpin",
+      "number": 210,
+      "legacy": [
+        "WolfSpin"
+      ],
+      "clips": [
+        "BossSFX/Thema1/던저기, 회오리 전.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "PoisonExplosion",
+      "number": 211,
+      "legacy": [
+        "PoisonExplosion"
+      ],
+      "clips": [
+        "BossSFX/Thema1/파이어볼 폭발음.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "Tornado",
+      "number": 212,
+      "legacy": [
+        "Tornado"
+      ],
+      "clips": [
+        "BossSFX/Thema1/회오리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonBite",
+      "number": 213,
+      "legacy": [
+        "DragonBite"
+      ],
+      "clips": [
+        "BossSFX/Thema2/깨물기 공격.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonWingSlam",
+      "number": 214,
+      "legacy": [
+        "DragonWingSlam"
+      ],
+      "clips": [
+        "BossSFX/Thema2/날개 휘두르기 공격.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonWingFlap",
+      "number": 215,
+      "legacy": [
+        "DragonWingFlap"
+      ],
+      "clips": [
+        "BossSFX/Thema2/날개짓 루프.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonWingCrush",
+      "number": 216,
+      "legacy": [
+        "DragonWingCrush"
+      ],
+      "clips": [
+        "BossSFX/Thema2/내려찍기 공격.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonBreath",
+      "number": 217,
+      "legacy": [
+        "DragonBreath"
+      ],
+      "clips": [
+        "BossSFX/Thema2/브레스 공격.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": true,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonFireballShoot",
+      "number": 218,
+      "legacy": [
+        "DragonFireballShoot"
+      ],
+      "clips": [
+        "BossSFX/Thema2/파이어볼.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonFireballExplosion",
+      "number": 219,
+      "legacy": [
+        "DragonFireballExplosion"
+      ],
+      "clips": [
+        "BossSFX/Thema2/파이어볼 폭발음.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonRoar",
+      "number": 220,
+      "legacy": [
+        "DragonRoar"
+      ],
+      "clips": [
+        "BossSFX/Thema2/포효.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonRoar2",
+      "number": 221,
+      "legacy": [
+        "DragonRoar2"
+      ],
+      "clips": [
+        "BossSFX/Thema2/포효.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonJump",
+      "number": 222,
+      "legacy": [
+        "DragonJump"
+      ],
+      "clips": [
+        "BossSFX/Thema2/점프할때.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonJumpDown",
+      "number": 223,
+      "legacy": [
+        "DragonJumpDown"
+      ],
+      "clips": [
+        "BossSFX/Thema2/떨어질때.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "Meteor1",
+      "number": 224,
+      "legacy": [
+        "Meteor1"
+      ],
+      "clips": [
+        "BossSFX/Thema2/메테오 시작하고 나서.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "Meteor2",
+      "number": 225,
+      "legacy": [
+        "Meteor2"
+      ],
+      "clips": [
+        "BossSFX/Thema2/메테오 떨어질때.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.6,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "Meteor3",
+      "number": 226,
+      "legacy": [
+        "Meteor3"
+      ],
+      "clips": [
+        "BossSFX/Thema2/메테오 폭발음.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.3,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonCharge1",
+      "number": 227,
+      "legacy": [
+        "DragonCharge1"
+      ],
+      "clips": [
+        "BossSFX/Thema2/기모으기 중.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonChargeBomb",
+      "number": 228,
+      "legacy": [
+        "DragonChargeBomb"
+      ],
+      "clips": [
+        "BossSFX/Thema2/기모으기 터질 때.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonDash",
+      "number": 229,
+      "legacy": [
+        "DragonDash"
+      ],
+      "clips": [
+        "BossSFX/Thema2/대쉬할때.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "DragonWeakPoint",
+      "number": 230,
+      "legacy": [
+        "DragonWeakPoint"
+      ],
+      "clips": [
+        "BossSFX/Thema2/부위파괴 당할 떄 2.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "지금 게임(MainScene) 값"
+    },
+    {
+      "id": "WolfDash",
+      "number": 231,
+      "legacy": [
+        "WolfDash"
+      ],
+      "clips": [
+        "BossSFX/Thema1/늑대 대쉬소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "CatAttack",
+      "number": 232,
+      "legacy": [
+        "CatAttack"
+      ],
+      "clips": [
+        "Tower/고양이 공격 소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "EliteWolfAttack",
+      "number": 233,
+      "legacy": [
+        "EliteWolfAttack"
+      ],
+      "clips": [
+        "Tower/엘리트 늑대 공격소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "EliteWolfAttack2",
+      "number": 234,
+      "legacy": [
+        "EliteWolfAttack2"
+      ],
+      "clips": [
+        "Tower/엘리트 늑대 내려찍기.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "EliteWolfDie",
+      "number": 235,
+      "legacy": [
+        "EliteWolfDie"
+      ],
+      "clips": [
+        "Tower/늑대 죽는 소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "EliteWolfRoar",
+      "number": 236,
+      "legacy": [
+        "EliteWolfRoar"
+      ],
+      "clips": [
+        "Tower/엘리트 늑대 포효 소리.mp3"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "MinionWolfAttack",
+      "number": 237,
+      "legacy": [
+        "MinionWolfAttack"
+      ],
+      "clips": [
+        "Tower/미니언 늑대 소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "MinionSpiderAttack",
+      "number": 238,
+      "legacy": [
+        "MinionSpiderAttack"
+      ],
+      "clips": [
+        "Tower/미니언 늑대 소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "MinionBoneSpiderAttack",
+      "number": 239,
+      "legacy": [
+        "MinionBoneSpiderAttack"
+      ],
+      "clips": [
+        "Tower/미니언 늑대 소리.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "EliteSpiderStomp",
+      "number": 240,
+      "legacy": [
+        "EliteSpiderStomp"
+      ],
+      "clips": [
+        "Tower/엘리트 내려찍기 거미.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "BossSpiderAttack",
+      "number": 241,
+      "legacy": [
+        "BossSpiderAttack"
+      ],
+      "clips": [
+        "Tower/엘리트 거미 공격.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "BossBoneSpiderAttack",
+      "number": 242,
+      "legacy": [
+        "BossBoneSpiderAttack"
+      ],
+      "clips": [
+        "Tower/엘리트 거미 죽을 때.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "BossBoneSpiderUp",
+      "number": 243,
+      "legacy": [
+        "BossBoneSpiderUp"
+      ],
+      "clips": [
+        "Tower/엘리트 해골 거미 올라가기.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "BossBoneSpiderDown",
+      "number": 244,
+      "legacy": [
+        "BossBoneSpiderDown"
+      ],
+      "clips": [
+        "Tower/엘리트 거미 해골 내려찍기.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "BossBoneSpiderDie",
+      "number": 245,
+      "legacy": [
+        "BossBoneSpiderDie"
+      ],
+      "clips": [
+        "Tower/엘리트 해골 거미 죽을떄.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "BossBothSpiderRoar",
+      "number": 246,
+      "legacy": [
+        "BossBothSpiderRoar"
+      ],
+      "clips": [
+        "Tower/엘리트 해골 거미 2페이지.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "BossSpiderDie",
+      "number": 247,
+      "legacy": [
+        "BossSpiderDie"
+      ],
+      "clips": [
+        "Tower/엘리트 거미 죽을 때.wav"
+      ],
+      "group": "Enemy",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "목록 덮어쓰기로 빠졌던 것(프리팹 값, 질문 4 ①)"
+    },
+    {
+      "id": "FootstepRock",
+      "number": 300,
+      "legacy": [
+        "Walk_001"
+      ],
+      "clips": [
+        "SFX/발소리/ROCK_FootStep.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "FootstepIce",
+      "number": 301,
+      "legacy": [
+        "Walk_002"
+      ],
+      "clips": [
+        "SFX/발소리/ICE_FootStep.mp3"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "GreatSwordSwing",
+      "number": 302,
+      "legacy": [
+        "GS_001"
+      ],
+      "clips": [
+        "SFX/무기/대검/GreatSword_Normal.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "GreatSwordHit",
+      "number": 303,
+      "legacy": [
+        "GS_002"
+      ],
+      "clips": [
+        "SFX/무기/대검/GreatSword_Hit.mp3"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "GreatSwordSkill",
+      "number": 304,
+      "legacy": [
+        "GS_003"
+      ],
+      "clips": [
+        "SFX/무기/대검/Skill.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "WizardSwing",
+      "number": 305,
+      "legacy": [
+        "Wz_001"
+      ],
+      "clips": [
+        "SFX/무기/마법/Wizard_Normal.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "WizardQ",
+      "number": 306,
+      "legacy": [
+        "Wz_002"
+      ],
+      "clips": [
+        "SFX/무기/마법/Wizard_Q.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "WizardW",
+      "number": 307,
+      "legacy": [
+        "Wz_003"
+      ],
+      "clips": [
+        "SFX/무기/마법/Wizard_W.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "WizardE",
+      "number": 308,
+      "legacy": [
+        "Wz_004"
+      ],
+      "clips": [
+        "SFX/무기/마법/Wizard_E.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "WizardV",
+      "number": 309,
+      "legacy": [
+        "Wz_005"
+      ],
+      "clips": [
+        "SFX/무기/마법/Wizard_V.mp3"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "DualSwing",
+      "number": 310,
+      "legacy": [
+        "DB_001"
+      ],
+      "clips": [
+        "SFX/무기/쌍검/Dual_Normal.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "DualHit",
+      "number": 311,
+      "legacy": [
+        "DB_002"
+      ],
+      "clips": [
+        "SFX/무기/쌍검/Dual_Hit.mp3"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "DualSkill",
+      "number": 312,
+      "legacy": [
+        "DB_003"
+      ],
+      "clips": [
+        "SFX/무기/쌍검/Skill.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "SpearSwing",
+      "number": 313,
+      "legacy": [
+        "SP_001"
+      ],
+      "clips": [
+        "SFX/무기/창/Spear_Normal.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "SpearHit",
+      "number": 314,
+      "legacy": [
+        "SP_002"
+      ],
+      "clips": [
+        "SFX/무기/창/Spear_Hit.mp3"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "SpearSkill",
+      "number": 315,
+      "legacy": [
+        "SP_003"
+      ],
+      "clips": [
+        "SFX/무기/창/Skill.wav"
+      ],
+      "group": "Player",
+      "space": "3D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 0,
+      "minInterval": 0,
+      "minDistance": 5,
+      "maxDistance": 30,
+      "note": "SFXManager(3D)"
+    },
+    {
+      "id": "UIHover",
+      "number": 101,
+      "legacy": [
+        "UIHover"
+      ],
+      "clips": [
+        "SFX/UI/Tap.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.25,
+      "pitch": 1.6,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 2,
+      "minInterval": 0.05,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 호버, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIClick",
+      "number": 102,
+      "legacy": [
+        "UIClick"
+      ],
+      "clips": [
+        "SFX/UI/ButtonClick.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 2,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 클릭 · 슬롯 고르기, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UITab",
+      "number": 103,
+      "legacy": [
+        "UITab"
+      ],
+      "clips": [
+        "SFX/UI/Tap.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 0.9,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 탭 전환, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UISliderTick",
+      "number": 104,
+      "legacy": [
+        "UISliderTick"
+      ],
+      "clips": [
+        "SFX/UI/Tap.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.4,
+      "pitch": 2,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 2,
+      "minInterval": 0.04,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 슬라이더 눈금, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIPopupOpen",
+      "number": 105,
+      "legacy": [
+        "UIPopupOpen"
+      ],
+      "clips": [
+        "SFX/UI/Tap.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.9,
+      "pitch": 0.6,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 팝업 · 일시정지 · 설정 열기, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIPopupClose",
+      "number": 106,
+      "legacy": [
+        "UIPopupClose"
+      ],
+      "clips": [
+        "SFX/UI/Tap.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 0.45,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 팝업 · 일시정지 · 설정 닫기, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIConfirm",
+      "number": 107,
+      "legacy": [
+        "UIConfirm"
+      ],
+      "clips": [
+        "SFX/UI/ButtonClick.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 1.3,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 확인(시스템 팝업 예), ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UICancel",
+      "number": 108,
+      "legacy": [
+        "UICancel"
+      ],
+      "clips": [
+        "SFX/UI/ButtonClick.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 0.75,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 취소(아니요 · 확인 팝업 취소), ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIDeny",
+      "number": 109,
+      "legacy": [
+        "UIDeny"
+      ],
+      "clips": [
+        "SFX/UI/ButtonClick.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 0.5,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 거부(잠김 · 부족 · 꺼진 버튼), ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIPurchase",
+      "number": 110,
+      "legacy": [
+        "UIPurchase"
+      ],
+      "clips": [
+        "SFX/무기/창/Spear_Hit.mp3"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.6,
+      "pitch": 1.3,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 구매 · 가공 · 해금 · 속성 부여 성공, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIEnhanceSuccess",
+      "number": 111,
+      "legacy": [
+        "UIEnhanceSuccess"
+      ],
+      "clips": [
+        "SFX/무기/대검/GreatSword_Hit.mp3"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.8,
+      "pitch": 1.2,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 강화 성공, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIEnhanceFail",
+      "number": 112,
+      "legacy": [
+        "UIEnhanceFail"
+      ],
+      "clips": [
+        "BossSFX/Thema1/내려찍기 공격.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.5,
+      "pitch": 0.8,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 강화 실패, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIEquip",
+      "number": 113,
+      "legacy": [
+        "UIEquip"
+      ],
+      "clips": [
+        "SFX/무기/대검/GreatSword_Normal.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.7,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 무기 장착, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIEnter",
+      "number": 114,
+      "legacy": [
+        "UIEnter"
+      ],
+      "clips": [
+        "BossSFX/Thema2/대쉬할때.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.6,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 입장 확정(맵 이동 · 탑 · 보스러시), ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIBossClear",
+      "number": 115,
+      "legacy": [
+        "UIBossClear"
+      ],
+      "clips": [
+        "BossSFX/Thema1/페이즈2 포효.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.6,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 보스 클리어 \"REQUIEM\", ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIFail",
+      "number": 116,
+      "legacy": [
+        "UIFail"
+      ],
+      "clips": [
+        "BossSFX/Thema2/포효.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.5,
+      "pitch": 0.7,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 실패, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UICountdown",
+      "number": 117,
+      "legacy": [
+        "UICountdown"
+      ],
+      "clips": [
+        "SFX/UI/ButtonClick.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 1,
+      "pitch": 0.9,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 카운트다운 3 · 2 · 1, ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UIFloorClear",
+      "number": 118,
+      "legacy": [
+        "UIFloorClear"
+      ],
+      "clips": [
+        "BossSFX/Thema1/페이즈1 포효.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.5,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 탑 층 클리어(보스 클리어 짧은 판), ElevenLabs 로 바꿀 자리"
+    },
+    {
+      "id": "UILoading",
+      "number": 119,
+      "legacy": [
+        "UILoading"
+      ],
+      "clips": [
+        "BossSFX/Thema1/던저기, 회오리 전.wav"
+      ],
+      "group": "UI",
+      "space": "2D",
+      "volume": 0.5,
+      "pitch": 1,
+      "pitchJitter": 0,
+      "loop": false,
+      "voices": 1,
+      "minInterval": 0,
+      "minDistance": 0,
+      "maxDistance": 0,
+      "note": "임시(1b-1) — 로딩 전환, ElevenLabs 로 바꿀 자리"
+    }
+  ]
+}

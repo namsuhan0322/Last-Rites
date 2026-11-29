@@ -1,0 +1,302 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dfa3e31e2cdb9542aa63e68854dd870, type: 3}
+  m_Name: EffectLookMap
+  m_EditorClassIdentifier: Assembly-CSharp::EffectLookMap
+  links:
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: slashIndicatorPrefab
+    oldValue: {fileID: 3822776988930251224, guid: 059b3b35c28a39f478c0e794595a5b8a,
+      type: 3}
+    newValue: {fileID: 2048086376001069308, guid: 8863ab845b668a341a006181dffa95e2,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: throwIndicatorPrefab
+    oldValue: {fileID: 5101077483706461774, guid: 0c7eb66cc37ed29419c5823520bbc4d7,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: jumpIndicatorPrefab
+    oldValue: {fileID: 3108257052632091706, guid: 15be0fed44497ef478af4c93951a3312,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: chargeIndicatorPrefab
+    oldValue: {fileID: 5004172382952367341, guid: ce727b4aaaaa80343a7c9de5d5930749,
+      type: 3}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: spinIndicatorPrefab
+    oldValue: {fileID: 204416013530851194, guid: 25fe0237a74d377419a5ba77d7626a99,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: stompIndicatorPrefab
+    oldValue: {fileID: 4805121328555730396, guid: a5e596ee460471b4ea0ae6652547de46,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: circleIndicatorPrefab
+    oldValue: {fileID: 5101077483706461774, guid: d1d91db04f6fe9141a9763bedad0a1f8,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: slashIndicatorPrefab
+    oldValue: {fileID: 3822776988930251224, guid: 059b3b35c28a39f478c0e794595a5b8a,
+      type: 3}
+    newValue: {fileID: 2048086376001069308, guid: 8863ab845b668a341a006181dffa95e2,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: throwIndicatorPrefab
+    oldValue: {fileID: 5101077483706461774, guid: 0c7eb66cc37ed29419c5823520bbc4d7,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: jumpIndicatorPrefab
+    oldValue: {fileID: 3108257052632091706, guid: 15be0fed44497ef478af4c93951a3312,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: chargeIndicatorPrefab
+    oldValue: {fileID: 5004172382952367341, guid: ce727b4aaaaa80343a7c9de5d5930749,
+      type: 3}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: spinIndicatorPrefab
+    oldValue: {fileID: 204416013530851194, guid: 25fe0237a74d377419a5ba77d7626a99,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: stompIndicatorPrefab
+    oldValue: {fileID: 4805121328555730396, guid: a5e596ee460471b4ea0ae6652547de46,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: circleIndicatorPrefab
+    oldValue: {fileID: 5101077483706461774, guid: d1d91db04f6fe9141a9763bedad0a1f8,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/UI/TriangleAOE.prefab
+    component: TriangleMesh
+    field: telegraphPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 5242621265897170424, guid: fdc1b5c85bb65704dae81957c01210b8,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Line.prefab
+    component: LineAOE
+    field: telegraphPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2Boss.prefab
+    component: DragonBoss
+    field: jumpWarningPrefab
+    oldValue: {fileID: 5101077483706461774, guid: 61ded2f2b5275e544a5a8cef9a9b91ea,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2Boss.prefab
+    component: DragonBoss
+    field: meteorWarningPrefab
+    oldValue: {fileID: 5101077483706461774, guid: 5ce50a40e40844843908803a4e04d81e,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2Boss.prefab
+    component: DragonBoss
+    field: chargeIndicatorPrefab
+    oldValue: {fileID: 5004172382952367341, guid: 1b6ccf47b3a0f4f479cc782cd5c88d3a,
+      type: 3}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2BossRush.prefab
+    component: DragonBoss
+    field: jumpWarningPrefab
+    oldValue: {fileID: 5101077483706461774, guid: 61ded2f2b5275e544a5a8cef9a9b91ea,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2BossRush.prefab
+    component: DragonBoss
+    field: meteorWarningPrefab
+    oldValue: {fileID: 5101077483706461774, guid: 5ce50a40e40844843908803a4e04d81e,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2BossRush.prefab
+    component: DragonBoss
+    field: chargeIndicatorPrefab
+    oldValue: {fileID: 5004172382952367341, guid: 1b6ccf47b3a0f4f479cc782cd5c88d3a,
+      type: 3}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Wolf Elite.prefab
+    component: WolfElite
+    field: stompIndicatorPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Wolf Elite.prefab
+    component: WolfElite
+    field: chargeIndicatorPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Spider/SpiderElite.prefab
+    component: SpiderElite
+    field: stompIndicatorPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Spider/DemonSpiderBoss.prefab
+    component: DemonSpiderBoss
+    field: stompIndicatorPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Tower/BombGuy.prefab
+    component: SuicideBombEnemy
+    field: explosionIndicatorPrefab
+    oldValue: {fileID: 5233309261182459226, guid: 11b3625b09d555c4fb3523eb5372cb89,
+      type: 3}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2Boss.prefab
+    component: DragonBoss
+    field: tgCirclePrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2Boss.prefab
+    component: DragonBoss
+    field: tgSectorPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 2048086376001069308, guid: 8863ab845b668a341a006181dffa95e2,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2Boss.prefab
+    component: DragonBoss
+    field: tgRectPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2Boss.prefab
+    component: DragonBoss
+    field: tgTrianglePrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 5242621265897170424, guid: fdc1b5c85bb65704dae81957c01210b8,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2BossRush.prefab
+    component: DragonBoss
+    field: tgCirclePrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2BossRush.prefab
+    component: DragonBoss
+    field: tgSectorPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 2048086376001069308, guid: 8863ab845b668a341a006181dffa95e2,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2BossRush.prefab
+    component: DragonBoss
+    field: tgRectPrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Theam2/Thema2BossRush.prefab
+    component: DragonBoss
+    field: tgTrianglePrefab
+    oldValue: {fileID: 0}
+    newValue: {fileID: 5242621265897170424, guid: fdc1b5c85bb65704dae81957c01210b8,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: clawVFXPrefab
+    oldValue: {fileID: 5444956481936223230, guid: 9c4ed545eb90aeb44a5a897ecec71369,
+      type: 3}
+    newValue: {fileID: 6635008043572408531, guid: f2a326806204f9c47aa1dbd0e4fbde55,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: clawDdongVFXPrefab
+    oldValue: {fileID: 4271079350325345179, guid: 13fb635d6ce191146bf21222a1f5a995,
+      type: 3}
+    newValue: {fileID: 4908023031468490988, guid: 2fcd3f9436163164b9c1235f3a425ffa,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: rightleftVFXPrefab
+    oldValue: {fileID: 3678829192818157929, guid: f5912e2b1d9210f4491b7f046787de12,
+      type: 3}
+    newValue: {fileID: 4844560780675588613, guid: 380094b0aa3b40a41af9ebff5477f859,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/Thema1Boss.prefab
+    component: WolfBoss
+    field: updownVFXPrefab
+    oldValue: {fileID: 9033678372245388928, guid: c5b1fe53a88a2fd4db92c7c64b090c71,
+      type: 3}
+    newValue: {fileID: 6341347022362764678, guid: b127b86ffd97c224cb0729764bbf82c9,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: clawVFXPrefab
+    oldValue: {fileID: 5444956481936223230, guid: 9c4ed545eb90aeb44a5a897ecec71369,
+      type: 3}
+    newValue: {fileID: 6635008043572408531, guid: f2a326806204f9c47aa1dbd0e4fbde55,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: clawDdongVFXPrefab
+    oldValue: {fileID: 4271079350325345179, guid: 13fb635d6ce191146bf21222a1f5a995,
+      type: 3}
+    newValue: {fileID: 4908023031468490988, guid: 2fcd3f9436163164b9c1235f3a425ffa,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: rightleftVFXPrefab
+    oldValue: {fileID: 3678829192818157929, guid: f5912e2b1d9210f4491b7f046787de12,
+      type: 3}
+    newValue: {fileID: 4844560780675588613, guid: 380094b0aa3b40a41af9ebff5477f859,
+      type: 3}
+  - prefabPath: Assets/Prefabs/Enemy/BR_Thema1Boss.prefab
+    component: WolfBoss
+    field: updownVFXPrefab
+    oldValue: {fileID: 9033678372245388928, guid: c5b1fe53a88a2fd4db92c7c64b090c71,
+      type: 3}
+    newValue: {fileID: 6341347022362764678, guid: b127b86ffd97c224cb0729764bbf82c9,
+      type: 3}

@@ -1,14 +1,14 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class SpiderElite : Enemy
 {
-    [Header("·£´ı ±âº» °ø°İ ¼³Á¤")]
+    [Header("ëœë¤ ê¸°ë³¸ ê³µê²© ì„¤ì •")]
     public int attackPatternCount = 3;
     public float attackAnimTime = 1.0f;
     public float postAttackDelay = 1.5f;
 
-    [Header("¾ç¹ß ³»·ÁÂï±â")]
+    [Header("ì–‘ë°œ ë‚´ë ¤ì°ê¸°")]
     public GameObject stompIndicatorPrefab;
     public float doubleStompCooldown = 8f;
     public float doubleStompReadyTime = 0.8f;
@@ -18,7 +18,7 @@ public class SpiderElite : Enemy
 
     public float doubleStompRange = 5f;
 
-    [Header("È¸Àü ¼³Á¤")]
+    [Header("íšŒì „ ì„¤ì •")]
     public float turnSpeed = 8f;
     public float attackStartAngle = 8f;
     public float maxTurnTime = 1.0f;
@@ -118,18 +118,19 @@ public class SpiderElite : Enemy
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
 
+        // ë²”ìœ„ í‘œì‹œ í†µì¼(EffectLook E10): íŒì • ë°˜ì§€ë¦„(doubleStompRange) ì›ì´ doubleStompReadyTime ë™ì•ˆ ì°¨ì˜¤ë¦„
         if (stompIndicator != null)
         {
-            stompIndicator.SetActive(true);
-            stompIndicator.transform.localPosition = Vector3.zero;
-            stompIndicator.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            stompIndicator.transform.localScale = Vector3.one * doubleStompRange * 2f;
+            stompIndicator.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+            var stompTg = stompIndicator.GetComponent<Telegraph>();
+            stompTg.SetWorldSize(doubleStompRange * 2f, doubleStompRange * 2f);
+            stompTg.Play(doubleStompReadyTime);
         }
 
         yield return new WaitForSeconds(doubleStompReadyTime);
 
         if (stompIndicator != null)
-            stompIndicator.SetActive(false);
+            stompIndicator.GetComponent<Telegraph>().Finish();
 
         animator.SetTrigger("DoubleStomp");
         doubleStompTimer = doubleStompCooldown;

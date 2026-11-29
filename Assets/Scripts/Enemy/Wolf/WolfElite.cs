@@ -335,14 +335,15 @@ public class WolfElite : Enemy
         agent.ResetPath();
 
         RotateToTarget();
-        stompIndicator.SetActive(true);
-        stompIndicator.transform.localPosition = Vector3.zero;
-        stompIndicator.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-        stompIndicator.transform.localScale = Vector3.one * attackRange * 2f;
+        // 범위 표시 통일(EffectLook E10): 판정 반지름(attackRange) 원이 0.8초 동안 차오름
+        stompIndicator.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+        var stompTg = stompIndicator.GetComponent<Telegraph>();
+        stompTg.SetWorldSize(attackRange * 2f, attackRange * 2f);
+        stompTg.Play(0.8f);
 
         yield return new WaitForSeconds(0.8f);
 
-        stompIndicator.SetActive(false);
+        stompTg.Finish();
 
         animator.SetTrigger("DoubleStomp");
 
@@ -470,29 +471,25 @@ public class WolfElite : Enemy
 
         animator.SetTrigger("ChargeReady");
 
-        chargeIndicator.SetActive(true);
-
-        Vector3 forwardOffset = dir * (chargeDistance * 0.5f);
-        chargeIndicator.transform.position = transform.position + forwardOffset;
-        chargeIndicator.transform.rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(90f, 0, 0);
-        chargeIndicator.transform.localScale = new Vector3(2f, chargeDistance, 1f);
+        // 범위 표시 통일(EffectLook E10): 판정 = 돌진하는 동안 몸 위치의 구(반지름 1.5, 아래 OverlapSphere) →
+        // 몸 뒤 1.5 에서 앞으로 (chargeDistance + 3), 폭 3 의 사각이 1.5초 동안 차오름(옛: 폭 2 · 길이 chargeDistance, 알파 0.2 → 0.7)
+        const float chargeHitRadius = 1.5f;
+        chargeIndicator.transform.SetPositionAndRotation(transform.position - dir * chargeHitRadius, Quaternion.LookRotation(dir));
+        var chargeTg = chargeIndicator.GetComponent<Telegraph>();
+        chargeTg.SetWorldSize(chargeHitRadius * 2f, chargeDistance + chargeHitRadius * 2f);
+        chargeTg.Play(1.5f);
 
         float t = 0;
-        Renderer rend = chargeIndicator.GetComponentInChildren<Renderer>();
-        Color baseColor = rend.material.color;
 
         while (t < 1.5f)
         {
             if (_isDead) yield break;
             t += Time.deltaTime;
 
-            float alpha = Mathf.Lerp(0.2f, 0.7f, t / 1.5f);
-            rend.material.color = new Color(baseColor.r, baseColor.g, baseColor.b, alpha);
-
             yield return null;
         }
 
-        chargeIndicator.SetActive(false);
+        chargeTg.Finish();
         PlayWolfDashSound();
         animator.SetTrigger("Charge");
         yield return new WaitForSeconds(0.1f);

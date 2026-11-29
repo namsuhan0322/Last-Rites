@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Unity.Behavior;
 using Unity.Properties;
@@ -63,7 +63,7 @@ public partial class DragonChargeAttackAction : Action
 
         timer += Time.deltaTime;
 
-        // 0�ܰ�: �غ��ڼ� + �÷��̾� ���� ���� + ���� ����
+        // 0단계: 준비자세 + 플레이어 방향 추적 + 장판 추적
         if (phase == 0)
         {
             FollowTargetAndIndicator();
@@ -71,7 +71,7 @@ public partial class DragonChargeAttackAction : Action
             if (timer >= boss.chargeReadyTime)
             {
                 if (indicator != null)
-                    UnityEngine.Object.Destroy(indicator);
+                    UnityEngine.Object.Destroy(indicator, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
                 timer = 0f;
                 phase = 1;
@@ -84,7 +84,7 @@ public partial class DragonChargeAttackAction : Action
             return Status.Running;
         }
 
-        // 1�ܰ�: ���� ����� �� 0.8�� ���
+        // 1단계: 장판 사라진 뒤 0.8초 대기
         if (phase == 1)
         {
             if (timer >= boss.chargeStartDelay)
@@ -102,7 +102,7 @@ public partial class DragonChargeAttackAction : Action
             return Status.Running;
         }
 
-        // 2�ܰ�: ���� �ִ� ���� ��
+        // 2단계: 돌진 애니 진행 중
         if (phase == 2)
         {
             CheckChargeHit();
@@ -151,21 +151,12 @@ public partial class DragonChargeAttackAction : Action
 
         if (indicator != null)
         {
-            Vector3 forwardOffset =
-                boss.transform.forward *
-                ((boss.chargeDistance * 0.5f) + boss.chargeIndicatorForwardOffset);
-
-            indicator.transform.position =
-                boss.transform.position + forwardOffset;
-
-            indicator.transform.rotation =
-                Quaternion.LookRotation(boss.transform.forward);
-
-            float scaleZ =
-                boss.chargeDistance / boss.chargeIndicatorBaseLength;
-
-            indicator.transform.localScale =
-                new Vector3(7f, 1f, scaleZ);
+            // 범위 표시 통일(EffectLook E10): 판정 = 돌진하는 동안 보스 위치의 구(반지름 chargeHitRadius) →
+            // 보스 뒤 반지름만큼에서 앞으로 (실제 움직이는 거리 + 반지름 × 2), 폭 = 반지름 × 2 의 사각(옛: 머리 앞 chargeIndicatorForwardOffset 부터 그림).
+            // 실제 거리는 루트 모션 23.3(부분 3a-2 재기, V9 — 칸 chargeDistance 9.5 는 돌진을 시작하는 거리)
+            Vector3 fwd = boss.transform.forward;
+            indicator.transform.SetPositionAndRotation(boss.transform.position - fwd * boss.chargeHitRadius, Quaternion.LookRotation(fwd));
+            indicator.GetComponent<Telegraph>().SetWorldSize(boss.chargeHitRadius * 2f, EffectLookMeasured.ChargeLength(boss.chargeHitRadius));
         }
     }
 
@@ -198,7 +189,7 @@ public partial class DragonChargeAttackAction : Action
     protected override void OnEnd()
     {
         if (indicator != null)
-            UnityEngine.Object.Destroy(indicator);
+            UnityEngine.Object.Destroy(indicator, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
         if (boss != null)
         {

@@ -106,6 +106,7 @@ public class ShowShopUI : MonoBehaviour
 
     private void OpenShop()
     {
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         if (shopUI != null) shopUI.SetActive(true);
         if (interactionPrompt != null) interactionPrompt.SetActive(false);
 
@@ -114,6 +115,7 @@ public class ShowShopUI : MonoBehaviour
 
     private void CloseShop()
     {
+        if (shopUI != null && shopUI.activeSelf) SoundFx.PlayUI(SoundId.UIPopupClose);   // 범위 밖으로 나갈 때는 닫혀 있어도 불림 — 열려 있을 때만
         if (shopUI != null) shopUI.SetActive(false);
 
         if (_isPlayerInRange && interactionPrompt != null)

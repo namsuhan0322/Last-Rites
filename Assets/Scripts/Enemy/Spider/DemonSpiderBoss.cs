@@ -1,14 +1,14 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class DemonSpiderBoss : Enemy
 {
-    [Header("���� �⺻ ���� ����")]
+    [Header("랜덤 기본 공격 설정")]
     public int attackPatternCount = 3;
     public float attackAnimTime = 1.0f;
     public float postAttackDelay = 1.5f;
 
-    [Header("��� �������")]
+    [Header("양발 내려찍기")]
     public GameObject stompIndicatorPrefab;
     public float doubleStompCooldown = 8f;
     public float doubleStompReadyTime = 0.8f;
@@ -18,13 +18,13 @@ public class DemonSpiderBoss : Enemy
 
     public float doubleStompRange = 5f;
 
-    [Header("2������ ����")]
+    [Header("2페이즈 설정")]
     public float phase2HpPercent = 0.4f;
     public float phaseRoarTime = 2.0f;
     public bool isPhase2 = false;
     private bool phase2Started = false;
 
-    [Header("2������ ���� ��ų")]
+    [Header("2페이즈 점프 스킬")]
     public float jumpSkillCooldown = 10f;
     public float jumpSkillUseRange = 15f;
     public float jumpUpTime = 0.6f;
@@ -37,7 +37,7 @@ public class DemonSpiderBoss : Enemy
     public float jumpDamageRange = 4f;
     public int jumpDamage = 40;
 
-    [Header("ȸ�� ����")]
+    [Header("회전 설정")]
     public float turnSpeed = 8f;
     public float attackStartAngle = 8f;
     public float maxTurnTime = 1.0f;
@@ -62,6 +62,14 @@ public class DemonSpiderBoss : Enemy
 
         if (jumpIndicator != null)
             jumpIndicator.SetActive(false);
+
+        // 범위 표시 통일(EffectLook E10): 점프 표시도 내려찍기와 같은 범위 표시 프리팹으로 새로 만듦
+        // (옛 jumpIndicator 는 보스 안에 놓인 오브젝트라 메뉴가 바꿀 수 없음 — 숨기기만 하고 지우지 않음)
+        if (stompIndicatorPrefab != null && stompIndicatorPrefab.GetComponent<Telegraph>() != null)
+        {
+            jumpIndicator = Instantiate(stompIndicatorPrefab);
+            jumpIndicator.SetActive(false);
+        }
     }
 
     protected override void Update()
@@ -108,7 +116,7 @@ public class DemonSpiderBoss : Enemy
         }
     }
 
-    //2������ �ΰ�?
+    //2페이지 인가?
     void CheckPhase2()
     {
         if (phase2Started || isPhase2)
@@ -164,18 +172,19 @@ public class DemonSpiderBoss : Enemy
         animator.SetBool("Walk", false);
         animator.SetBool("Run", false);
 
+        // 범위 표시 통일(EffectLook E10): 판정 반지름(doubleStompRange) 원이 doubleStompReadyTime 동안 차오름
         if (stompIndicator != null)
         {
-            stompIndicator.SetActive(true);
-            stompIndicator.transform.localPosition = Vector3.zero;
-            stompIndicator.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            stompIndicator.transform.localScale = Vector3.one * doubleStompRange * 2f;
+            stompIndicator.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+            var stompTg = stompIndicator.GetComponent<Telegraph>();
+            stompTg.SetWorldSize(doubleStompRange * 2f, doubleStompRange * 2f);
+            stompTg.Play(doubleStompReadyTime);
         }
 
         yield return new WaitForSeconds(doubleStompReadyTime);
 
         if (stompIndicator != null)
-            stompIndicator.SetActive(false);
+            stompIndicator.GetComponent<Telegraph>().Finish();
 
         animator.SetTrigger("DoubleStomp");
         doubleStompTimer = doubleStompCooldown;
@@ -278,10 +287,20 @@ public class DemonSpiderBoss : Enemy
 
         if (jumpIndicator != null)
         {
-            jumpIndicator.SetActive(true);
-            jumpIndicator.transform.position = lockedLandPos + Vector3.up * 0.02f;
-            jumpIndicator.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-            jumpIndicator.transform.localScale = Vector3.one * jumpDamageRange * 2f;
+            // 범위 표시 통일(EffectLook E10): 판정 반지름(jumpDamageRange) 원 — 따라가기 + 멈춤 + 떨어지기 동안 차오름
+            jumpIndicator.transform.SetPositionAndRotation(lockedLandPos + Vector3.up * 0.02f, Quaternion.identity);
+            var jumpTg = jumpIndicator.GetComponent<Telegraph>();
+            if (jumpTg != null)
+            {
+                jumpTg.SetWorldSize(jumpDamageRange * 2f, jumpDamageRange * 2f);
+                jumpTg.Play(indicatorFollowTime + indicatorStopTime + fallTime);
+            }
+            else
+            {
+                jumpIndicator.SetActive(true);
+                jumpIndicator.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                jumpIndicator.transform.localScale = Vector3.one * jumpDamageRange * 2f;
+            }
         }
 
         float followTimer = 0f;
@@ -335,8 +354,13 @@ public class DemonSpiderBoss : Enemy
 
         transform.position = fallEndPos;
 
+        // 범위 표시 통일: 범위 표시면 번쩍 후 스스로 사라짐
         if (jumpIndicator != null)
-            jumpIndicator.SetActive(false);
+        {
+            var landTg = jumpIndicator.GetComponent<Telegraph>();
+            if (landTg != null) landTg.Finish();
+            else jumpIndicator.SetActive(false);
+        }
 
         DealJumpDamage(fallEndPos);
 

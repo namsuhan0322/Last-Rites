@@ -107,7 +107,7 @@ public partial class DragonJumpAttackAction : Action
             if (timer >= boss.warningShowTime)
             {
                 if (warningObj != null)
-                    GameObject.Destroy(warningObj);
+                    GameObject.Destroy(warningObj, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
                 phase = 3;
                 timer = 0f;
@@ -157,6 +157,8 @@ public partial class DragonJumpAttackAction : Action
                 boss.StartJumpAttackCooldown();
                 boss.StartGlobalAttackRecovery();
                 boss.Idle();
+                // [진단] 임시(용 2페이즈 끼임 조사): 점프 공격이 끝난 뒤 SkyLoop 트리거가 남는지 확인
+                Debug.Log($"[DragonJumpAttackAction][진단] 점프 공격 끝 {DragonMeteorAttackAction.DiagState(boss, boss.GetComponent<Animator>(), landPos.y)}");
                 return Status.Success;
             }
 
@@ -169,7 +171,7 @@ public partial class DragonJumpAttackAction : Action
     protected override void OnEnd()
     {
         if (warningObj != null)
-            GameObject.Destroy(warningObj);
+            GameObject.Destroy(warningObj, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
         if (boss != null)
             boss.SetManualMoveMode(false);

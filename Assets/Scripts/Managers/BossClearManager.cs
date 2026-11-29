@@ -41,6 +41,7 @@ public class BossClearManager : MonoBehaviour
 
         bossHp.SetActive(false);
 
+        SoundFx.PlayUI(SoundId.UIBossClear);
         clearPanel.SetActive(true);
         canvasGroup.alpha = 0f;
         panelTransform.localScale = Vector3.one * startScale;

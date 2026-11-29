@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Telegraph
+  m_Shader: {fileID: 4800000, guid: 7704e08450ae6bb42adcc98e4efab8b3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _TG_Alpha: 1
+    - _TG_Flash: 0
+    - _TG_Hole: 0
+    - _TG_NoiseScale: 3
+    - _TG_Param: 30
+    - _TG_Progress: 0.5
+    - _TG_Shape: 0
+    - _TG_Size: 2
+    m_Colors:
+    - _TG_Fill: {r: 0.522, g: 0.044, b: 0.062, a: 0.72}
+    - _TG_Forward: {r: 0, g: 1, b: 0, a: 0}
+    - _TG_Look: {r: 0.45, g: 0.06, b: 0.2, a: 0.35}
+    - _TG_Origin: {r: 0, g: 0, b: 0, a: 0}
+    - _TG_Rim: {r: 2.2, g: 0.141, b: 0.236, a: 0}
+    - _TG_Widths: {r: 0.25, g: 0.17, b: 0.22, a: 0.07}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

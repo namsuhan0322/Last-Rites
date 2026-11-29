@@ -37,20 +37,18 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Kuzar_Blue_Body
-  m_Shader: {fileID: -6465566751694194690, guid: 38fbdfc05eb118b439cadf4899477678,
-    type: 3}
+  m_Shader: {fileID: 4800000, guid: 94e1515f0384a544daf1da059e01d888, type: 3}
   m_Parent: {fileID: 2100000, guid: 8a15e9a9a7c4a6740b23a05e177b55ed, type: 2}
   m_ModifiedSerializedProperties: 18
   m_ValidKeywords:
-  - _BUILTIN_ALPHATEST_ON
-  - _BUILTIN_AlphaClip
-  m_InvalidKeywords:
-  - _DISABLE_SSR_TRANSPARENT
+  - _COLOR_ADJUST
   - _EMISSION
+  - _NORMALMAP
+  m_InvalidKeywords: []
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 2000
+  m_CustomRenderQueue: -1
   stringTagMap:
     MotionVector: User
     RenderType: Opaque
@@ -68,12 +66,20 @@ Material:
         m_Texture: {fileID: 2800000, guid: cacdc1df3d2c8694e9c88da0b57230c9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 4aa19f88d8b5501428ce35d78f6f5bde, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _EmissionMap:
         m_Texture: {fileID: 2800000, guid: 4fec81dc1036163428f5ab4dcaf6b286, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: cacdc1df3d2c8694e9c88da0b57230c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: 0c624a536ffb6e04c85d1fa269d6e100, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:

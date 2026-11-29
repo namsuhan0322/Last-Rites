@@ -43,7 +43,7 @@ public class ShopAIUnlockManager : MonoBehaviour
         Debug.Log($"ShopAIUnklockManager Start {Time.realtimeSinceStartup}");
 
         if (confirmBtn != null) confirmBtn.onClick.AddListener(OnConfirmUnlock);
-        if (cancelBtn != null) cancelBtn.onClick.AddListener(ClosePopup);
+        if (cancelBtn != null) cancelBtn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UICancel); ClosePopup(); });
 
         if (shopPanel != null) shopPanel.SetActive(false);
         if (popupPanel != null) popupPanel.SetActive(false);
@@ -220,11 +220,13 @@ public class ShopAIUnlockManager : MonoBehaviour
         if (popupAiDesc != null) popupAiDesc.text = "해당 동료를 정말로 해금하시겠습니까?";
         if (popupAiImage != null) popupAiImage.sprite = aiData.aiIcon;
 
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         popupPanel.SetActive(true);
     }
 
     private void ClosePopup()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         popupPanel.SetActive(false);
     }
 
@@ -251,6 +253,7 @@ public class ShopAIUnlockManager : MonoBehaviour
             InventoryManager.Instance.AddItem(unlockData.AI_Id, 1);
 
             DataManager.Instance.SaveAllData();
+            SoundFx.PlayUI(SoundId.UIPurchase);
             Debug.Log($"<color=cyan>[해금 성공] 동료 '{unlockData.AI_Id}'가 합류했습니다!</color>");
 
             GenerateShopSlots(); // UI 실루엣 상태 갱신을 위해 슬롯 다시 생성
@@ -259,6 +262,7 @@ public class ShopAIUnlockManager : MonoBehaviour
         }
         else
         {
+            SoundFx.PlayUI(SoundId.UIDeny);
             Debug.Log("<color=red>[해금 실패] 재료가 부족합니다.</color>");
         }
     }

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
@@ -14,36 +14,40 @@ public class UISystemPopup : SingletonMono<UISystemPopup>
     public Button yesButton;
     public Button noButton;
 
-    // ÆË¾÷À» ¶ç¿ì´Â ÇÔ¼ö
+    // íŒì—…ì„ ë„ìš°ëŠ” í•¨ìˆ˜
     public void ShowPopup(string title, string content, Action onYes, Action onNo = null)
     {
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         popupPanel.SetActive(true);
 
-        // ÅØ½ºÆ® ¼³Á¤
+        // í…ìŠ¤íŠ¸ ì„¤ì •
         titleText.text = title;
         contentText.text = content;
 
-        // ±âÁ¸ ¹öÆ° ÀÌº¥Æ® ÃÊ±âÈ­
+        // ê¸°ì¡´ ë²„íŠ¼ ì´ë²¤íŠ¸ ì´ˆê¸°í™”
         yesButton.onClick.RemoveAllListeners();
         noButton.onClick.RemoveAllListeners();
 
-        // '¿¹' ¹öÆ° ¼³Á¤
+        // 'ì˜ˆ' ë²„íŠ¼ ì„¤ì •
         yesButton.onClick.AddListener(() =>
         {
-            onYes?.Invoke(); // Àü´Ş¹ŞÀº ±â´É ½ÇÇà
-            ClosePopup();    // ÆË¾÷ ´İ±â
+            SoundFx.PlayUI(SoundId.UIConfirm);
+            onYes?.Invoke(); // ì „ë‹¬ë°›ì€ ê¸°ëŠ¥ ì‹¤í–‰
+            ClosePopup();    // íŒì—… ë‹«ê¸°
         });
 
-        // '¾Æ´Ï¿ä' ¹öÆ° ¼³Á¤
+        // 'ì•„ë‹ˆìš”' ë²„íŠ¼ ì„¤ì •
         noButton.onClick.AddListener(() =>
         {
-            onNo?.Invoke();  // Àü´Ş¹ŞÀº ±â´É ½ÇÇà
-            ClosePopup();    // ÆË¾÷ ´İ±â
+            SoundFx.PlayUI(SoundId.UICancel);
+            onNo?.Invoke();  // ì „ë‹¬ë°›ì€ ê¸°ëŠ¥ ì‹¤í–‰
+            ClosePopup();    // íŒì—… ë‹«ê¸°
         });
     }
 
     public void ClosePopup()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         popupPanel.SetActive(false);
     }
 }

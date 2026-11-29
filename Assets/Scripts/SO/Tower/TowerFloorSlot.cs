@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
@@ -33,20 +33,23 @@ public class TowerFloorSlot : MonoBehaviour, IPointerClickHandler
     {
         if (myData == null)
         {
-            Debug.LogWarning("TowerFloorSlot¿¡ myData°¡ ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("TowerFloorSlotì— myDataê°€ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
         if (TowerManager.Instance == null)
         {
-            Debug.LogWarning("TowerManager.Instance°¡ ¾ø½À´Ï´Ù. ·Îºñ¾À¿¡ TowerManager¸¦ ¹èÄ¡ÇÏ¼¼¿ä.");
+            Debug.LogWarning("TowerManager.Instanceê°€ ì—†ìŠµë‹ˆë‹¤. ë¡œë¹„ì”¬ì— TowerManagerë¥¼ ë°°ì¹˜í•˜ì„¸ìš”.");
             return;
         }
 
         bool unlocked = TowerManager.Instance.IsFloorUnlocked(myData.floor);
 
         if (!unlocked)
+        {
+            SoundFx.PlayUI(SoundId.UIDeny);   // ì ê¸´ ì¸µ(ì‚¬ìš´ë“œ ê°œí¸ 1b)
             return;
+        }
 
         onClick?.Invoke(this);
     }
@@ -84,7 +87,7 @@ public class TowerFloorSlot : MonoBehaviour, IPointerClickHandler
             }
         }
 
-        // Å¬¸®¾îÇÑ Ãş¸¸ È¸Àü ÀÌÆåÆ® ON
+        // í´ë¦¬ì–´í•œ ì¸µë§Œ íšŒì „ ì´í™íŠ¸ ON
         if (rotateLight != null)
         {
             rotateLight.SetActive(cleared);

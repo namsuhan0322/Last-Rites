@@ -98,7 +98,7 @@ public class MixerController : MonoBehaviour
     private void UpdateMixer(string param, float volume)
     {
         if (audioMixer != null)
-            audioMixer.SetFloat(param, Mathf.Log10(Mathf.Max(0.0001f, volume)) * 20);
+            audioMixer.SetFloat(param, SoundRules.StepToDb(Mathf.RoundToInt(volume * SoundRules.VolumeSteps)));   // 같은 식(0칸 −80dB), 사운드 개편 명세 3.3
     }
 
     #endregion

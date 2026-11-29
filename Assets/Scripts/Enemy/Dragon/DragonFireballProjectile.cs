@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class DragonFireballProjectile : MonoBehaviour
@@ -7,11 +7,11 @@ public class DragonFireballProjectile : MonoBehaviour
     [SerializeField] private float speed = 12f;
     [SerializeField] private float lifeTime = 5f;
 
-    [Header("�浹")]
+    [Header("충돌")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask targetLayer;
 
-    [Header("����")]
+    [Header("폭발")]
     [SerializeField] private GameObject explosionEffect;
     [SerializeField] private float explosionRadius = 2.5f;
 
@@ -67,6 +67,16 @@ public class DragonFireballProjectile : MonoBehaviour
         }
     }
 
+    // 이펙트 크기(EffectLook 5b, 명세 E31): 터지는 이펙트를 폭발 반지름(explosionRadius = 용 범위 표시 원 5)에 맞춤(코드가 크기를 안 건드리던 이펙트라 옛 배율 1).
+    // 조절 창 미리 보기(DragonBoss.PreviewFit)가 프리팹의 이 부품으로 부름 — 피해 판정 없음
+    public void SpawnExplosionVFX(Vector3 position)
+    {
+        if (explosionEffect == null) return;
+        GameObject fx = Instantiate(explosionEffect, position, Quaternion.identity);
+        fx.transform.localScale *= EffectFit.Scale(FitAttack.DragonFireball, FitUse.DragonFireball, 1f, explosionRadius, position, Vector3.forward, position);
+        Destroy(fx, 3f);
+    }
+
     private void Explode(Vector3 position)
     {
         exploded = true;
@@ -74,11 +84,7 @@ public class DragonFireballProjectile : MonoBehaviour
         SoundManager.Instance.PlaySound("DragonFireballExplosion");
 
 
-        if (explosionEffect != null)
-        {
-            GameObject fx = Instantiate(explosionEffect, position, Quaternion.identity);
-            Destroy(fx, 3f);
-        }
+        SpawnExplosionVFX(position);   // 이펙트 크기(EffectLook 5b): 폭발 반지름(= 범위 표시 원)에 맞춤 — 조절 창 미리 보기도 같은 함수
 
         HashSet<Actor> damagedTargets = new HashSet<Actor>();
 

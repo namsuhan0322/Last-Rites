@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,7 +54,7 @@ public class TowerInfoUI : MonoBehaviour
 
         if (data == null)
         {
-            Debug.LogWarning($"{floor}Ãş SO ¾øÀ½");
+            Debug.LogWarning($"{floor}ì¸µ SO ì—†ìŒ");
             return;
         }
 
@@ -67,7 +67,7 @@ public class TowerInfoUI : MonoBehaviour
 
     public void DisableNextFloorButton()
     {
-        Debug.Log("¹öÆ° ºñÈ°¼ºÈ­");
+        Debug.Log("ë²„íŠ¼ ë¹„í™œì„±í™”");
 
         if (nextFloorButton != null)
             nextFloorButton.interactable = false;
@@ -96,7 +96,12 @@ public class TowerInfoUI : MonoBehaviour
         int nextFloor = TowerManager.Instance.selectedFloor + 1;
 
         if (!TowerManager.Instance.IsFloorUnlocked(nextFloor))
+        {
+            SoundFx.PlayUI(SoundId.UIDeny);   // ì ê¸´ ë‹¤ìŒ ì¸µ(ì‚¬ìš´ë“œ ê°œí¸ 1b)
             return;
+        }
+
+        SoundFx.PlayUI(SoundId.UIEnter);
 
         TowerManager.Instance.SelectFloor(nextFloor);
 

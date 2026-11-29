@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc425dd67baaac4fa944113f8994bab, type: 3}
+  m_Name: ShaderLookStyle
+  m_EditorClassIdentifier: Assembly-CSharp::ShaderLookStyle
+  shadowColor: {r: 0.52, g: 0.46, b: 0.6, a: 1}
+  midColor: {r: 0.8, g: 0.64, b: 0.62, a: 1}
+  rampShadow: 0.05
+  rampMid: 0.22
+  rampLit: 0.5
+  brushStrength: 0.35
+  brushTexture: {fileID: 2800000, guid: dc120d887c6029f4dab4c44fcafec9c8, type: 3}
+  rimColor: {r: 1, g: 0.95, b: 0.85, a: 1}
+  rimStart: 0.8
+  rimEnd: 0.93
+  ambientStrength: 1
+  highlightStrength: 0.3

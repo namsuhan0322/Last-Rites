@@ -45,7 +45,7 @@ public class WeaponLoadoutManager : MonoBehaviour
 
         // 팝업 버튼 리스너 연결
         if (confirmBtn != null) confirmBtn.onClick.AddListener(OnConfirmEquip);
-        if (cancelBtn != null) cancelBtn.onClick.AddListener(ClosePopup);
+        if (cancelBtn != null) cancelBtn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UICancel); ClosePopup(); });
         if (popupPanel != null) popupPanel.SetActive(false);
 
         GenerateWeaponSlots();
@@ -140,11 +140,13 @@ public class WeaponLoadoutManager : MonoBehaviour
         if (popupWeaponDesc != null) popupWeaponDesc.text = "이 무기로 장착하시겠습니까?";
         if (popupWeaponImage != null) popupWeaponImage.sprite = data.weaponIcon;
 
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         popupPanel.SetActive(true);
     }
 
     private void ClosePopup()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         if (popupPanel != null) popupPanel.SetActive(false);
     }
 
@@ -157,6 +159,7 @@ public class WeaponLoadoutManager : MonoBehaviour
         WeaponSO weaponData = _currentSelectedSlot.myData as WeaponSO;
         if (weaponData == null) return;
 
+        SoundFx.PlayUI(SoundId.UIEquip);
         _player.ChangeWeapon(weaponData);
         UpdateRightPanel(weaponData);
         ClosePopup();

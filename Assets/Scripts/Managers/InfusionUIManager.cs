@@ -37,7 +37,7 @@ public class InfusionUIManager : MonoBehaviour
 
         if (infusionDB != null) infusionDB.Initialize();
         if (confirmBtn != null) confirmBtn.onClick.AddListener(OnConfirmImbue);
-        if (cancelBtn != null) cancelBtn.onClick.AddListener(ClosePopup);
+        if (cancelBtn != null) cancelBtn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UICancel); ClosePopup(); });
         if (popupPanel != null) popupPanel.SetActive(false);
 
         GenerateSlots();
@@ -168,6 +168,7 @@ public class InfusionUIManager : MonoBehaviour
 
         if (InventoryManager.Instance.GetItemAmount(infusion.Soul_Id) <= 0)
         {
+            SoundFx.PlayUI(SoundId.UIDeny);
             Debug.LogWarning("[속성 부여] 필요 소울이 부족합니다!");
             return;
         }
@@ -176,11 +177,13 @@ public class InfusionUIManager : MonoBehaviour
         if (popupDescText != null) popupDescText.text = "이 속성을 무기에 부여하시겠습니까?\n<color=red>(사용된 소울은 소모됩니다.)</color>";
         if (popupIconImage != null) popupIconImage.sprite = infusion.infusionIcon;
 
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         popupPanel.SetActive(true);
     }
 
     private void ClosePopup()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         popupPanel.SetActive(false);
     }
 
@@ -200,6 +203,7 @@ public class InfusionUIManager : MonoBehaviour
 
         // 3. 마스터 세이브
         DataManager.Instance.SaveAllData();
+        SoundFx.PlayUI(SoundId.UIPurchase);
         Debug.Log($"<color=cyan>[속성 부여 성공] 장착된 무기에 '{infusion.infusionName}'(이)가 부여되었습니다!</color>");
 
         ClosePopup();

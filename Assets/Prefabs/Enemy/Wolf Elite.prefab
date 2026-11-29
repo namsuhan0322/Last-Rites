@@ -2034,11 +2034,13 @@ MonoBehaviour:
   doubleStompDamage: 15
   stompCooldown: 7
   doubleStompCooldown: 12
-  stompIndicatorPrefab: {fileID: 1949041719786370152}
+  stompIndicatorPrefab: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+    type: 3}
   chargeCooldown: 10
   chargeDistance: 10
   chargeSpeed: 20
-  chargeIndicatorPrefab: {fileID: 2305880667250611829}
+  chargeIndicatorPrefab: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+    type: 3}
   skillRecoveryTime: 2
   rotateSpeed: 0.6
 --- !u!1 &6720238812539994233
@@ -2875,12 +2877,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bf9b84c596cfa504abaa027acf8cbbb8, type: 3}
---- !u!1 &1949041719786370152 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3676882276806191546, guid: bf9b84c596cfa504abaa027acf8cbbb8,
-    type: 3}
-  m_PrefabInstance: {fileID: 2885272361404079570}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &9169055982545681094 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6284083040514746132, guid: bf9b84c596cfa504abaa027acf8cbbb8,
@@ -2960,12 +2956,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 118de4c81341f0e4bacc52f5f87f3ca9, type: 3}
---- !u!1 &2305880667250611829 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1461664960358629000, guid: 118de4c81341f0e4bacc52f5f87f3ca9,
-    type: 3}
-  m_PrefabInstance: {fileID: 3767475177234262269}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7875598492582264553 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6414108473483712020, guid: 118de4c81341f0e4bacc52f5f87f3ca9,

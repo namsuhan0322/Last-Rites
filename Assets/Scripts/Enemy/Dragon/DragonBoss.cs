@@ -218,6 +218,18 @@ public class DragonBoss : Enemy
     public int tornadoProjectileDamage = 30;
     public float tornadoSpreadAngle = 60f;
 
+    [Header("범위 표시 통일(EffectLook 부분 3b) — 메뉴 1 이 범위 표시 프리팹을 연결")]
+    [SerializeField] private GameObject tgCirclePrefab;
+    [SerializeField] private GameObject tgSectorPrefab;
+    [SerializeField] private GameObject tgRectPrefab;
+    [SerializeField] private GameObject tgTrianglePrefab;
+    private DragonTelegraphs _tg;
+    // 용 새 범위 표시 7가지(명세 3.4 · E17 · E18) — 공격 시작(Play…)과 판정 이벤트에서 한 줄씩 부름
+    private DragonTelegraphs Tg => _tg ??= new DragonTelegraphs(transform, tgCirclePrefab, tgSectorPrefab, tgRectPrefab, tgTrianglePrefab);
+    private BreathChargeWarning _warn;
+    // 기 모으기 경고(EffectLook 부분 4a): 화면 가장자리 진홍 · 보스 붉게 빛남 · 날개 약점 금빛 고리 — 처음 쓸 때 붙임(명세 3.5 · E6)
+    private BreathChargeWarning Warn => _warn != null ? _warn : (_warn = BreathChargeWarning.For(gameObject));
+
     [Header("fbx모음")]
     [Header("날개 내려찍기 이펙트")]
     [SerializeField] private GameObject leftWingSlamEffectPrefab;
@@ -357,12 +369,16 @@ public class DragonBoss : Enemy
         agent.updateRotation = false;
         agent.speed = PatrolSpeed;
 
-        phase2EnvironmentEffect.SetActive(false);
+        // 2페이즈 눈보라는 Thema2 씬 물체라 보스 러시 프리팹은 칸이 비어 있다 → 비어 있으면 건너뜀 (DragonPhase2 결정 D2)
+        if (phase2EnvironmentEffect != null)
+            phase2EnvironmentEffect.SetActive(false);
     }
 
     protected override void EnemyAIUpdate()
     {
         if (_isDead) return;
+
+        DiagAgentWatch();   // [진단] 임시(R24 내비메시 오류 조사): agent 가 내비메시에서 떨어지는 프레임 기록 — 일시정지 중에도 Update 는 돈다
 
         if (globalAttackRecoveryTimer > 0f)
             globalAttackRecoveryTimer -= Time.deltaTime;
@@ -649,12 +665,15 @@ public class DragonBoss : Enemy
             animator.SetTrigger("LeftWingSlam");
         else if (moveType == 9)
             animator.SetTrigger("RightWingSlam");
+        if (moveType == 8 || moveType == 9) Tg.WingSlam(moveType == 8, wingSlamDuration);   // 범위 표시(EffectLook 3b)
     }
 
     public void DisableAllWingHitboxes()
     {
         leftWingHitbox.DisableHitbox();
         rightWingHitbox.DisableHitbox();
+        Tg.WingSlamEnd(true);   // 범위 표시(EffectLook 3b)
+        Tg.WingSlamEnd(false);
     }
 
     public bool CanWingCombo()
@@ -670,12 +689,14 @@ public class DragonBoss : Enemy
     {
         animator.ResetTrigger("LeftWingSlam");
         animator.SetTrigger("LeftWingSlam");
+        Tg.WingSlam(true, wingSlamDuration);   // 범위 표시(EffectLook 3b)
     }
 
     public void PlayRightWingSlam()
     {
         animator.ResetTrigger("RightWingSlam");
         animator.SetTrigger("RightWingSlam");
+        Tg.WingSlam(false, wingSlamDuration);   // 범위 표시(EffectLook 3b)
     }
 
 
@@ -746,12 +767,15 @@ public class DragonBoss : Enemy
             animator.SetTrigger("LeftTailAttack");
         else if (moveType == 11)
             animator.SetTrigger("RightTailAttack");
+        if (moveType == 10 || moveType == 11) Tg.Tail(moveType == 10, tailAttackDuration);   // 범위 표시(EffectLook 3b)
     }
 
     public void DisableAllTailHitboxes()
     {
         leftTailHitbox.DisableHitbox();
         rightTailHitbox.DisableHitbox();
+        Tg.TailEnd(true);   // 범위 표시(EffectLook 3b)
+        Tg.TailEnd(false);
     }
 
     public bool CanFireball()
@@ -792,6 +816,7 @@ public class DragonBoss : Enemy
     {
         animator.ResetTrigger("Fireball");
         animator.SetTrigger("Fireball");
+        Tg.Fireball(GetLockedFireballTargetPosition(), fireballSpawnPoint != null ? fireballSpawnPoint.position : transform.position, EffectLookMeasured.FireballSpeed);   // 범위 표시(EffectLook 3b)
     }
     //파이어볼 쏘기
     public void ShootFireball()
@@ -819,6 +844,7 @@ public class DragonBoss : Enemy
 
         if (projectile != null)
             projectile.Init(dir, this);
+        Tg.FireballShot(fireball);   // 범위 표시(EffectLook 3b)
     }
 
     public bool CanJumpAttack()
@@ -857,20 +883,12 @@ public class DragonBoss : Enemy
         if (jumpWarningPrefab == null)
             return null;
 
-        GameObject warning = Instantiate(
-            jumpWarningPrefab,
-            position + Vector3.up * 0.05f,
-            Quaternion.Euler(90f, 0f, 0f)
-        );
-
+        // 범위 표시 통일(EffectLook E10): 판정 반지름(jumpDamageRadius) 원이 warningShowTime 동안 차오름(옛: JumpWarningFill 이 0 → 지름으로 키움)
+        GameObject warning = Instantiate(jumpWarningPrefab, position + Vector3.up * 0.05f, Quaternion.identity);
         float size = jumpDamageRadius * 2f;
-
-        JumpWarningFill fill = warning.GetComponent<JumpWarningFill>();
-
-        if (fill != null)
-            fill.Init(size, warningShowTime);
-        else
-            warning.transform.localScale = new Vector3(size, size, 1f);
+        var tg = warning.GetComponent<Telegraph>();
+        tg.SetWorldSize(size, size);
+        tg.Play(warningShowTime);
 
         return warning;
     }
@@ -912,18 +930,21 @@ public class DragonBoss : Enemy
     {
         animator.ResetTrigger("LeftWingCrush");
         animator.SetTrigger("LeftWingCrush");
+        Tg.WingCrush(true, wingCrushTriangleLength, wingCrushTriangleWidth);   // 범위 표시(EffectLook 3b)
     }
 
     public void PlayRightWingCrush()
     {
         animator.ResetTrigger("RightWingCrush");
         animator.SetTrigger("RightWingCrush");
+        Tg.WingCrush(false, wingCrushTriangleLength, wingCrushTriangleWidth);   // 범위 표시(EffectLook 3b)
     }
 
     public void PlayFireBreath()
     {
         animator.ResetTrigger("FireBreath");
         animator.SetTrigger("FireBreath");
+        Tg.FrontBreath();   // 범위 표시(EffectLook 3b)
     }
     private void DoWingCrushTriangleDamage(Transform point)
     {
@@ -1044,6 +1065,7 @@ public class DragonBoss : Enemy
 
         if (damage != null)
             damage.Init(this);
+        Tg.FrontBreathStart(breath);   // 범위 표시(EffectLook 3b)
     }
 
 
@@ -1096,10 +1118,12 @@ public class DragonBoss : Enemy
 
         if (damage != null)
             damage.Init(this);
+        Tg.SideBreathStart();   // 범위 표시(EffectLook 3b)
     }
 
     public void StopAttachedBreath()
     {
+        Tg.SideBreathEnd();   // 범위 표시(EffectLook 3b)
         if (currentBreath != null)
         {
             Destroy(currentBreath);
@@ -1112,6 +1136,7 @@ public class DragonBoss : Enemy
     {
         animator.ResetTrigger("SideBreath");
         animator.SetTrigger("SideBreath");
+        Tg.SideBreath(sideBreathDuration);   // 범위 표시(EffectLook 3b)
     }
 
     public bool CanWingSlamBiteSideBreathCombo()
@@ -1493,6 +1518,7 @@ public class DragonBoss : Enemy
     public void CancelBreathCharge()
     {
         cancelBreathCharge = true;
+        if (_warn != null) _warn.Cancel();   // 기 모으기 경고(EffectLook 4a)
 
         SoundManager.Instance.StopSound("DragonCharge1");
 
@@ -1590,7 +1616,8 @@ public class DragonBoss : Enemy
             return null;
 
         GameObject indicator = Instantiate(chargeIndicatorPrefab);
-        indicator.SetActive(true);
+        // 범위 표시 통일(EffectLook E10): 돌진 준비 시간 동안 차오름(자리·크기는 DragonChargeAttackAction 이 매 프레임)
+        indicator.GetComponent<Telegraph>().Play(chargeReadyTime);
 
         return indicator;
     }
@@ -1662,22 +1689,18 @@ public class DragonBoss : Enemy
             Vector3 warningPos = position;
             warningPos.y += 0.1f;
 
-            warning = Instantiate(
-                meteorWarningPrefab,
-                warningPos,
-                meteorWarningPrefab.transform.rotation
-            );
-
+            // 범위 표시 통일(EffectLook E10): 판정 반지름(meteorHitRadius) 원이 meteorWarningTime 동안 차오름(옛: 고정 원)
+            warning = Instantiate(meteorWarningPrefab, warningPos, Quaternion.identity);
             float size = meteorHitRadius * 2f;
-
-            warning.transform.localScale =
-                new Vector3(size, size, 1f);
+            var tg = warning.GetComponent<Telegraph>();
+            tg.SetWorldSize(size, size);
+            tg.Play(meteorWarningTime);
         }
 
         yield return new WaitForSeconds(meteorWarningTime);
 
         if (warning != null)
-            Destroy(warning);
+            Destroy(warning, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
         PlayDragonMeteor3Sound();
         PlayMeteorImpactEffect(position);
@@ -1742,7 +1765,7 @@ public class DragonBoss : Enemy
 
         effect.transform.SetParent(null);
 
-        effect.transform.localScale *= meteorImpactEffectScale;
+        effect.transform.localScale *= EffectFit.Scale(FitAttack.DragonMeteorRain, FitUse.DragonMeteorRain, meteorImpactEffectScale, meteorHitRadius, spawnPos, transform.forward, spawnPos);   // 이펙트 크기(EffectLook 5b): 떨어진 곳의 원에 맞춤
 
         ParticleSystem[] particles =
             effect.GetComponentsInChildren<ParticleSystem>(true);
@@ -1787,7 +1810,7 @@ public class DragonBoss : Enemy
             SoundManager.Instance.PlaySound("WolfFireballExplosion");
 
             DoJumpWaveDamage(center, radius);
-            PlayMeteorComboImpactEffect(center, effectScale);
+            PlayMeteorWaveImpactEffect(center, effectScale, radius);   // 이펙트 크기(EffectLook 5b): 단계마다 판정 반지름에 맞춤(명세 E31 제안 ②)
 
             if (i < jumpImpactWaveCount - 1)
                 yield return new WaitForSeconds(jumpImpactWaveInterval);
@@ -1830,6 +1853,97 @@ public class DragonBoss : Enemy
         );
     }
 
+    // ── 이펙트 크기(EffectLook 5b, 명세 E31 제안 ② · E32 · E33) ──
+    // 메테오 충격파: 이 단계의 판정 반지름(radius)에 맞춤 — 옛 배율 = jumpLandImpactEffectScale × customScale.
+    // 이름을 따로 둔 것: 같은 이름의 함수가 둘이면 애니메이션 이벤트가 헷갈릴 수 있어서(옛 PlayMeteorComboImpactEffect 는 그대로 둠)
+    public void PlayMeteorWaveImpactEffect(Vector3 position, float customScale, float radius)
+    {
+        SpawnEffectOnGround(
+            jumpLandImpactEffectPrefab,
+            position,
+            EffectFit.Scale(FitAttack.DragonMeteorWave, FitUse.DragonMeteorWave, jumpLandImpactEffectScale * customScale, radius, position, transform.forward, position),
+            meteorComboImpactEffectSpeed,
+            jumpLandImpactEffectLifeTime
+        );
+    }
+
+    /// 조절 창(G) 미리 보기: 실제 값의 범위 표시(용 범위 표시 묶음 · 원) → 실제와 같은 이펙트 함수(피해 판정 없음). left = 왼쪽 날개 · 꼬리, target = 떨어지는 공격의 자리
+    public void PreviewFit(FitAttack a, bool left, Vector3 target) => StartCoroutine(PreviewFitRoutine(a, left, target));
+
+    private IEnumerator PreviewFitRoutine(FitAttack a, bool left, Vector3 target)
+    {
+        const float fill = 0.6f;   // 미리 보기 차오름(실제 공격은 각자의 시간)
+        switch (a)
+        {
+            case FitAttack.DragonJump:
+                PreviewCircle(transform.position, jumpDamageRadius, fill);
+                yield return new WaitForSeconds(fill);
+                EffectFit.ForceLogNext = true; PlayJumpLandImpactEffect(transform.position);
+                break;
+            case FitAttack.DragonMeteorWave:
+                PreviewCircle(transform.position, jumpDamageRadius, fill);
+                yield return new WaitForSeconds(fill);
+                float[] waveRadius = { jumpImpactWaveRadius1, jumpImpactWaveRadius2, jumpImpactWaveRadius3 };
+                float[] waveScale = { jumpImpactWaveEffectScale1, jumpImpactWaveEffectScale2, jumpImpactWaveEffectScale3 };
+                for (int i = 0; i < 3; i++)
+                {
+                    PreviewCircle(transform.position, waveRadius[i], 0.05f);   // 단계마다 판정 반지름 원을 잠깐(맞춘 크기와 비교하려고)
+                    EffectFit.ForceLogNext = true; PlayMeteorWaveImpactEffect(transform.position, waveScale[i], waveRadius[i]);
+                    yield return new WaitForSeconds(0.6f);
+                }
+                break;
+            case FitAttack.DragonMeteorRain:
+                PreviewCircle(target, meteorHitRadius, fill);
+                yield return new WaitForSeconds(fill);
+                EffectFit.ForceLogNext = true; PlayMeteorImpactEffect(target);
+                break;
+            case FitAttack.DragonWingSlam:
+                Tg.WingSlam(left, 2f);
+                yield return new WaitForSeconds(EffectLookMeasured.WingSlamHit);
+                Tg.WingSlamStart(left);
+                EffectFit.ForceLogNext = true;
+                if (left) PlayLeftWingSlamEffect(); else PlayRightWingSlamEffect();
+                yield return new WaitForSeconds(0.6f);
+                Tg.WingSlamEnd(left);
+                break;
+            case FitAttack.DragonTail:
+                Tg.Tail(left, 2f);
+                yield return new WaitForSeconds(left ? EffectLookMeasured.TailHitLeft : EffectLookMeasured.TailHitRight);
+                Tg.TailStart(left);
+                EffectFit.ForceLogNext = true;
+                if (left) PlayLeftTailAttackEffect(); else PlayRightTailAttackEffect();
+                yield return new WaitForSeconds(0.6f);
+                Tg.TailEnd(left);
+                break;
+            case FitAttack.DragonWingCrush:
+                Tg.WingCrush(left, wingCrushTriangleLength, wingCrushTriangleWidth);
+                yield return new WaitForSeconds(EffectLookMeasured.WingCrushHit);
+                Tg.WingCrushHit(left);
+                EffectFit.ForceLogNext = true;
+                SpawnWingCrushEffect(left ? leftWingCrushEffectPrefab : rightWingCrushEffectPrefab, left ? leftWingCrushPoint : rightWingCrushPoint);
+                break;
+            case FitAttack.DragonFireball:
+                PreviewCircle(target, EffectLookMeasured.FireballRadius, fill);
+                yield return new WaitForSeconds(fill);
+                var projectile = fireballPrefab != null ? fireballPrefab.GetComponent<DragonFireballProjectile>() : null;
+                EffectFit.ForceLogNext = true;
+                if (projectile != null) projectile.SpawnExplosionVFX(target);
+                break;
+        }
+    }
+
+    /// 미리 보기용 원 범위 표시(실제와 같은 TG_Circle · 지름 = 반지름 × 2), 차오른 뒤 번쩍하고 스스로 지워짐
+    private void PreviewCircle(Vector3 pos, float radius, float fill)
+    {
+        if (tgCirclePrefab == null) return;
+        var go = Instantiate(tgCirclePrefab, pos + Vector3.up * 0.01f, Quaternion.identity);
+        var tg = go.GetComponent<Telegraph>();
+        if (tg == null) { Destroy(go); return; }
+        tg.destroyWhenDone = true;
+        tg.SetWorldSize(radius * 2f, radius * 2f);
+        tg.Play(fill);
+    }
+
     public void StartMeteorRecovery()
     {
         globalAttackRecoveryTimer = meteorRecoveryTime;
@@ -1837,6 +1951,7 @@ public class DragonBoss : Enemy
 
     public void SyncAgentToTransform()
     {
+        DiagSync("시작");   // [진단] 임시(R24): Warp 전 — agent 켜짐 · 가장 가까운 내비메시가 3m 안인지
         if (agent == null || !agent.enabled)
             return;
 
@@ -1844,7 +1959,63 @@ public class DragonBoss : Enemy
         {
             agent.Warp(hit.position);
         }
+        DiagSync("끝");   // [진단] 임시(R24): Warp 뒤 내비메시 위로 돌아왔는지
     }
+
+    // ───── [진단] 임시(R24 내비메시 오류 조사) 묶음 시작 — 원인 확정 뒤 이 묶음 전체와 EnemyAIUpdate · SyncAgentToTransform 의 [진단] 줄을 지운다 ─────
+    // [역할] 용 agent 가 "켜짐 · 내비메시 위" 상태를 잃는 순간과 그때 상황(게임 속도 · 일시정지 · 위치 · 루트 모션)을 남긴다.
+    // [이유] 2026-11-18 Thema2 Play 에서 일시정지 → 재개 뒤 용 agent 만 떨어져 오류가 2129줄 났는데, 코드만으로는 떨어진 순간 · 이유를 못 좁힘.
+    // [근거] 사용자 결정 A (진단 로그 넣고 재현 테스트). 상태가 바뀔 때만 한 줄 → 매 프레임 찍지 않는다.
+    private bool _diagHasLast;          // [진단]
+    private bool _diagLastEnabled;      // [진단]
+    private bool _diagLastOnMesh;       // [진단]
+    private Vector3 _diagLastPos;       // [진단] 직전 프레임 몸 위치(떨어지기 바로 전에 얼마나 움직였는지)
+    private Vector3 _diagLastAgentPos;  // [진단] 마지막으로 내비메시 위였을 때 agent 위치(떨어진 뒤에는 agent 위치를 못 읽으므로 기억해 둠)
+
+    private void DiagAgentWatch()   // [진단]
+    {
+        if (agent == null) return;
+
+        bool en = agent.enabled;
+        bool on = en && agent.isOnNavMesh;
+
+        if (!_diagHasLast || en != _diagLastEnabled || on != _diagLastOnMesh)
+        {
+            string from = _diagHasLast ? $"켜짐={_diagLastEnabled} 위={_diagLastOnMesh}" : "처음";
+            Debug.Log($"[DragonBoss][진단] agent 상태 바뀜: {from} → 켜짐={en} 위={on} · {DiagAgentInfo()} · 직전 프레임 위치={_diagLastPos:F2}(이동 {Vector3.Distance(_diagLastPos, transform.position):F2})");
+            _diagHasLast = true;
+            _diagLastEnabled = en;
+            _diagLastOnMesh = on;
+        }
+
+        _diagLastPos = transform.position;
+        if (on) _diagLastAgentPos = agent.nextPosition;
+    }
+
+    private void DiagSync(string when)   // [진단]
+    {
+        if (agent == null) { Debug.Log($"[DragonBoss][진단] 위치 맞춤(Sync) {when}: agent 없음"); return; }
+        Debug.Log($"[DragonBoss][진단] 위치 맞춤(Sync) {when}: 켜짐={agent.enabled} 위={(agent.enabled && agent.isOnNavMesh)} · {DiagAgentInfo()}");
+    }
+
+    // [진단] 지금 상황 한 줄: 프레임 · 시각 · 게임 속도 · 게임 상태 · 몸/agent 위치 · 루트 모션 · 애니 · 가장 가까운 내비메시(20m 안)
+    private string DiagAgentInfo()
+    {
+        bool on = agent.enabled && agent.isOnNavMesh;
+        string agentPos = on ? agent.nextPosition.ToString("F2") : $"(못 읽음, 마지막 {_diagLastAgentPos:F2})";
+        string mesh = NavMesh.SamplePosition(transform.position, out NavMeshHit h, 20f, NavMesh.AllAreas)
+            ? $"가까운 내비메시 {h.position:F2}(거리 {Vector3.Distance(h.position, transform.position):F2})"
+            : "20m 안에 내비메시 없음";
+        string clip = "-";
+        if (animator != null && animator.GetCurrentAnimatorClipInfoCount(0) > 0)
+            clip = animator.GetCurrentAnimatorClipInfo(0)[0].clip.name;
+        string gameState = GameManager.Instance != null ? GameManager.Instance.currentGameState.ToString() : "-";
+        string rootMove = animator != null ? animator.deltaPosition.ToString("F3") : "-";
+        return $"프레임={Time.frameCount} 시각={Time.time:F2} 실제={Time.realtimeSinceStartup:F2} 속도={Time.timeScale} dt={Time.deltaTime:F3} 게임={gameState} "
+             + $"몸={transform.position:F2} agent={agentPos} updatePosition={agent.updatePosition} 루트모션={(animator != null && animator.applyRootMotion)} "
+             + $"애니={clip} 루트이동={rootMove} {mesh}";
+    }
+    // ───── [진단] 임시(R24) 묶음 끝 ─────
 
     //페이즈2스킬 콤보 믹스 1번 콤보
     public bool CanPhase2MixedCombo()
@@ -1883,6 +2054,7 @@ public class DragonBoss : Enemy
     {
         animator.ResetTrigger("FiveTornado");
         animator.SetTrigger("FiveTornado");
+        Tg.FiveTornado();   // 범위 표시(EffectLook 3b)
     }
 
     //죽음
@@ -1934,7 +2106,9 @@ public class DragonBoss : Enemy
     public void EnterPhase2()
     {
         isPhase2 = true;
-        phase2EnvironmentEffect.SetActive(true);
+        // 비어 있으면 여기서 예외가 나 포효 · 2페이즈 표시가 멈췄음(보스 러시) → 건너뜀 (DragonPhase2 결정 D2)
+        if (phase2EnvironmentEffect != null)
+            phase2EnvironmentEffect.SetActive(true);
         phase2Requested = false;
         phase2Roared = true;
 
@@ -1967,41 +2141,49 @@ public class DragonBoss : Enemy
     public void EnableLeftWingHitbox()
     {
         leftWingHitbox.EnableHitbox();
+        Tg.WingSlamStart(true);   // 범위 표시(EffectLook 3b)
     }
 
     public void DisableLeftWingHitbox()
     {
         leftWingHitbox.DisableHitbox();
+        Tg.WingSlamEnd(true);   // 범위 표시(EffectLook 3b)
     }
 
     public void EnableLeftTailHitbox()
     {
         leftTailHitbox.EnableHitbox();
+        Tg.TailStart(true);   // 범위 표시(EffectLook 3b)
     }
 
     public void DisableLeftTailHitbox()
     {
         leftTailHitbox.DisableHitbox();
+        Tg.TailEnd(true);   // 범위 표시(EffectLook 3b)
     }
 
     public void EnableRightTailHitbox()
     {
         rightTailHitbox.EnableHitbox();
+        Tg.TailStart(false);   // 범위 표시(EffectLook 3b)
     }
 
     public void DisableRightTailHitbox()
     {
         rightTailHitbox.DisableHitbox();
+        Tg.TailEnd(false);   // 범위 표시(EffectLook 3b)
     }
 
     public void EnableRightWingHitbox()
     {
         rightWingHitbox.EnableHitbox();
+        Tg.WingSlamStart(false);   // 범위 표시(EffectLook 3b)
     }
 
     public void DisableRightWingHitbox()
     {
         rightWingHitbox.DisableHitbox();
+        Tg.WingSlamEnd(false);   // 범위 표시(EffectLook 3b)
     }
 
     public void SetManualMoveMode(bool value)
@@ -2026,6 +2208,8 @@ public class DragonBoss : Enemy
             rightWingWeakPoint.gameObject.SetActive(true);
             rightWingWeakPoint.Init(wingWeakPointHP, this);
         }
+
+        Warn.Begin(breathCastTime + breathChargeTime, leftWingWeakPoint, rightWingWeakPoint);   // 기 모으기 경고(EffectLook 4a)
     }
 
     public void DisableWingWeakPoints()
@@ -2035,6 +2219,8 @@ public class DragonBoss : Enemy
 
         if (rightWingWeakPoint != null)
             rightWingWeakPoint.gameObject.SetActive(false);
+
+        if (_warn != null) _warn.End();   // 기 모으기 경고(EffectLook 4a)
     }
 
     //약점 키기
@@ -2091,12 +2277,14 @@ public class DragonBoss : Enemy
 
     public void DoLeftWingCrushImpact()
     {
+        Tg.WingCrushHit(true);   // 범위 표시(EffectLook 3b)
         DoWingCrushTriangleDamage(leftWingCrushPoint);
         SpawnWingCrushEffect(leftWingCrushEffectPrefab, leftWingCrushPoint);
     }
 
     public void DoRightWingCrushImpact()
     {
+        Tg.WingCrushHit(false);   // 범위 표시(EffectLook 3b)
         DoWingCrushTriangleDamage(rightWingCrushPoint);
         SpawnWingCrushEffect(rightWingCrushEffectPrefab, rightWingCrushPoint);
     }
@@ -2112,7 +2300,9 @@ public class DragonBoss : Enemy
         if (tornadoSpawnPoint == null)
             return;
 
-        Vector3 baseDir = tornadoSpawnPoint.forward;
+        // 범위 표시 통일(EffectLook 3b): 시전 시작(PlayFiveTornado)에 정한 방향 = 보스 방향 + 80°(재기 결과, 쏘는 지점의 그 순간 방향과 같음) —
+        //   범위 표시 띠와 실제 방향을 맞추려고(명세 3.4). 정한 것이 없으면 원래대로 쏘는 지점의 앞
+        Vector3 baseDir = Tg.TornadoBaseDir(tornadoSpawnPoint.forward);
         baseDir.y = 0f;
         baseDir.Normalize();
 
@@ -2124,6 +2314,7 @@ public class DragonBoss : Enemy
             tornadoSpawnPoint.position,
             Quaternion.LookRotation(baseDir)
         );
+        Tg.FiveTornadoStart();   // 범위 표시(EffectLook 3b)
 
         SoundManager.Instance.PlaySound("DragonTornado");
         Invoke(nameof(StopDragonTornadoSound), 3f);
@@ -2191,7 +2382,10 @@ public class DragonBoss : Enemy
         );
 
         effect.transform.SetParent(null);
-        effect.transform.localScale *= wingSlamEffectScale;
+        // 이펙트 크기(EffectLook 5b): 왼 · 오 날개 쓸기 부채꼴(재기 값) 끝에 맞춤 — 보스 원점에서 가장 먼 끝, 보스 옆에서 나오는 만큼 덜 키움
+        bool leftWing = localOffset == leftWingSlamLocalOffset;
+        effect.transform.localScale *= EffectFit.Scale(FitAttack.DragonWingSlam, leftWing ? FitUse.DragonWingLeft : FitUse.DragonWingRight, wingSlamEffectScale,
+            (leftWing ? EffectLookMeasured.WingSlamLeft : EffectLookMeasured.WingSlamRight).Radius, transform.position, transform.forward, spawnPos);
 
         ParticleSystem[] particles =
             effect.GetComponentsInChildren<ParticleSystem>(true);
@@ -2225,12 +2419,15 @@ public class DragonBoss : Enemy
         GameObject effect = Instantiate(
             prefab,
             spawnPoint.position,
-            prefab.transform.rotation
+            transform.rotation * prefab.transform.rotation   // 이펙트 크기(EffectLook 5b, 명세 E31 제안 ①): 보스 방향을 따라 돎(날개 쓸기와 같은 방식 — 옛: 프리팹 방향 그대로)
         );
 
         effect.transform.SetParent(null);
 
-        effect.transform.localScale *= tailAttackEffectScale;
+        // 이펙트 크기(EffectLook 5b): 왼 · 오 꼬리 부채꼴(재기 값 반지름 25) 끝에 맞춤 — 등뼈에서 나오는 만큼 덜 키움
+        bool leftTail = spawnPoint == leftTailAttackEffectPoint;
+        effect.transform.localScale *= EffectFit.Scale(FitAttack.DragonTail, leftTail ? FitUse.DragonTailLeft : FitUse.DragonTailRight, tailAttackEffectScale,
+            (leftTail ? EffectLookMeasured.TailLeft : EffectLookMeasured.TailRight).Radius, transform.position, transform.forward, spawnPoint.position);
 
         ParticleSystem[] particles =
             effect.GetComponentsInChildren<ParticleSystem>(true);
@@ -2247,6 +2444,7 @@ public class DragonBoss : Enemy
 
     public void PlayBreathChargeExplosionEffect()
     {
+        if (_warn != null) _warn.Explode();   // 기 모으기 경고(EffectLook 4a)
         if (breathChargeExplosionEffectPrefab == null)
             return;
 
@@ -2299,7 +2497,7 @@ public class DragonBoss : Enemy
         SpawnEffectOnGround(
             jumpLandImpactEffectPrefab,
             position,
-            jumpLandImpactEffectScale,
+            EffectFit.Scale(FitAttack.DragonJump, FitUse.DragonJump, jumpLandImpactEffectScale, jumpDamageRadius, position, transform.forward, position),   // 이펙트 크기(EffectLook 5b): 착지 원에 맞춤
             jumpLandImpactEffectSpeed,
             jumpLandImpactEffectLifeTime
         );
@@ -2466,7 +2664,11 @@ public class DragonBoss : Enemy
         );
 
         effect.transform.SetParent(null);
-        effect.transform.localScale *= wingCrushEffectScale;
+        // 이펙트 크기(EffectLook 5b): 삼각형 앞 끝(길이)에 맞춤 — 삼각 시작점은 DragonTelegraphs.WingCrush 와 같은 자리(재기 값), 손 아래에서 나오는 만큼 덜 키움
+        bool leftCrush = point == leftWingCrushPoint;
+        Vector3 crushStart = transform.position + Quaternion.Euler(0f, transform.eulerAngles.y, 0f) * new Vector3(leftCrush ? -EffectLookMeasured.WingCrushX : EffectLookMeasured.WingCrushX, 0f, EffectLookMeasured.WingCrushZ);
+        effect.transform.localScale *= EffectFit.ScaleFront(FitAttack.DragonWingCrush, leftCrush ? FitUse.DragonCrushLeft : FitUse.DragonCrushRight, wingCrushEffectScale,
+            wingCrushTriangleLength, crushStart, forward, spawnPos);
 
         ParticleSystem[] particles =
             effect.GetComponentsInChildren<ParticleSystem>(true);

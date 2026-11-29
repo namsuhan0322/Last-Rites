@@ -39,7 +39,7 @@ public class MapTeleportManager : MonoBehaviour
     void Start()
     {
         if (confirmBtn != null) confirmBtn.onClick.AddListener(OnConfirmTeleport);
-        if (cancelBtn != null) cancelBtn.onClick.AddListener(ClosePopup);
+        if (cancelBtn != null) cancelBtn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UICancel); ClosePopup(); });
 
         if (popupPanel != null) popupPanel.SetActive(false);
 
@@ -132,10 +132,15 @@ public class MapTeleportManager : MonoBehaviour
         if (popupBossDesc != null) popupBossDesc.text = $"이 지역으로 이동하여 토벌을 시작하시겠습니까?";
         if (popupBossImage != null) popupBossImage.sprite = data.bossLargeImage;
 
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         popupPanel.SetActive(true);
     }
 
-    private void ClosePopup() => popupPanel.SetActive(false);
+    private void ClosePopup()
+    {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
+        popupPanel.SetActive(false);
+    }
 
     private void OnConfirmTeleport()
     {
@@ -143,6 +148,7 @@ public class MapTeleportManager : MonoBehaviour
         if (slotContainer == null || !slotContainer.gameObject.activeInHierarchy) return;
         if (_currentSelectedSlot == null) return;
 
+        SoundFx.PlayUI(SoundId.UIEnter);
         string targetScene = _currentSelectedSlot.myData.sceneName;
 
         DataManager.Instance.SaveAllData();

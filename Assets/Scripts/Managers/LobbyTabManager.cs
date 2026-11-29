@@ -97,7 +97,7 @@ public class LobbyTabManager : MonoBehaviour
             }
             else
             {
-                btn.onClick.AddListener(() => Debug.Log($"[{tab.tabName}] 탭은 아직 준비 중입니다."));
+                btn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UIDeny); Debug.Log($"[{tab.tabName}] 탭은 아직 준비 중입니다."); });
             }
         }
     }
@@ -135,6 +135,7 @@ public class LobbyTabManager : MonoBehaviour
     {
         if (index < 0 || index >= tabs.Count || !tabs[index].isImplemented) return;
 
+        SoundFx.PlayUI(SoundId.UITab);
         Apply(_groups[index], index);
     }
 

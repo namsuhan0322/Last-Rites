@@ -88,13 +88,11 @@ public class SuicideBombEnemy : Enemy
 
         if (explosionIndicatorPrefab != null)
         {
-            explosionIndicator = Instantiate(
-                explosionIndicatorPrefab,
-                transform.position + Vector3.up * 0.02f,
-                Quaternion.Euler(90f, 0f, 0f)
-            );
-
-            explosionIndicator.transform.localScale = Vector3.zero;
+            // 범위 표시 통일(EffectLook E10): 판정 반지름(explosionRange) 원이 explosionReadyTime 동안 차오름(옛: 0 → 지름으로 커짐)
+            explosionIndicator = Instantiate(explosionIndicatorPrefab, transform.position + Vector3.up * 0.02f, Quaternion.identity);
+            var tg = explosionIndicator.GetComponent<Telegraph>();
+            tg.SetWorldSize(explosionRange * 2f, explosionRange * 2f);
+            tg.Play(explosionReadyTime);
         }
 
         float timer = 0f;
@@ -102,14 +100,9 @@ public class SuicideBombEnemy : Enemy
         while (timer < explosionReadyTime)
         {
             timer += Time.deltaTime;
-            float p = timer / explosionReadyTime;
 
             if (explosionIndicator != null)
-            {
                 explosionIndicator.transform.position = transform.position + Vector3.up * 0.02f;
-                explosionIndicator.transform.localScale =
-                    Vector3.Lerp(Vector3.zero, Vector3.one * explosionRange * 2f, p);
-            }
 
             yield return null;
         }
@@ -117,7 +110,7 @@ public class SuicideBombEnemy : Enemy
         DealExplosionDamage();
 
         if (explosionIndicator != null)
-            Destroy(explosionIndicator);
+            Destroy(explosionIndicator, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
         yield return new WaitForSeconds(0.3f);
 

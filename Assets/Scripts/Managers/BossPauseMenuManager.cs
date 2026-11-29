@@ -28,6 +28,7 @@ public class BossPauseMenuManager : MonoBehaviour
             {
                 if (GameManager.Instance.isInteractUIOpen) return;
 
+                SoundFx.PlayUI(SoundId.UIPopupOpen);   // ESC 로 열 때만 — 창 포커스를 잃어 자동으로 열릴 때는 소리 없음
                 ShowPauseMenu();
             }
             else if (GameManager.Instance.currentGameState == GameState.Paused && pausePanel.activeSelf)
@@ -50,6 +51,7 @@ public class BossPauseMenuManager : MonoBehaviour
 
     public void HidePauseMenu()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         GameManager.Instance.ResumeGame();
         pausePanel.SetActive(false);
     }

@@ -421,6 +421,7 @@ public class TutorialSystem : MonoBehaviour
         if (skillTutorial != null)
             skillTutorial.ShowTutorialCompleteOverlay();
 
+        SoundFx.PlayUI(SoundId.UIBossClear);   // 튜토리얼 보스 처치(기획서 튜토리얼ver "웅장한 사운드와 함께")
         tutorialCompleteText.gameObject.SetActive(true);
 
         tutorialCompleteText.text = "튜토리얼 완료";

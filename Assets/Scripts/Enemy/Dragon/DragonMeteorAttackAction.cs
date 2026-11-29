@@ -27,6 +27,29 @@ public partial class DragonMeteorAttackAction : Action
     private bool fallAnimPlayed;
     private float groundY;
 
+    // ===== 임시 진단 (용 2페이즈 끼임 조사용, 원인 확정 뒤 지움) =====
+    private Animator diagAnim;
+    private float diagNextLogTime;
+
+    // [진단] 지금 재생 중인 클립 · 남아 있는 날기 트리거 · 땅에서 높이 · 에이전트 설정을 한 줄로 만든다
+    internal static string DiagState(DragonBoss b, Animator a, float baseY)
+    {
+        if (b == null || a == null)
+            return "boss 또는 animator 없음";
+
+        AnimatorClipInfo[] cur = a.GetCurrentAnimatorClipInfo(0);
+        string clip = cur.Length > 0 ? cur[0].clip.name : "-";
+        string next = "-";
+        if (a.IsInTransition(0))
+        {
+            AnimatorClipInfo[] nx = a.GetNextAnimatorClipInfo(0);
+            next = nx.Length > 0 ? nx[0].clip.name : "?";
+        }
+
+        return $"클립={clip} 넘어가는중={next} 남은트리거(SkyLoop={a.GetBool("SkyLoop")}, JumpFall={a.GetBool("JumpFall")}, FlyUp={a.GetBool("FlyUp")}, JumpStart={a.GetBool("JumpStart")}) "
+             + $"높이차={b.transform.position.y - baseY:F2} updatePosition={(b.agent != null && b.agent.updatePosition)} rootMotion={a.applyRootMotion} 시각={Time.time:F2}";
+    }
+
     protected override Status OnStart()
     {
         boss = Self.Value.GetComponent<DragonBoss>();
@@ -49,6 +72,10 @@ public partial class DragonMeteorAttackAction : Action
         fallAnimPlayed = false;
         groundY = boss.transform.position.y;
 
+        diagAnim = boss.GetComponent<Animator>();   // [진단]
+        diagNextLogTime = 0.5f;                     // [진단] 0.5 · 1.5 · 3초에 기록
+        Debug.Log($"[DragonMeteorAttackAction][진단] 메테오 시작 직전(2페이즈={boss.IsPhase2()}) {DiagState(boss, diagAnim, groundY)}");
+
         boss.SetBTActionPlaying(true);
         boss.StopMove();
         boss.SetManualMoveMode(true);
@@ -70,10 +97,17 @@ public partial class DragonMeteorAttackAction : Action
 
         if (phase == 0)
         {
+            if (timer >= diagNextLogTime)   // [진단] 날아오르는 동안 클립과 높이 기록
+            {
+                Debug.Log($"[DragonMeteorAttackAction][진단] 날아오르기 {timer:F1}초 {DiagState(boss, diagAnim, groundY)}");
+                diagNextLogTime = diagNextLogTime < 1f ? 1.5f : (diagNextLogTime < 2f ? 3f : 999f);
+            }
+
             if (timer >= boss.meteorDuration)
             {
                 phase = 1;
                 timer = 0f;
+                Debug.Log($"[DragonMeteorAttackAction][진단] 하늘 반복으로 넘김 직전 {DiagState(boss, diagAnim, groundY)}");   // [진단]
                 boss.PlaySkyLoop();
             }
 
@@ -105,7 +139,7 @@ public partial class DragonMeteorAttackAction : Action
             if (timer >= boss.warningShowTime)
             {
                 if (warningObj != null)
-                    GameObject.Destroy(warningObj);
+                    GameObject.Destroy(warningObj, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
                 phase = 3;
                 timer = 0f;
@@ -161,6 +195,8 @@ public partial class DragonMeteorAttackAction : Action
                 boss.Idle();
                 boss.SetBTActionPlaying(false);
 
+                Debug.Log($"[DragonMeteorAttackAction][진단] 메테오 끝 {DiagState(boss, diagAnim, groundY)}");   // [진단]
+
                 return Status.Success;
             }
 
@@ -173,7 +209,7 @@ public partial class DragonMeteorAttackAction : Action
     protected override void OnEnd()
     {
         if (warningObj != null)
-            GameObject.Destroy(warningObj);
+            GameObject.Destroy(warningObj, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
         if (boss != null)
         {

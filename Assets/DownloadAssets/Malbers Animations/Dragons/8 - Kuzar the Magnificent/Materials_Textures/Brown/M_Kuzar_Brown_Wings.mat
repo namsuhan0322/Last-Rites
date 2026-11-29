@@ -37,16 +37,14 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Kuzar_Brown_Wings
-  m_Shader: {fileID: -6465566751694194690, guid: 38fbdfc05eb118b439cadf4899477678,
-    type: 3}
+  m_Shader: {fileID: 4800000, guid: 94e1515f0384a544daf1da059e01d888, type: 3}
   m_Parent: {fileID: 2100000, guid: 8a15e9a9a7c4a6740b23a05e177b55ed, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _BUILTIN_ALPHATEST_ON
-  - _BUILTIN_AlphaClip
-  - _DISABLE_SSR_TRANSPARENT
-  m_InvalidKeywords:
+  - _COLOR_ADJUST
   - _EMISSION
+  - _NORMALMAP
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -68,6 +66,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: e22fb7cabfdae7c4bbea2d784a907f09, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 5e950528e6aa9eb44b1ab36c988c82b8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 2800000, guid: a8fc596c840d4ce449cbd6b9c5dc0e6b, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -78,6 +80,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: e22fb7cabfdae7c4bbea2d784a907f09, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: 39df1f8bcbfc2114a967cd8d60839c3e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:

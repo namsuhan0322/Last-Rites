@@ -97,6 +97,7 @@ public class ScenesManager : SingletonMono<ScenesManager>
 
         GameManager.Instance?.ChangeGameState(GameState.Loading);
 
+        SoundFx.PlayUI(SoundId.UILoading);
         if (useFadeEffect) yield return StartCoroutine(FadeIn());
 
         SceneManager.LoadScene(loadingSceneName);

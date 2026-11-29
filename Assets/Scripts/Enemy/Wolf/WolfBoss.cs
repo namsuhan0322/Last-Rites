@@ -172,6 +172,9 @@ public class WolfBoss : Enemy
     [Tooltip("원형똥 터지는 범위")]
     public float explosionRadius = 8f;
     public GameObject circleIndicatorPrefab;
+    private WolfTelegraphs _tg;
+    // 범위 표시 통일(EffectLook 부분 3c): 늑대왕 새 범위 표시 3가지 — 부분 2a 에서 범위 표시 프리팹이 연결된 칸(원 · 부채꼴 · 사각)을 같이 씀
+    private WolfTelegraphs Tg => _tg ??= new WolfTelegraphs(transform, circleIndicatorPrefab, slashIndicatorPrefab, chargeIndicatorPrefab);
     [Tooltip("쿨타임")]
     public float slamExplosionCooldown = 8f;
     [Tooltip("터지는 타이머")]
@@ -713,12 +716,16 @@ public class WolfBoss : Enemy
         agent.updateRotation = false;
         agent.velocity = Vector3.zero;
 
+        Tg.Combo(EffectLookMeasured.WolfComboStompHit, attackRange);   // 범위 표시(EffectLook 3c)
+        EffectFit.Arm(FitAttack.WolfCombo1);   // 이펙트 크기(EffectLook 5b): 다음 위에서 아래로 할퀴기 이펙트는 이 콤보 부채꼴에 맞춤
         yield return StartCoroutine(RotateLikeSlash(0.4f));
         attackDirection = transform.forward;
         animator.SetTrigger("ComboStomp");
 
         yield return new WaitForSeconds(0.8f);
 
+        Tg.Combo(EffectLookMeasured.WolfComboClawHit, attackRange);   // 범위 표시(EffectLook 3c)
+        EffectFit.Arm(FitAttack.WolfCombo2);   // 이펙트 크기(EffectLook 5b): 다음 할퀴기 이펙트는 이 콤보 부채꼴에 맞춤
         yield return StartCoroutine(RotateLikeSlash(0.4f));
         attackDirection = transform.forward;
         animator.SetTrigger("ComboClaw");
@@ -882,7 +889,7 @@ public class WolfBoss : Enemy
         yield return new WaitForSeconds(throwWarningTime);
 
         if (indicator != null)
-            Destroy(indicator);
+            Destroy(indicator, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
         // 추가
         if (!fireExplosionSoundPlayed)
@@ -891,13 +898,7 @@ public class WolfBoss : Enemy
             PlayFireballExplosionSound();
         }
 
-        GameObject vfx = Instantiate(
-            fireVFX,
-            pos,
-            Quaternion.identity
-        );
-
-        Destroy(vfx, 2f);
+        SpawnFireFieldVFX(pos, radius);   // 이펙트 크기(EffectLook 5b): 불 장판 원(radius)에 맞춤 — 조절 창 미리 보기도 같은 함수
 
         Collider[] hits = Physics.OverlapSphere(
             pos,
@@ -928,56 +929,11 @@ public class WolfBoss : Enemy
     {
         poisonZones.Add(pos);
 
-        GameObject bigIndicator = Instantiate(
-            throwIndicatorPrefab,
-            pos,
-            Quaternion.Euler(-90, 0, 0)
-        );
-
-        bigIndicator.transform.localScale = Vector3.zero;
-        bigIndicator.transform.position += Vector3.up * 0.01f;
-
-        SetIndicatorColor(
-            bigIndicator,
-            new Color(0f, 1f, 0f, 0.35f)
-        );
-
-        StartCoroutine(
-            GrowIndicator(
-                bigIndicator,
-                poisonOuterRadius,
-                throwWarningTime
-            )
-        );
-
-        Destroy(bigIndicator, throwWarningTime);
-
-        GameObject safeIndicator = Instantiate(
-            throwIndicatorPrefab,
-            pos,
-            Quaternion.Euler(-90, 0, 0)
-        );
-
-        safeIndicator.transform.localScale = Vector3.zero;
-        safeIndicator.transform.position += Vector3.up * 0.08f;
-
-        SetIndicatorColor(
-            safeIndicator,
-            new Color(1f, 1f, 1f, 0.8f)
-        );
-
-        var mat = safeIndicator.GetComponent<Renderer>().material;
-        mat.renderQueue = 3100;
-
-        StartCoroutine(
-            GrowIndicator(
-                safeIndicator,
-                4f,
-                throwWarningTime
-            )
-        );
-
-        Destroy(safeIndicator, throwWarningTime);
+        // 범위 표시 통일(EffectLook E4): 도넛 하나 — 바깥 poisonOuterRadius, 안전 구멍 반지름 4(판정 safeRadius 와 같음)
+        GameObject bigIndicator = Instantiate(throwIndicatorPrefab, pos + Vector3.up * 0.01f, Quaternion.identity);
+        bigIndicator.GetComponent<Telegraph>().Configure(EffectLookRules.Shape.Circle, 0.5f, 0f, EffectLookRules.HoleRatio(poisonOuterRadius, 4f));
+        StartCoroutine(GrowIndicator(bigIndicator, poisonOuterRadius, throwWarningTime));
+        Destroy(bigIndicator, throwWarningTime + EffectLookRules.FlashTime);
 
         yield return new WaitForSeconds(throwWarningTime);
 
@@ -1064,35 +1020,24 @@ public class WolfBoss : Enemy
     //장판 색 바꾸기
     void SetIndicatorColor(GameObject indicator, Color color)
     {
-        Renderer rend = indicator.GetComponent<Renderer>();
+        // 범위 표시 통일(EffectLook E4): 모든 예고는 맵 진홍 하나 — 색을 따로 바꾸지 않음(독 초록·흰 안전 원은 도넛으로 바뀜)
+    }
 
-        if (rend != null)
-        {
-            rend.material = new Material(rend.material);
-            rend.material.color = color;
-
-            // 알파 적용용
-            rend.material.SetFloat("_Mode", 3);
-            rend.material.renderQueue = 3000;
-        }
+    // 범위 표시 통일(EffectLook E10): 돌진 폭 = 몸통(충돌 상자) 폭
+    float ChargeIndicatorWidth()
+    {
+        if (myCollider == null) return 4f;
+        Vector3 b = myCollider.bounds.size;
+        return Mathf.Max(b.x, b.z);
     }
     //장판 자라나는 코드
     IEnumerator GrowIndicator(GameObject indicator, float radius, float duration)
     {
-        float timer = 0f;
-
-        while (timer < duration)
-        {
-            if (indicator == null) yield break; 
-
-            timer += Time.deltaTime;
-            float t = timer / duration;
-
-            float scale = Mathf.Lerp(0f, radius * 2f, t);
-            indicator.transform.localScale = new Vector3(scale, scale, scale);
-
-            yield return null;
-        }
+        // 범위 표시 통일(EffectLook E10): 처음부터 전체 크기(지름 radius × 2) + duration 동안 안쪽이 차오름(옛: 0 → 지름으로 커짐)
+        var tg = indicator != null ? indicator.GetComponent<Telegraph>() : null;
+        if (tg == null) yield break;
+        tg.SetWorldSize(radius * 2f, radius * 2f);
+        tg.Play(duration);
     }
 
     //오른쪽 할퀴기
@@ -1160,7 +1105,7 @@ public class WolfBoss : Enemy
 
         yield return new WaitForSeconds(1.5f / speedMul);
 
-        slashIndicator.SetActive(false);
+        // 범위 표시 통일(EffectLook E10): 끄지 않음 — 판정(0.3초 뒤)까지 차오른 뒤 번쩍하고 스스로 사라짐
 
         animator.SetTrigger("Slash");
 
@@ -1184,30 +1129,14 @@ public class WolfBoss : Enemy
     //할퀴기 범위장판
     void ShowSlashIndicator()
     {
-        slashIndicator.SetActive(true);
-
-        var ps = slashIndicator.GetComponent<ParticleSystem>();
-
-        var main = ps.main;
-        main.startSize = 7f;
-
-        var shape = ps.shape;
-        shape.shapeType = ParticleSystemShapeType.Cone;
-        shape.angle = slashAngle * 0.5f;
-        shape.radius = 0f;
-        shape.length = slashRange;
-
-        float startOffset = 4.5f;
-
-        Vector3 pos = transform.position + attackDirection * startOffset;
-        pos.y += 0.1f;
-
-        slashIndicator.transform.position = pos;
-
-        slashIndicator.transform.rotation =
-            Quaternion.LookRotation(attackDirection);
-
-        ps.Play();
+        // 범위 표시 통일(EffectLook E10): 실제 판정과 같은 부채꼴 — 보스 위치에서 각도 slashAngle,
+        // 반지름 = 판정 구의 먼 끝(중심 slashRange/2 + 반지름 slashRange). 판정까지 (1.5 + 0.3) ÷ 속도 배율 초 동안 차오름
+        float speedMul = isRightHandBroken ? brokenHandAttackSpeedMultiplier : 1f;
+        slashIndicator.transform.SetPositionAndRotation(transform.position, Quaternion.LookRotation(attackDirection));
+        var tg = slashIndicator.GetComponent<Telegraph>();
+        tg.Configure(EffectLookRules.Shape.Sector, 1f, EffectLookRules.SectorHalfAngle(slashAngle), 0f);
+        tg.SetWorldSize(slashRange * 1.5f, slashRange * 1.5f);
+        tg.Play((1.5f + 0.3f) / speedMul);
     }
     //할퀴기 데미지
     void DealSlashDamage()
@@ -1359,7 +1288,7 @@ public class WolfBoss : Enemy
             jumpTargetPos.z
         );
 
-        jumpIndicator.SetActive(false);
+        jumpIndicator.GetComponent<Telegraph>().Finish();   // 범위 표시 통일: 끄는 대신 번쩍 후 스스로 사라짐
 
         yield return new WaitForSeconds(1f);
 
@@ -1415,24 +1344,13 @@ public class WolfBoss : Enemy
     //점프어택 장판
     void ShowJumpIndicator()
     {
-        jumpIndicator.SetActive(true);
-
-        float diameter = jumpAttackRange * 1.9f * jumpIndicatorScaleMultiplier;
-
-        jumpIndicator.transform.localScale = Vector3.one * diameter;
-
+        // 범위 표시 통일(EffectLook E10): 판정 반지름(jumpAttackRange) 원 — 공중에서 대상을 따라가며 (오르기 0.6 + jumpDelay) 초 동안 차오름
         if (currentTarget != null)
-        {
-            jumpTargetPos = new Vector3(
-                currentTarget.position.x,
-                0.05f,
-                currentTarget.position.z
-            );
-
-            jumpIndicator.transform.position = jumpTargetPos;
-        }
-
-        jumpIndicator.transform.rotation = Quaternion.identity;
+            jumpTargetPos = new Vector3(currentTarget.position.x, 0.05f, currentTarget.position.z);
+        jumpIndicator.transform.SetPositionAndRotation(jumpTargetPos, Quaternion.identity);
+        var tg = jumpIndicator.GetComponent<Telegraph>();
+        tg.SetWorldSize(jumpAttackRange * 2f, jumpAttackRange * 2f);
+        tg.Play(0.6f + jumpDelay);
     }
     public void HideModel()
     { modelRoot.SetActive(false); }
@@ -1469,7 +1387,7 @@ public class WolfBoss : Enemy
 
         animator.SetTrigger("ChargeReady");
 
-        chargeIndicator.SetActive(true);
+        chargeIndicator.GetComponent<Telegraph>().Play(chargeLockTime);   // 범위 표시 통일: 고정 시간 동안 차오름
 
         float timer = 0f;
 
@@ -1500,18 +1418,9 @@ public class WolfBoss : Enemy
                         Time.deltaTime * 6f
                     );
 
-                    Vector3 forwardOffset = transform.forward * (chargeDistance * 0.5f);
-
-                    chargeIndicator.transform.position = transform.position + forwardOffset;
-
-                    chargeIndicator.transform.rotation =
-                        Quaternion.LookRotation(transform.forward) *
-                        Quaternion.Euler(0f, 0f, 0f);
-
-                    float scaleZ = chargeDistance / chargeIndicatorBaseLength;
-
-                    chargeIndicator.transform.localScale =
-                        new Vector3(2f, 1f, scaleZ);
+                    // 범위 표시 통일(EffectLook E10): 보스 위치에서 앞으로 길이 chargeDistance, 폭 = 몸통 폭
+                    chargeIndicator.transform.SetPositionAndRotation(transform.position, Quaternion.LookRotation(transform.forward));
+                    chargeIndicator.GetComponent<Telegraph>().SetWorldSize(ChargeIndicatorWidth(), chargeDistance);
                 }
             }
 
@@ -1520,7 +1429,7 @@ public class WolfBoss : Enemy
         Vector3 finalDir = transform.forward;
         attackDirection = finalDir;
 
-        chargeIndicator.SetActive(false);
+        chargeIndicator.GetComponent<Telegraph>().Finish();   // 범위 표시 통일: 끄는 대신 번쩍 후 스스로 사라짐
 
         yield return new WaitForSeconds(chargeStartDelay);
         PlayWolfDashSound();
@@ -1751,6 +1660,7 @@ public class WolfBoss : Enemy
         agent.updateRotation = false;
 
         animator.SetTrigger("Tornado");
+        Tg.Tornado(tornadoDuration);   // 범위 표시(EffectLook 3c)
 
         float timer = 0f;
 
@@ -1793,6 +1703,7 @@ public class WolfBoss : Enemy
 
     public void OnTornadoTransform()
     {
+        Tg.TornadoStart();   // 범위 표시(EffectLook 3c)
         animator.speed = 0f;
 
         HideModel();
@@ -1816,6 +1727,7 @@ public class WolfBoss : Enemy
 
     void EndTornado()
     {
+        Tg.TornadoEnd();   // 범위 표시(EffectLook 3c)
         tornadoVFX.SetActive(false);
 
         SoundManager.Instance.StopSound("Tornado");
@@ -1870,11 +1782,11 @@ public class WolfBoss : Enemy
         agent.velocity = Vector3.zero;
         agent.updateRotation = false;
 
-        ShowSpinIndicator();
+        ShowSpinIndicator(1.5f);
 
         yield return new WaitForSeconds(1.5f);
 
-        spinIndicator.SetActive(false);
+        spinIndicator.GetComponent<Telegraph>().Finish();   // 범위 표시 통일: 번쩍 후 스스로 사라짐
 
         animator.SetTrigger("Spin");
 
@@ -1890,20 +1802,14 @@ public class WolfBoss : Enemy
         agent.updateRotation = true;
     }
     //휘두르기 보여주기
-    void ShowSpinIndicator()
+    void ShowSpinIndicator(float duration)
     {
-        spinIndicator.SetActive(true);
-
-        float diameter = spinAttackRange * 0.9f;
-
-        spinIndicator.transform.localScale = new Vector3(diameter, diameter, 1f);
-
-        Vector3 pos = transform.position;
-        pos.y += 0.1f;
-
-        spinIndicator.transform.position = pos;
-
-        spinIndicator.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        // 범위 표시 통일(EffectLook E10): 판정 반지름(spinAttackRange) 원 — 보스 둘레, duration 초 동안 차오름
+        spinIndicator.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+        var tg = spinIndicator.GetComponent<Telegraph>();
+        tg.SetWorldSize(spinAttackRange * 2f, spinAttackRange * 2f);
+        tg.Play(duration);
+        EffectFit.Arm(FitAttack.WolfSpin);   // 이펙트 크기(EffectLook 5b): 다음 휘두르기 이펙트는 이 원에 맞춤(던지기 · 회오리의 같은 이펙트는 옛 크기)
     }
     //휘두르기 데미지 주기
     public void DealSpinDamage()
@@ -1939,6 +1845,7 @@ public class WolfBoss : Enemy
         Vector3 dir = currentTarget.position - transform.position;
         dir.y = 0;
         dir.Normalize();
+        Tg.DarkShot(dir, projectileSpeed, projectileLifeTime, spreadAngle);   // 범위 표시(EffectLook 3c)
 
         float rotateTime = 0.4f;
         float t = 0f;
@@ -1971,16 +1878,18 @@ public class WolfBoss : Enemy
     {
         float halfAngle = spreadAngle * 0.5f;
 
-        SpawnProjectile(forward);
+        GameObject center = SpawnProjectile(forward);
 
         Vector3 leftDir = Quaternion.Euler(0, -halfAngle, 0) * forward;
-        SpawnProjectile(leftDir);
+        GameObject left = SpawnProjectile(leftDir);
 
         Vector3 rightDir = Quaternion.Euler(0, halfAngle, 0) * forward;
-        SpawnProjectile(rightDir);
+        GameObject right = SpawnProjectile(rightDir);
+
+        Tg.DarkShotFired(center, left, right);   // 범위 표시(EffectLook 3c): 구슬이 지워지면 띠도 끝
     }
     //암흑 공 샷
-    void SpawnProjectile(Vector3 dir)
+    GameObject SpawnProjectile(Vector3 dir)   // 범위 표시(EffectLook 3c): 쏜 구슬을 돌려줌(띠가 구슬을 따라 끝나게)
     {
         GameObject proj = Instantiate(darkProjectilePrefab, firePoint.position, Quaternion.LookRotation(dir));
 
@@ -1991,6 +1900,7 @@ public class WolfBoss : Enemy
         }
 
         Destroy(proj, projectileLifeTime);
+        return proj;
     }
 
     //내려찍기 공격
@@ -2191,13 +2101,7 @@ public class WolfBoss : Enemy
             Quaternion.Euler(-90f, 0f, 0f)
         );
 
-        Renderer renderer = indicator.GetComponent<Renderer>();
-
-        float baseSize = renderer.bounds.size.x;
-        float targetDiameter = explosionRadius * 2f;
-        float scale = targetDiameter / baseSize;
-
-        indicator.transform.localScale = Vector3.one * scale;
+        // 범위 표시 통일(EffectLook E10): 크기·차오름은 GrowAndExplode 에서(부품은 루트에 Renderer 가 없음)
 
         float explodeDelay = Random.Range(minExplodeDelay, maxExplodeDelay);
 
@@ -2214,15 +2118,15 @@ public class WolfBoss : Enemy
             yield break;
         }
 
-        Renderer renderer = indicator.GetComponent<Renderer>();
-
-        float baseSize = renderer.bounds.size.x;
-        float targetDiameter = explosionRadius * 2f;
-        float targetScale = targetDiameter / indicatorBaseSize;
+        // 범위 표시 통일(EffectLook E10): 판정 반지름(explosionRadius) 원이 delay 동안 차오름(옛: 0 → 크기로 커짐)
+        var tg = indicator.GetComponent<Telegraph>();
+        if (tg != null)
+        {
+            tg.SetWorldSize(explosionRadius * 2f, explosionRadius * 2f);
+            tg.Play(delay);
+        }
 
         float timer = 0f;
-
-        indicator.transform.localScale = Vector3.zero;
 
         while (timer < delay)
         {
@@ -2233,19 +2137,14 @@ public class WolfBoss : Enemy
             }
 
             timer += Time.deltaTime;
-            float t = timer / delay;
-
-            float scale = Mathf.Lerp(0f, targetScale, t);
-            indicator.transform.localScale = Vector3.one * scale;
 
             yield return null;
         }
 
         if (indicator != null)
-            Destroy(indicator);
+            Destroy(indicator, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
-        GameObject vfx = Instantiate(explosionVFXPrefab, pos, Quaternion.identity);
-        Destroy(vfx, 2f); 
+        SpawnExplosionVFX(pos, explosionRadius, FitAttack.WolfExplosion);   // 이펙트 크기(EffectLook 5b): 폭발 원에 맞춤
 
         Collider[] hits = Physics.OverlapSphere(pos, explosionRadius, targetLayer);
 
@@ -2579,7 +2478,7 @@ public class WolfBoss : Enemy
 
         animator.SetTrigger("EnhancedChargeReady");
 
-        chargeIndicator.SetActive(true);
+        chargeIndicator.GetComponent<Telegraph>().Play(chargeLockTime);   // 범위 표시 통일: 고정 시간 동안 차오름
 
         float timer = 0f;
 
@@ -2607,12 +2506,9 @@ public class WolfBoss : Enemy
                     Quaternion targetRot = Quaternion.LookRotation(dir);
                     transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, Time.deltaTime * 6f);
 
-                    Vector3 forwardOffset = transform.forward * (chargeDistance * 0.5f);
-                    chargeIndicator.transform.position = transform.position + forwardOffset;
-                    chargeIndicator.transform.rotation = Quaternion.LookRotation(transform.forward);
-
-                    float scaleZ = chargeDistance / chargeIndicatorBaseLength;
-                    chargeIndicator.transform.localScale = new Vector3(2f, 1f, scaleZ);
+                    // 범위 표시 통일(EffectLook E10): 보스 위치에서 앞으로 길이 chargeDistance, 폭 = 몸통 폭
+                    chargeIndicator.transform.SetPositionAndRotation(transform.position, Quaternion.LookRotation(transform.forward));
+                    chargeIndicator.GetComponent<Telegraph>().SetWorldSize(ChargeIndicatorWidth(), chargeDistance);
                 }
             }
 
@@ -2622,7 +2518,7 @@ public class WolfBoss : Enemy
         Vector3 finalDir = transform.forward;
         attackDirection = finalDir;
 
-        chargeIndicator.SetActive(false);
+        chargeIndicator.GetComponent<Telegraph>().Finish();   // 범위 표시 통일: 끄는 대신 번쩍 후 스스로 사라짐
 
         yield return new WaitForSeconds(chargeStartDelay);
 
@@ -2710,11 +2606,11 @@ public class WolfBoss : Enemy
         agent.velocity = Vector3.zero;
         agent.updateRotation = false;
 
-        ShowSpinIndicator();
+        ShowSpinIndicator(0.5f);
 
-        yield return new WaitForSeconds(0.5f); 
+        yield return new WaitForSeconds(0.5f);
 
-        spinIndicator.SetActive(false);
+        spinIndicator.GetComponent<Telegraph>().Finish();   // 범위 표시 통일: 번쩍 후 스스로 사라짐
 
         animator.SetTrigger("Spin");
 
@@ -2798,10 +2694,9 @@ public class WolfBoss : Enemy
         yield return new WaitForSeconds(throwWarningTime);
 
         if (indicator != null)
-            Destroy(indicator);
+            Destroy(indicator, EffectLookRules.FlashTime);   // 범위 표시 통일: 번쩍이 보이게
 
-        GameObject vfx = Instantiate(explosionVFXPrefab, pos, Quaternion.identity);
-        Destroy(vfx, 2f);
+        SpawnExplosionVFX(pos, radius, FitAttack.WolfChargeField);   // 이펙트 크기(EffectLook 5b): 강화 돌진 장판 원에 맞춤
 
         Collider[] hits = Physics.OverlapSphere(pos, radius, targetLayer);
 
@@ -2852,7 +2747,8 @@ public class WolfBoss : Enemy
 
         GameObject vfx = Instantiate(clawVFXPrefab, spawnPos, rot);
 
-        vfx.transform.localScale = Vector3.one * 2.8f;
+        // 이펙트 크기(EffectLook 5b): 할퀴기 부채꼴 끝(ShowSlashIndicator 와 같은 slashRange × 1.5)에 맞춤 — 손에서 나오는 만큼 덜 키움, 못 맞추면 옛 ×2.8
+        vfx.transform.localScale = Vector3.one * EffectFit.Scale(FitAttack.WolfClaw, FitUse.WolfClaw, 2.8f, slashRange * 1.5f, transform.position, attackDirection, spawnPos);
 
         float vfxSpeed = isRightHandBroken ? brokenHandAnimSpeed : 1f;
 
@@ -2881,7 +2777,11 @@ public class WolfBoss : Enemy
 
         GameObject vfx = Instantiate(clawDdongVFXPrefab, spawnPos, rot);
 
-        vfx.transform.localScale = Vector3.one * 1.2f;
+        // 이펙트 크기(EffectLook 5b): 2단 콤보 2 에서만(콤보 부채꼴이 표시를 남김) 그 부채꼴 끝에 맞춤 — 똥장판 할퀴기는 범위 표시가 없어 옛 ×1.2
+        float fitScale = EffectFit.Consume(FitAttack.WolfCombo2)
+            ? EffectFit.Scale(FitAttack.WolfCombo2, FitUse.WolfCombo2, 1.2f, EffectLookMeasured.ComboRadius(attackRange), transform.position, attackDirection, spawnPos)
+            : 1.2f;
+        vfx.transform.localScale = Vector3.one * fitScale;
 
         Destroy(vfx, 2f);
     }
@@ -2928,11 +2828,97 @@ public class WolfBoss : Enemy
 
         GameObject vfx = Instantiate(updownVFXPrefab, spawnPos, finalRot);
 
-        vfx.transform.localScale = Vector3.one * 1.6f;
+        // 이펙트 크기(EffectLook 5b): 2단 콤보 1 에서만 그 부채꼴 끝에 맞춤 — 기본 공격 · 광역기 · 능지 · 삼각형의 같은 이펙트는 범위 표시가 없거나 흩뿌리기라 옛 ×1.6
+        float fitScale = EffectFit.Consume(FitAttack.WolfCombo1)
+            ? EffectFit.Scale(FitAttack.WolfCombo1, FitUse.WolfCombo1, 1.6f, EffectLookMeasured.ComboRadius(attackRange), transform.position, dir, spawnPos)
+            : 1.6f;
+        vfx.transform.localScale = Vector3.one * fitScale;
 
         Destroy(vfx, 2f);
     }
 
+
+    // ── 이펙트 크기(EffectLook 5b, 명세 E31 · E32 · E33) ──
+    // 불 장판 · 폭발 이펙트: 실제 패턴과 조절 창 미리 보기가 같이 씀 — 크기 = 범위 반지름에 맞춘 배율(코드가 크기를 안 건드리던 이펙트라 옛 배율 1)
+    void SpawnFireFieldVFX(Vector3 pos, float radius)
+    {
+        GameObject vfx = Instantiate(fireVFX, pos, Quaternion.identity);
+        vfx.transform.localScale *= EffectFit.Scale(FitAttack.WolfFire, FitUse.WolfFire, 1f, radius, pos, Vector3.forward, pos);
+        Destroy(vfx, 2f);
+    }
+
+    void SpawnExplosionVFX(Vector3 pos, float radius, FitAttack attack)
+    {
+        GameObject vfx = Instantiate(explosionVFXPrefab, pos, Quaternion.identity);
+        vfx.transform.localScale *= EffectFit.Scale(attack, FitUse.WolfExplosion, 1f, radius, pos, Vector3.forward, pos);
+        Destroy(vfx, 2f);
+    }
+
+    /// 조절 창(G) 미리 보기: 실제 값의 범위 표시가 차오른 뒤 실제와 같은 이펙트 함수(피해 판정 없음). target = 떨어지는 공격의 자리 · 할퀴기 방향
+    public void PreviewFit(FitAttack a, Vector3 target) => StartCoroutine(PreviewFitRoutine(a, target));
+
+    IEnumerator PreviewFitRoutine(FitAttack a, Vector3 target)
+    {
+        const float fill = 0.6f;   // 미리 보기 차오름(실제 공격은 각자의 시간)
+        Vector3 dir = target - transform.position; dir.y = 0f;
+        if (dir.sqrMagnitude < 0.01f) dir = transform.forward;
+        dir.Normalize();
+        EffectFit.ForceLogNext = true;
+        switch (a)
+        {
+            case FitAttack.WolfClaw:
+                attackDirection = dir;
+                ShowSlashIndicator();                                   // 실제와 같은 부채꼴 · 같은 차오름
+                yield return new WaitForSeconds(1.5f + 0.3f);
+                EffectFit.ForceLogNext = true; SpawnClawVFX();
+                break;
+            case FitAttack.WolfCombo1:
+            case FitAttack.WolfCombo2:
+                transform.rotation = Quaternion.LookRotation(dir); attackDirection = dir;
+                bool first = a == FitAttack.WolfCombo1;
+                Tg.Combo(first ? EffectLookMeasured.WolfComboStompHit : EffectLookMeasured.WolfComboClawHit, attackRange);
+                EffectFit.Arm(a);
+                yield return new WaitForSeconds(EffectLookMeasured.WolfComboRotate + (first ? EffectLookMeasured.WolfComboStompHit : EffectLookMeasured.WolfComboClawHit));
+                EffectFit.ForceLogNext = true;
+                if (first) UptoDownClasVFX(); else SpawnClawDdongVFX();
+                break;
+            case FitAttack.WolfSpin:
+                ShowSpinIndicator(fill);                                // 표시를 남김(Arm)
+                yield return new WaitForSeconds(fill);
+                spinIndicator.GetComponent<Telegraph>().Finish();
+                EffectFit.ForceLogNext = true; SpawnSpinVFX();
+                break;
+            case FitAttack.WolfJump:
+                PreviewCircle(transform.position, jumpAttackRange, fill);
+                yield return new WaitForSeconds(fill);
+                EffectFit.ForceLogNext = true; SpawnJumpVFX();
+                break;
+            case FitAttack.WolfFire:
+                PreviewCircle(target, 4f, fill);                        // FireExplosion 의 radius 와 같은 4
+                yield return new WaitForSeconds(fill);
+                EffectFit.ForceLogNext = true; SpawnFireFieldVFX(target, 4f);
+                break;
+            case FitAttack.WolfExplosion:
+            case FitAttack.WolfChargeField:
+                float r = a == FitAttack.WolfExplosion ? explosionRadius : enhancedChargeExplosionRadius;
+                PreviewCircle(target, r, fill);
+                yield return new WaitForSeconds(fill);
+                EffectFit.ForceLogNext = true; SpawnExplosionVFX(target, r, a);
+                break;
+        }
+    }
+
+    /// 미리 보기용 원 범위 표시(실제와 같은 TG_Circle · 지름 = 반지름 × 2), 차오른 뒤 번쩍하고 스스로 지워짐
+    void PreviewCircle(Vector3 pos, float radius, float fill)
+    {
+        if (circleIndicatorPrefab == null) return;
+        var go = Instantiate(circleIndicatorPrefab, pos + Vector3.up * 0.01f, Quaternion.identity);
+        var tg = go.GetComponent<Telegraph>();
+        if (tg == null) { Destroy(go); return; }
+        tg.destroyWhenDone = true;
+        tg.SetWorldSize(radius * 2f, radius * 2f);
+        tg.Play(fill);
+    }
 
     //포효
     public void SpawnRoarVFX()
@@ -2970,7 +2956,11 @@ public class WolfBoss : Enemy
 
         GameObject vfx = Instantiate(spinVFXPrefab, pos, Quaternion.identity);
 
-        vfx.transform.localScale = Vector3.one * 2.3f;
+        // 이펙트 크기(EffectLook 5b): 휘두르기 원(ShowSpinIndicator 가 표시를 남김)에서만 spinAttackRange 에 맞춤 — 던지기 · 회오리는 옛 ×2.3
+        float fitScale = EffectFit.Consume(FitAttack.WolfSpin)
+            ? EffectFit.Scale(FitAttack.WolfSpin, FitUse.WolfSpin, 2.3f, spinAttackRange, transform.position, transform.forward, pos)
+            : 2.3f;
+        vfx.transform.localScale = Vector3.one * fitScale;
 
         Destroy(vfx, 2f);
     }
@@ -2999,38 +2989,23 @@ public class WolfBoss : Enemy
 
         GameObject vfx = Instantiate(jumpVFXPrefab, pos, Quaternion.identity);
 
-        vfx.transform.localScale = Vector3.one * 8.5f;
+        // 이펙트 크기(EffectLook 5b): 점프 원(jumpAttackRange — 착지 자리)에 맞춤, 못 맞추면 옛 ×8.5
+        vfx.transform.localScale = Vector3.one * EffectFit.Scale(FitAttack.WolfJump, FitUse.WolfJump, 8.5f, jumpAttackRange, pos, transform.forward, pos);
 
         Destroy(vfx, 2f);
     }
 
     IEnumerator FillStompVFX(GameObject vfx)
     {
-        float timer = 0f;
-        float maxScale = stompRange * 0.41f;
-        Renderer rend = vfx.GetComponentInChildren<Renderer>();
-
-        Color start = new Color(1, 1, 1, 0.2f);
-        Color mid = new Color(1, 0.5f, 0, 0.6f);
-        Color end = new Color(1, 0, 0, 1f);
-
-        while (timer < stompGrowTime)
+        // 범위 표시 통일(EffectLook E10): 판정 반지름(stompRange) 원이 stompGrowTime 동안 차오른 뒤 번쩍
+        // (옛: 흰→주황→빨강으로 커지고 0.5초 깜빡임 — 깜빡임 함수 FlashVFX 는 지움)
+        var tg = vfx.GetComponent<Telegraph>();
+        if (tg != null)
         {
-            timer += Time.deltaTime;
-            float t = timer / stompGrowTime;
-            float curved = stompFillCurve.Evaluate(t);
-
-            float size = Mathf.Lerp(0.1f, maxScale, curved);
-
-            vfx.transform.localScale = new Vector3(size, size, size);
-
-            if (rend != null)
-            {
-                Color c = (t < 0.5f) ? Color.Lerp(start, mid, t * 2f) : Color.Lerp(mid, end, (t - 0.5f) * 2f);
-                rend.material.color = c;
-            }
-            yield return null;
+            tg.SetWorldSize(stompRange * 2f, stompRange * 2f);
+            tg.Play(stompGrowTime);
         }
+        yield return new WaitForSeconds(stompGrowTime);
 
         int explosionVfxCount = 80;
         for (int i = 0; i < explosionVfxCount; i++)
@@ -3041,31 +3016,6 @@ public class WolfBoss : Enemy
 
             GameObject explosion = Instantiate(fireVFX, spawnPos, Quaternion.identity);
             Destroy(explosion, 2f);
-        }
-
-        StartCoroutine(FlashVFX(vfx));
-    }
-
-    IEnumerator FlashVFX(GameObject vfx)
-    {
-        float timer = 0f;
-
-        Renderer rend = vfx.GetComponentInChildren<Renderer>();
-
-        while (timer < 0.5f)
-        {
-            timer += Time.deltaTime;
-
-            float alpha = Mathf.PingPong(timer * 10f, 1f);
-
-            if (rend != null)
-            {
-                Color c = rend.material.color;
-                c.a = Mathf.Lerp(0.3f, 1f, alpha);
-                rend.material.color = c;
-            }
-
-            yield return null;
         }
     }
 

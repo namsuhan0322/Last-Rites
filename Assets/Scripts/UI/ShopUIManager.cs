@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
@@ -20,12 +20,12 @@ public class ShopUIManager : MonoBehaviour
     public GameObject shopPanel;
 
     [Header("Popup UI")]
-    public GameObject popupPanel;             // Popup Panel ÀüÃ¼ (È°¼º/ºñÈ°¼º ¿ëµµ)
-    public Image popupItemImage;              // Item_01 ¹Ø¿¡ ÀÖ´Â ¾ÆÀÌÄÜ ÀÌ¹ÌÁö
+    public GameObject popupPanel;             // Popup Panel ì „ì²´ (í™œì„±/ë¹„í™œì„± ìš©ë„)
+    public Image popupItemImage;              // Item_01 ë°‘ì— ìˆëŠ” ì•„ì´ì½˜ ì´ë¯¸ì§€
     public TextMeshProUGUI popupItemName;     // Item_Name
     public TextMeshProUGUI popupItemDesc;     // Item_Dirc
-    public Button confirmBtn;                 // ¼ö¶ô ¹öÆ° (Bottom µî)
-    public Button cancelBtn;                  // °ÅÀı ¹öÆ° (Bottom (1) µî)
+    public Button confirmBtn;                 // ìˆ˜ë½ ë²„íŠ¼ (Bottom ë“±)
+    public Button cancelBtn;                  // ê±°ì ˆ ë²„íŠ¼ (Bottom (1) ë“±)
 
     private ShopItemSlot currentSelectedSlot;
     private List<ShopItemSlot> createdSlots = new List<ShopItemSlot>();
@@ -36,9 +36,9 @@ public class ShopUIManager : MonoBehaviour
 
         if (recipeDatabase != null) recipeDatabase.Initialize();
 
-        // ÆË¾÷ ¹öÆ° ¸®½º³Ê ¿¬°á
+        // íŒì—… ë²„íŠ¼ ë¦¬ìŠ¤ë„ˆ ì—°ê²°
         if (confirmBtn != null) confirmBtn.onClick.AddListener(OnConfirmProcessing);
-        if (cancelBtn != null) cancelBtn.onClick.AddListener(ClosePopup);
+        if (cancelBtn != null) cancelBtn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UICancel); ClosePopup(); });
         if (shopPanel != null) shopPanel.SetActive(false);
         if (popupPanel != null) popupPanel.SetActive(false);
         
@@ -129,7 +129,7 @@ public class ShopUIManager : MonoBehaviour
 
         if (requirementText != null)
         {
-            string reqStr = "<color=yellow>[°¡°ø ÇÊ¿ä ºñ¿ë]</color>\n";
+            string reqStr = "<color=yellow>[ê°€ê³µ í•„ìš” ë¹„ìš©]</color>\n";
 
             string rawColor = myRawAmount >= recipe.Mat_Amt ? "white" : "red";
             reqStr += $"<color={rawColor}>{rawItem.itemName} : {myRawAmount} / {recipe.Mat_Amt}</color>\n";
@@ -160,7 +160,7 @@ public class ShopUIManager : MonoBehaviour
 
     private void ClearDetailPanel()
     {
-        if (rightItemName != null) rightItemName.text = "°¡°øÇÒ Àç·á¸¦ ¼±ÅÃÇÏ¼¼¿ä";
+        if (rightItemName != null) rightItemName.text = "ê°€ê³µí•  ì¬ë£Œë¥¼ ì„ íƒí•˜ì„¸ìš”";
         if (rightItemDesc != null) rightItemDesc.text = "";
         if (requirementText != null) requirementText.text = "";
         if (middleItemImage != null) middleItemImage.color = new Color(1f, 1f, 1f, 0f);
@@ -171,16 +171,18 @@ public class ShopUIManager : MonoBehaviour
         ShopRecipeSO recipe = slot.myData as ShopRecipeSO;
         if (recipe == null) return;
 
-        // ÆË¾÷ UI¿¡ ¼±ÅÃÇÑ ¿ø¼® Á¤º¸ ¶ç¿ì±â
+        // íŒì—… UIì— ì„ íƒí•œ ì›ì„ ì •ë³´ ë„ìš°ê¸°
         if (popupItemName != null) popupItemName.text = recipe.MatItem.itemName;
         if (popupItemDesc != null) popupItemDesc.text = recipe.MatItem.Description;
         if (popupItemImage != null) popupItemImage.sprite = recipe.MatItem.itemIcon;
 
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         popupPanel.SetActive(true);
     }
 
     private void ClosePopup()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         popupPanel.SetActive(false);
     }
 
@@ -191,13 +193,13 @@ public class ShopUIManager : MonoBehaviour
         ShopRecipeSO recipe = currentSelectedSlot.myData as ShopRecipeSO;
         if (recipe == null) return;
 
-        // ÇöÀç º¸À¯·® ´Ù½Ã Ã¼Å©
+        // í˜„ì¬ ë³´ìœ ëŸ‰ ë‹¤ì‹œ ì²´í¬
         InventoryData inv = InventoryManager.Instance.GetCurrentData();
         ItemSlot s = inv.items.Find(x => x.itemID == recipe.MatItem.ItemId);
         int myRawAmount = (s != null) ? s.amount : 0;
         int myCurrencyAmount = inv.currencyAmount;
 
-        // Àç·á¿Í ÀçÈ­°¡ ÃæºĞÇÑÁö °Ë»ç
+        // ì¬ë£Œì™€ ì¬í™”ê°€ ì¶©ë¶„í•œì§€ ê²€ì‚¬
         if (myRawAmount >= recipe.Mat_Amt && myCurrencyAmount >= recipe.Cost_Amt)
         {
             InventoryManager.Instance.AddItem(recipe.MatItem.ItemId, -recipe.Mat_Amt);
@@ -209,7 +211,8 @@ public class ShopUIManager : MonoBehaviour
             InventoryManager.Instance.AddItem(recipe.ResultItem.ItemId, recipe.Result_Amt);
 
             DataManager.Instance.SaveAllData();
-            Debug.Log($"<color=cyan>[°¡°ø ¼º°ø] {recipe.ResultItem.itemName}À»(¸¦) {recipe.Result_Amt}°³ È¹µæÇß½À´Ï´Ù!</color>");
+            SoundFx.PlayUI(SoundId.UIPurchase);
+            Debug.Log($"<color=cyan>[ê°€ê³µ ì„±ê³µ] {recipe.ResultItem.itemName}ì„(ë¥¼) {recipe.Result_Amt}ê°œ íšë“í–ˆìŠµë‹ˆë‹¤!</color>");
 
             GenerateShopSlots();
             UpdateDetailPanel(currentSelectedSlot);
@@ -217,7 +220,8 @@ public class ShopUIManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("<color=red>[°¡°ø ½ÇÆĞ] Àç·á ¶Ç´Â ÀçÈ­°¡ ºÎÁ·ÇÕ´Ï´Ù.</color>");
+            SoundFx.PlayUI(SoundId.UIDeny);
+            Debug.Log("<color=red>[ê°€ê³µ ì‹¤íŒ¨] ì¬ë£Œ ë˜ëŠ” ì¬í™”ê°€ ë¶€ì¡±í•©ë‹ˆë‹¤.</color>");
         }
     }
 }

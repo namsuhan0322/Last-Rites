@@ -190,6 +190,7 @@ public class BossRushGameplayManager : MonoBehaviour
 
         if (failPopupObj != null)
         {
+            SoundFx.PlayUI(SoundId.UIFail);
             failPopupObj.SetActive(true);
             if (failMainText != null)
             {
@@ -264,6 +265,7 @@ public class BossRushGameplayManager : MonoBehaviour
 
         foreach (var n in numbers)
         {
+            SoundFx.PlayUI(SoundId.UICountdown);
             countdownText.text = n;
             countdownText.transform.localScale = Vector3.one * 0.3f;
             countdownText.color = new Color(baseColor.r, baseColor.g, baseColor.b, 1f);

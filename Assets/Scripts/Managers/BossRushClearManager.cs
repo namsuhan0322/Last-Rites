@@ -1,18 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 
 
 public class BossRushClearManager : MonoBehaviour
 {
-    [Header("Å¬¸®¾î ÆĞ³Î UI")]
+    [Header("í´ë¦¬ì–´ íŒ¨ë„ UI")]
     public GameObject clearPanel;
     public CanvasGroup canvasGroup;
     public RectTransform panelTransform;
-    public GameObject bossHp; // º¸½º·¯½¬ °øÅë º¸½º Ã¼·Â¹Ù ²ô±â¿ë
+    public GameObject bossHp; // ë³´ìŠ¤ëŸ¬ì‰¬ ê³µí†µ ë³´ìŠ¤ ì²´ë ¥ë°” ë„ê¸°ìš©
 
-    [Header("Å¸ÀÌ¹Ö ¼³Á¤")]
-    [Tooltip("¸ğµç º¸½º¸¦ Ã³Ä¡ÇÏ°í ÅØ½ºÆ®°¡ ¶ß±â Àü ´ë±â ½Ã°£")]
+    [Header("íƒ€ì´ë° ì„¤ì •")]
+    [Tooltip("ëª¨ë“  ë³´ìŠ¤ë¥¼ ì²˜ì¹˜í•˜ê³  í…ìŠ¤íŠ¸ê°€ ëœ¨ê¸° ì „ ëŒ€ê¸° ì‹œê°„")]
     public float startDelay = 2.0f;
     public float fadeDuration = 2.5f;
     public float startScale = 0.85f;
@@ -35,6 +35,7 @@ public class BossRushClearManager : MonoBehaviour
 
         if (bossHp != null) bossHp.SetActive(false);
 
+        SoundFx.PlayUI(SoundId.UIBossClear);
         clearPanel.SetActive(true);
         if (canvasGroup != null) canvasGroup.alpha = 0f;
         if (panelTransform != null) panelTransform.localScale = Vector3.one * startScale;

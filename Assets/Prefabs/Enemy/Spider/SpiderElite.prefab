@@ -88,12 +88,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bf9b84c596cfa504abaa027acf8cbbb8, type: 3}
---- !u!1 &3436487514331147369 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3676882276806191546, guid: bf9b84c596cfa504abaa027acf8cbbb8,
-    type: 3}
-  m_PrefabInstance: {fileID: 2068898103023601107}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5441403777473290951 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6284083040514746132, guid: bf9b84c596cfa504abaa027acf8cbbb8,
@@ -1517,7 +1511,8 @@ MonoBehaviour:
   attackPatternCount: 3
   attackAnimTime: 1
   postAttackDelay: 1.5
-  stompIndicatorPrefab: {fileID: 3436487514331147369}
+  stompIndicatorPrefab: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+    type: 3}
   doubleStompCooldown: 12
   doubleStompReadyTime: 0.8
   doubleStompAnimTime: 2

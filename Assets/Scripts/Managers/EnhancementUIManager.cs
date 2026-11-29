@@ -235,6 +235,7 @@ public class EnhancementUIManager : MonoBehaviour
             // 성공했으니 레벨업된 스펙으로 다시 포장
             resultSword = CreateDecoratedSword(_equippedWeaponData, _invData.weaponEnhancementLevel);
 
+            SoundFx.PlayUI(SoundId.UIEnhanceSuccess);
             resultTitleText.text = "<color=#FFD700>강화 성공</color>";
             resultLevelText.text = $"{resultSword.GetName()}\n<size=80%>공격력: {resultSword.GetAttackPower()}</size>";
             resultPityText.text = "";
@@ -242,6 +243,7 @@ public class EnhancementUIManager : MonoBehaviour
         }
         else
         {
+            SoundFx.PlayUI(SoundId.UIEnhanceFail);
             resultTitleText.text = "<color=#FF4500>강화 실패</color>";
             resultLevelText.text = $"{resultSword.GetName()}\n<size=80%>공격력: {resultSword.GetAttackPower()}</size>";
             resultPityText.text = $"진혼의 기운 증가! (현재: {_invData.soulPityGauge}%)";

@@ -2,81 +2,30 @@
 using System.Collections.Generic;
 using UnityEngine.Audio;
 
+/// <summary>
+/// [역할] (사운드 개편 1a 부터 다리) 옛 위치 소리 호출 PlaySFX("GS_001", 위치) 를 받아 새 공통 틀(SoundFx → SoundPlayer 3D 풀)로 넘긴다.
+/// [이유] 무기 소리가 애니메이션 이벤트(PlayWeaponSwingSound)로 이 이름을 넘긴다. 1d 에서 코드 호출을 새 이름표로 옮기고, 다 옮기면 거둔다(명세 D4).
+///        soundDataList · poolSize 는 프리팹에 남은 옛 데이터 — 이제 풀을 만들지 않음(3D 풀은 SoundPlayer, 크기 15 · 거리 5 ~ 30 그대로).
+/// [근거] 사운드 전면 개편 명세 S10 · S12 · 3.1
+/// </summary>
 public class SFXManager : SingletonMono<SFXManager>
 {
     protected override bool DontDestroy => true;
 
-    [Header("사운드 풀 세팅")]
+    [Header("사운드 풀 세팅 (옛 데이터, 사운드 개편 1a 부터 안 씀)")]
     public int poolSize = 15;
-    private List<AudioSource> sfxPool = new List<AudioSource>();
 
-    [Header("사운드 클립 딕셔너리")]
+    [Header("사운드 클립 딕셔너리 (옛 데이터, 사운드 개편 1a 부터 안 씀)")]
     public List<SoundData> soundDataList;
-
-    private Dictionary<string, SoundData> sfxDictionary = new Dictionary<string, SoundData>();
 
     protected override void Awake()
     {
         base.Awake();
-
-        InitializePool();
-        InitializeDictionary();
-    }
-
-    private void InitializePool()
-    {
-        for (int i = 0; i < poolSize; i++)
-        {
-            GameObject obj = new GameObject($"SFX_Source_{i}");
-            obj.transform.SetParent(this.transform);
-            AudioSource source = obj.AddComponent<AudioSource>();
-
-            source.spatialBlend = 1f;
-            source.minDistance = 5f;
-            source.maxDistance = 30f;
-            source.playOnAwake = false;
-
-            sfxPool.Add(source);
-        }
-    }
-
-    private void InitializeDictionary()
-    {
-        foreach (var data in soundDataList)
-        {
-            if (!sfxDictionary.ContainsKey(data.soundID))
-                sfxDictionary.Add(data.soundID, data);
-        }
     }
 
     public void PlaySFX(string soundID, Vector3 position, float volume = 1f)
     {
-        if (!sfxDictionary.TryGetValue(soundID, out SoundData data))
-        {
-            Debug.LogWarning($"[SFXManager] {soundID} 클립을 찾을 수 없습니다!");
-            return;
-        }
-
-        AudioSource source = GetAvailableSource();
-        if (source != null)
-        {
-            source.transform.position = position;
-            source.clip = data.clip;
-            source.volume = volume;
-            source.outputAudioMixerGroup = data.mixerGroup;
-
-            source.Play();
-        }
-    }
-
-    private AudioSource GetAvailableSource()
-    {
-        foreach (var source in sfxPool)
-        {
-            if (!source.isPlaying) return source;
-        }
-
-        return null;
+        SoundFx.PlayLegacyAt(soundID, position, volume);   // 다리 — 없는 이름은 지금과 같은 경고 "[SFXManager] 이름 클립을 찾을 수 없습니다!"
     }
 }
 

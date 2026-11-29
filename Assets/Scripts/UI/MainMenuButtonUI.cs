@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,7 +19,7 @@ public class MainMenuButtonUI : MonoBehaviour
                 }
                 else
                 {
-                    // ¼³Á¤Ã¢ ´İ±â ½Ãµµ (ÆË¾÷ ¶ç¿ì±â)
+                    // ì„¤ì •ì°½ ë‹«ê¸° ì‹œë„ (íŒì—… ë„ìš°ê¸°)
                     TryCloseSettings();
                 }
             }
@@ -38,6 +38,7 @@ public class MainMenuButtonUI : MonoBehaviour
 
     public void OpenSetting()
     {
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         settingMenu.SetActive(true);
         mainMenu.SetActive(false);
     }
@@ -47,13 +48,13 @@ public class MainMenuButtonUI : MonoBehaviour
         if (SaveDataHolder.Instance.HasChanges)
         {
             UISystemPopup.Instance.ShowPopup(
-                "º¯°æ»çÇ× ÀúÀå",
-                "¼³Á¤À» ÀúÀåÇÏ°í ³ª°¡½Ã°Ú½À´Ï±î?\n'¾Æ´Ï¿ä'¸¦ ¼±ÅÃÇÏ¸é ÀúÀåµÇÁö ¾Ê½À´Ï´Ù.",
-                () => { // [¿¹] ÀúÀå ÈÄ ´İ±â
+                "ë³€ê²½ì‚¬í•­ ì €ì¥",
+                "ì„¤ì •ì„ ì €ì¥í•˜ê³  ë‚˜ê°€ì‹œê² ìŠµë‹ˆê¹Œ?\n'ì•„ë‹ˆìš”'ë¥¼ ì„ íƒí•˜ë©´ ì €ì¥ë˜ì§€ ì•ŠìŠµë‹ˆë‹¤.",
+                () => { // [ì˜ˆ] ì €ì¥ í›„ ë‹«ê¸°
                     SaveDataHolder.Instance.Save();
                     OnCloseSettings();
                 },
-                () => { // [¾Æ´Ï¿ä] ·Îµå(¿ø»óº¹±¸) ÈÄ ´İ±â
+                () => { // [ì•„ë‹ˆìš”] ë¡œë“œ(ì›ìƒë³µêµ¬) í›„ ë‹«ê¸°
                     SaveDataHolder.Instance.Load();
                     FindObjectOfType<GraphicsSettingsManager>()?.InitUI();
                     FindObjectOfType<MixerController>()?.InitUI();
@@ -72,6 +73,7 @@ public class MainMenuButtonUI : MonoBehaviour
     {
         if (settingMenu != null)
         {
+            SoundFx.PlayUI(SoundId.UIPopupClose);
             mainMenu.SetActive(true);
             settingMenu.SetActive(false);
         }     

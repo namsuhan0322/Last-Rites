@@ -6765,7 +6765,7 @@ MonoBehaviour:
   jumpDamage: 40
   fallAnimDelay: 0.37
   afterWarningDelay: 0.9
-  jumpWarningPrefab: {fileID: 5101077483706461774, guid: 61ded2f2b5275e544a5a8cef9a9b91ea,
+  jumpWarningPrefab: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
     type: 3}
   wingCrushBreathDuration: 8.5
   secondCrushDelay: 2.2
@@ -6824,7 +6824,7 @@ MonoBehaviour:
   chargeDamage: 45
   chargeHitRadius: 2.5
   chargeIndicatorBaseLength: 1
-  chargeIndicatorPrefab: {fileID: 5004172382952367341, guid: 1b6ccf47b3a0f4f479cc782cd5c88d3a,
+  chargeIndicatorPrefab: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
     type: 3}
   chargeTurnSpeed: 90
   chargeIndicatorForwardOffset: 5.5
@@ -6841,7 +6841,7 @@ MonoBehaviour:
   meteorEffectSpeed: 0.35
   meteorEffectLifeTime: 6
   meteorSpawnMaxCount: 10
-  meteorWarningPrefab: {fileID: 5101077483706461774, guid: 5ce50a40e40844843908803a4e04d81e,
+  meteorWarningPrefab: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
     type: 3}
   meteorWarningTime: 2
   meteorGroundLayer:
@@ -6877,6 +6877,14 @@ MonoBehaviour:
   tornadoProjectileLifeTime: 4
   tornadoProjectileDamage: 10
   tornadoSpreadAngle: 580
+  tgCirclePrefab: {fileID: 1665247512867991924, guid: 49e8a2866effeef48a7633b93a477876,
+    type: 3}
+  tgSectorPrefab: {fileID: 2048086376001069308, guid: 8863ab845b668a341a006181dffa95e2,
+    type: 3}
+  tgRectPrefab: {fileID: 4996866933394178217, guid: c5c4de6a8ded66342b19486fa8685498,
+    type: 3}
+  tgTrianglePrefab: {fileID: 5242621265897170424, guid: fdc1b5c85bb65704dae81957c01210b8,
+    type: 3}
   leftWingSlamEffectPrefab: {fileID: 1714461283400591064, guid: 142c5b29b572efe42aefb18baa725269,
     type: 3}
   rightWingSlamEffectPrefab: {fileID: 830516002863052490, guid: a8e7990032a2aa14c9da072472c3415c,
@@ -6927,6 +6935,7 @@ MonoBehaviour:
   dustEffectScale: 1
   dustEffectLifeTime: 3
   dustEffectYOffset: 0.1
+  phase2EnvironmentEffect: {fileID: 0}
 --- !u!195 &7804963564610020852
 NavMeshAgent:
   m_ObjectHideFlags: 0

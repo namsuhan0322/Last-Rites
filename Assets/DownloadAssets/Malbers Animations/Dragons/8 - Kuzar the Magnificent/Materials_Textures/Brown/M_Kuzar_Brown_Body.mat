@@ -37,23 +37,20 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Kuzar_Brown_Body
-  m_Shader: {fileID: -6465566751694194690, guid: 38fbdfc05eb118b439cadf4899477678,
-    type: 3}
+  m_Shader: {fileID: 4800000, guid: 94e1515f0384a544daf1da059e01d888, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _BUILTIN_ALPHATEST_ON
-  - _BUILTIN_AlphaClip
-  - _DISABLE_SSR_TRANSPARENT
-  m_InvalidKeywords:
+  - _COLOR_ADJUST
   - _EMISSION
+  - _NORMALMAP
+  m_InvalidKeywords: []
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 2450
+  m_CustomRenderQueue: -1
   stringTagMap:
     MotionVector: User
-    RenderType: Opaque
   disabledShaderPasses:
   - TransparentDepthPrepass
   - TransparentDepthPostpass
@@ -66,6 +63,10 @@ Material:
     m_TexEnvs:
     - _Albedo:
         m_Texture: {fileID: 2800000, guid: a38725f88f231ed428958e09d5c06ff8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 14507c1d080e9bd45876f4f89ccf00e4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -90,6 +91,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: a38725f88f231ed428958e09d5c06ff8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: f3c7910e1fcd87c44881a0e093b5f381, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -145,11 +150,15 @@ Material:
     - _BUILTIN_ZTest: 4
     - _BUILTIN_ZWrite: 1
     - _BUILTIN_ZWriteControl: 0
+    - _B_Metallic: 0
+    - _B_Smoothness: 0
     - _Blend: 0
     - _BlendMode: 0
     - _BlendModePreserveSpecular: 1
-    - _BumpScale: 1
+    - _BrushScale: 8
+    - _BumpScale: 0.2
     - _CastShadows: 1
+    - _ColorAdjust: 1
     - _ConservativeDepthOffsetEnable: 0
     - _Cull: 2
     - _CullMode: 2
@@ -162,26 +171,36 @@ Material:
     - _DoubleSidedNormalMode: 2
     - _DstBlend: 0
     - _DstBlend2: 0
+    - _DstBlendAlpha: 0
+    - _EmissionOn: 1
     - _EmissionPower: 2
     - _Emission_Hue: 0
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
+    - _G_Metallic: 0
+    - _G_Smoothness: 0
     - _GlossMapScale: 0.8
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _HitFlashAmount: 0
     - _Hue: 0
+    - _MaskLayout: 3
     - _MaterialID: 1
     - _MaterialTypeMask: 2
     - _Metallic: 1
     - _Mode: 0
+    - _NormalMapOn: 1
     - _Normal_Power: 1
-    - _OcclusionStrength: 1
+    - _OcclusionStrength: 0.4
     - _OpaqueCullMode: 2
+    - _PaintSaturation: 1.25
     - _Parallax: 0.02
     - _PerPixelSorting: 0
     - _QueueControl: 1
     - _QueueOffset: 0
+    - _R_Metallic: 0
+    - _R_Smoothness: 0
     - _RayTracing: 0
     - _ReceiveShadows: 1
     - _ReceivesSSR: 1
@@ -189,12 +208,17 @@ Material:
     - _RefractionModel: 0
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
+    - _RgbRecolor: 0
+    - _RimOn: 1
     - _Roughness: 1
     - _Saturation: 1
+    - _Self_Ilumination_Intensity: 0
+    - _Smoothness: 1
     - _SmoothnessTextureChannel: 0
     - _Soft_Mult: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
+    - _SrcBlendAlpha: 1
     - _StencilRef: 0
     - _StencilRefDepth: 8
     - _StencilRefDistortionVec: 4
@@ -226,9 +250,19 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColorTint: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color1: {r: 1, g: 1, b: 1, a: 1}
+    - _Color2: {r: 1, g: 1, b: 1, a: 1}
+    - _Color3: {r: 1, g: 1, b: 1, a: 1}
+    - _CorneaColor: {r: 0, g: 0, b: 0, a: 1}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _EyeWhiteColor: {r: 1, g: 1, b: 1, a: 1}
+    - _FlashColor: {r: 1, g: 1, b: 1, a: 0}
+    - _HitFlashColor: {r: 0, g: 0, b: 0, a: 1}
+    - _LipColor: {r: 1, g: 0, b: 0, a: 1}
     - _Metallic_Max: {r: 0, g: 1, b: 0, a: 0}
     - _Metallic_Min: {r: 0, g: 1, b: 0, a: 0}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}

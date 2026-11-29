@@ -1,36 +1,36 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 
 public class StageClearManager : MonoBehaviour
 {
-    [Header("Å¬¸®¾î ÆĞ³Î UI")]
+    [Header("í´ë¦¬ì–´ íŒ¨ë„ UI")]
     public GameObject clearPanel;
-    public CanvasGroup canvasGroup;       // Åõ¸íµµ Á¶Àı¿ë
-    public RectTransform panelTransform;  // Å©±â Á¶Àı¿ë
+    public CanvasGroup canvasGroup;       // íˆ¬ëª…ë„ ì¡°ì ˆìš©
+    public RectTransform panelTransform;  // í¬ê¸° ì¡°ì ˆìš©
     public GameObject bossHp;
 
     [Header("Tower Result UI")]
     public TowerResultUI towerResultUI;
 
-    [Header("Å¸¿ö Å¬¸®¾î ÈÄ ¼±ÅÃ UI")]
+    [Header("íƒ€ì›Œ í´ë¦¬ì–´ í›„ ì„ íƒ UI")]
     public GameObject towerChoiceUI;
 
     public TowerInfoUI towerInfoUI;
 
-    [Header("Å¸ÀÌ¹Ö ¼³Á¤")]
-    [Tooltip("º¸½º°¡ Á×°í ÅØ½ºÆ®°¡ ¶ß±â Àü±îÁöÀÇ ´ë±â ½Ã°£ (ÃÊ)")]
+    [Header("íƒ€ì´ë° ì„¤ì •")]
+    [Tooltip("ë³´ìŠ¤ê°€ ì£½ê³  í…ìŠ¤íŠ¸ê°€ ëœ¨ê¸° ì „ê¹Œì§€ì˜ ëŒ€ê¸° ì‹œê°„ (ì´ˆ)")]
     public float startDelay = 2.0f;
 
-    [Tooltip("ÅØ½ºÆ®°¡ ¼­¼­È÷ ³ªÅ¸³ª´Â ½Ã°£ (ÃÊ)")]
+    [Tooltip("í…ìŠ¤íŠ¸ê°€ ì„œì„œíˆ ë‚˜íƒ€ë‚˜ëŠ” ì‹œê°„ (ì´ˆ)")]
     public float fadeDuration = 2.5f;
 
-    [Tooltip("³ªÅ¸³¯ ¶§ÀÇ ½ÃÀÛ Å©±â (0.8~0.9 Á¤µµ·Î ÇÏ¸é ¼­¼­È÷ ´Ù°¡¿À´Â ´À³¦ÀÌ ³³´Ï´Ù)")]
+    [Tooltip("ë‚˜íƒ€ë‚  ë•Œì˜ ì‹œì‘ í¬ê¸° (0.8~0.9 ì •ë„ë¡œ í•˜ë©´ ì„œì„œíˆ ë‹¤ê°€ì˜¤ëŠ” ëŠë‚Œì´ ë‚©ë‹ˆë‹¤)")]
     public float startScale = 0.85f;
-    [Tooltip("ÃÖÁ¾ Å©±â")]
+    [Tooltip("ìµœì¢… í¬ê¸°")]
     public float endScale = 1.0f;
 
-    [Tooltip("±ÛÀÚ°¡ ¿ÏÀüÈ÷ ³ªÅ¸³­ ÈÄ ·Îºñ·Î °¡±â Àü±îÁöÀÇ ´ë±â ½Ã°£ (ÃÊ)")]
+    [Tooltip("ê¸€ìê°€ ì™„ì „íˆ ë‚˜íƒ€ë‚œ í›„ ë¡œë¹„ë¡œ ê°€ê¸° ì „ê¹Œì§€ì˜ ëŒ€ê¸° ì‹œê°„ (ì´ˆ)")]
     public float stayDuration = 3.0f;
 
     private void Start()
@@ -53,6 +53,7 @@ public class StageClearManager : MonoBehaviour
 
         bossHp.SetActive(false);
 
+        SoundFx.PlayUI(SoundId.UIFloorClear);
         clearPanel.SetActive(true);
         canvasGroup.alpha = 0f;
         panelTransform.localScale = Vector3.one * startScale;

@@ -1,0 +1,1103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8cff26d082a7fb438f574539df77d1b, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: Assembly-CSharp::SoundBank
+  mixer: {fileID: 24100000, guid: 263a0b6783e617d40839c9a9db1e63ee, type: 2}
+  uiGroup: {fileID: 6437720664269852530, guid: 263a0b6783e617d40839c9a9db1e63ee, type: 2}
+  enemyGroup: {fileID: 8516805271770475115, guid: 263a0b6783e617d40839c9a9db1e63ee,
+    type: 2}
+  playerGroup: {fileID: 3549644003773052314, guid: 263a0b6783e617d40839c9a9db1e63ee,
+    type: 2}
+  bgmGroup: {fileID: 5286009159456646738, guid: 263a0b6783e617d40839c9a9db1e63ee,
+    type: 2}
+  entries:
+  - id: 400
+    legacy:
+    - MainBGM
+    clips:
+    - {fileID: 8300000, guid: 92496a4571640e344882d66e2681da15, type: 3}
+    group: 3
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 401
+    legacy:
+    - Wait Boss BGM
+    clips:
+    - {fileID: 8300000, guid: abbca778b9f786b49bd3aedf680ccbe0, type: 3}
+    group: 3
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 402
+    legacy:
+    - Thema1BGM
+    clips:
+    - {fileID: 8300000, guid: efe4523fb545cd147a39e45d97347b49, type: 3}
+    group: 3
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 403
+    legacy:
+    - Thema2BGM
+    clips:
+    - {fileID: 8300000, guid: 788fbb178391f334aa63d8524a2ece7b, type: 3}
+    group: 3
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 404
+    legacy:
+    - LobbyBGM
+    clips:
+    - {fileID: 8300000, guid: f422462253ccf374da1228e3357e0700, type: 3}
+    group: 3
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 405
+    legacy:
+    - BossRushBGM
+    clips:
+    - {fileID: 8300000, guid: e674f9ef96b1f5d439021813e068b796, type: 3}
+    group: 3
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 406
+    legacy:
+    - TowerBGM
+    clips:
+    - {fileID: 8300000, guid: 1839bea2f11474d438b9cc39af97ad60, type: 3}
+    group: 3
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 100
+    legacy:
+    - ButtonClick
+    clips:
+    - {fileID: 8300000, guid: 9bcaf16df8699754ca68514b804b79a8, type: 3}
+    group: 0
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 200
+    legacy:
+    - WolfBite
+    clips:
+    - {fileID: 8300000, guid: 947434ba9f6cc4d42a6c68d2cb2610bd, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 201
+    legacy:
+    - WolfSlam
+    clips:
+    - {fileID: 8300000, guid: c39854b522be97f4a8942e44eaddbe58, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 202
+    legacy:
+    - WolfJump
+    clips:
+    - {fileID: 8300000, guid: bb92bc87175326a448e3c63d52c8cf3f, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 203
+    legacy:
+    - WolfPhase1Roar
+    clips:
+    - {fileID: 8300000, guid: 5146db0fcbd0d5e40b254f4d6ad873b2, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 204
+    legacy:
+    - WolfPhase2Roar
+    clips:
+    - {fileID: 8300000, guid: b0a46386f95ac0c4a93dc43720d3af22, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 205
+    legacy:
+    - WolfTornado
+    clips:
+    - {fileID: 8300000, guid: 1d541529e712fbb48981ec87201a7d93, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 206
+    legacy:
+    - WolfJumpLand
+    clips:
+    - {fileID: 8300000, guid: 8e4e6cf146686f547b181cb0a50d9c14, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 207
+    legacy:
+    - WolfFireball
+    clips:
+    - {fileID: 8300000, guid: a708d6bb05887eb44a7ac478bb96e93b, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 208
+    legacy:
+    - WolfFireballExplosion
+    clips:
+    - {fileID: 8300000, guid: c661078c58fca1149bb97acff0180ba2, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 209
+    legacy:
+    - WolfSwing
+    clips:
+    - {fileID: 8300000, guid: 77927a3108a044d4e89eb5fb6f7265f5, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 210
+    legacy:
+    - WolfSpin
+    clips:
+    - {fileID: 8300000, guid: 4119f56e33ed1d844a3b22f9d92c3a90, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 211
+    legacy:
+    - PoisonExplosion
+    clips:
+    - {fileID: 8300000, guid: c661078c58fca1149bb97acff0180ba2, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 212
+    legacy:
+    - Tornado
+    clips:
+    - {fileID: 8300000, guid: 1d541529e712fbb48981ec87201a7d93, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 213
+    legacy:
+    - DragonBite
+    clips:
+    - {fileID: 8300000, guid: 0399f2a3cebf88044aca77c69a3a7d89, type: 3}
+    group: 1
+    space: 0
+    volume: 0.8
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 214
+    legacy:
+    - DragonWingSlam
+    clips:
+    - {fileID: 8300000, guid: 5c82cc62c8e965446b61379ddb373b8d, type: 3}
+    group: 1
+    space: 0
+    volume: 0.8
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 215
+    legacy:
+    - DragonWingFlap
+    clips:
+    - {fileID: 8300000, guid: 2210d00a446842d4a8b10a8a7e3fbe7e, type: 3}
+    group: 1
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 216
+    legacy:
+    - DragonWingCrush
+    clips:
+    - {fileID: 8300000, guid: b82a7e671edde3b4caff408312757ac0, type: 3}
+    group: 1
+    space: 0
+    volume: 0.8
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 217
+    legacy:
+    - DragonBreath
+    clips:
+    - {fileID: 8300000, guid: 800204c3349b6494c83ce97b28ac71a6, type: 3}
+    group: 1
+    space: 0
+    volume: 0.8
+    pitch: 1
+    pitchJitter: 0
+    loop: 1
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 218
+    legacy:
+    - DragonFireballShoot
+    clips:
+    - {fileID: 8300000, guid: 699de255b7f2d8b4c94dbabde4a831cb, type: 3}
+    group: 1
+    space: 0
+    volume: 0.8
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 219
+    legacy:
+    - DragonFireballExplosion
+    clips:
+    - {fileID: 8300000, guid: 1272b27acdc5db34a9ea8dde4b116ece, type: 3}
+    group: 1
+    space: 0
+    volume: 0.8
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 220
+    legacy:
+    - DragonRoar
+    clips:
+    - {fileID: 8300000, guid: 82f9af1e69497f94fac80da911e6e4f5, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 221
+    legacy:
+    - DragonRoar2
+    clips:
+    - {fileID: 8300000, guid: 82f9af1e69497f94fac80da911e6e4f5, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 222
+    legacy:
+    - DragonJump
+    clips:
+    - {fileID: 8300000, guid: 9bfc0ff0ac1250c418dc442c2a86e873, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 223
+    legacy:
+    - DragonJumpDown
+    clips:
+    - {fileID: 8300000, guid: f6e7df076397ecd429e58e7dd130eaa0, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 224
+    legacy:
+    - Meteor1
+    clips:
+    - {fileID: 8300000, guid: 12be93dee972ba34fba5ccced84da902, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 225
+    legacy:
+    - Meteor2
+    clips:
+    - {fileID: 8300000, guid: d7a345f4f7ae38644915f3b005c3d326, type: 3}
+    group: 1
+    space: 0
+    volume: 0.6
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 226
+    legacy:
+    - Meteor3
+    clips:
+    - {fileID: 8300000, guid: c367110d75304294e9352487a503290c, type: 3}
+    group: 1
+    space: 0
+    volume: 0.3
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 227
+    legacy:
+    - DragonCharge1
+    clips:
+    - {fileID: 8300000, guid: 9f0608cd55e94f645a2b3dd82673b06d, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 228
+    legacy:
+    - DragonChargeBomb
+    clips:
+    - {fileID: 8300000, guid: 960ba3bb5db1ac243b56c5725346dc80, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 229
+    legacy:
+    - DragonDash
+    clips:
+    - {fileID: 8300000, guid: 48c9fb9ec8644254fb34ce4e1a6e4c20, type: 3}
+    group: 1
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 230
+    legacy:
+    - DragonWeakPoint
+    clips:
+    - {fileID: 8300000, guid: d75c196bd00a1664a8eaa27a9ccc4e87, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 231
+    legacy:
+    - WolfDash
+    clips:
+    - {fileID: 8300000, guid: 29b2f146e0666414e92bec5570534228, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 232
+    legacy:
+    - CatAttack
+    clips:
+    - {fileID: 8300000, guid: 7fd31d3067f713b4b94f3f0ee8c188e9, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 233
+    legacy:
+    - EliteWolfAttack
+    clips:
+    - {fileID: 8300000, guid: 2c47e4a6e14b7004eb52d5743b1c0699, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 234
+    legacy:
+    - EliteWolfAttack2
+    clips:
+    - {fileID: 8300000, guid: bf53cdf729edc454fb83141cb9eed788, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 235
+    legacy:
+    - EliteWolfDie
+    clips:
+    - {fileID: 8300000, guid: 6a0d5a4239252e4408edb92f7f3009c1, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 236
+    legacy:
+    - EliteWolfRoar
+    clips:
+    - {fileID: 8300000, guid: bb74f0baef58e2e49811386c1ad02da9, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 237
+    legacy:
+    - MinionWolfAttack
+    clips:
+    - {fileID: 8300000, guid: 5b9d17fa3f7a9f944a0a31ddfff83f05, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 238
+    legacy:
+    - MinionSpiderAttack
+    clips:
+    - {fileID: 8300000, guid: 5b9d17fa3f7a9f944a0a31ddfff83f05, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 239
+    legacy:
+    - MinionBoneSpiderAttack
+    clips:
+    - {fileID: 8300000, guid: 5b9d17fa3f7a9f944a0a31ddfff83f05, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 240
+    legacy:
+    - EliteSpiderStomp
+    clips:
+    - {fileID: 8300000, guid: e8673c57453c0a64094f548672fc8f89, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 241
+    legacy:
+    - BossSpiderAttack
+    clips:
+    - {fileID: 8300000, guid: 19ed18d70d1ea58409952f2911472255, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 242
+    legacy:
+    - BossBoneSpiderAttack
+    clips:
+    - {fileID: 8300000, guid: 5ab92f066213fc0438e5f48221be4101, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 243
+    legacy:
+    - BossBoneSpiderUp
+    clips:
+    - {fileID: 8300000, guid: 4c49c61dccb53c74686dccaf335ef3d5, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 244
+    legacy:
+    - BossBoneSpiderDown
+    clips:
+    - {fileID: 8300000, guid: b6ef2a1673aba9a49934f4ee9c8841ca, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 245
+    legacy:
+    - BossBoneSpiderDie
+    clips:
+    - {fileID: 8300000, guid: 9bf20350777bb874fbb560531c49049c, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 246
+    legacy:
+    - BossBothSpiderRoar
+    clips:
+    - {fileID: 8300000, guid: a2bcc092164d4fe4f96dbaf3b8109052, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 247
+    legacy:
+    - BossSpiderDie
+    clips:
+    - {fileID: 8300000, guid: 5ab92f066213fc0438e5f48221be4101, type: 3}
+    group: 1
+    space: 0
+    volume: 0.4
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 300
+    legacy:
+    - Walk_001
+    clips:
+    - {fileID: 8300000, guid: e5a50317634f7124280f8ea6139372b6, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 301
+    legacy:
+    - Walk_002
+    clips:
+    - {fileID: 8300000, guid: 3968229d781ac884290a3d734bd6bf05, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 302
+    legacy:
+    - GS_001
+    clips:
+    - {fileID: 8300000, guid: 1ae9b2ef2404fe84ea564affac19b313, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 303
+    legacy:
+    - GS_002
+    clips:
+    - {fileID: 8300000, guid: 2d6a7766e1f935f4d942221ebe239b42, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 304
+    legacy:
+    - GS_003
+    clips:
+    - {fileID: 8300000, guid: b2ab0a7a1d293fb45a6320bc686133ee, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 305
+    legacy:
+    - Wz_001
+    clips:
+    - {fileID: 8300000, guid: 921b1d367e4e8ac41b5ad8e5e89ba059, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 306
+    legacy:
+    - Wz_002
+    clips:
+    - {fileID: 8300000, guid: e11c4f11f8a03384bbcb476c75f3ed0c, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 307
+    legacy:
+    - Wz_003
+    clips:
+    - {fileID: 8300000, guid: 39ae53dee63fdc647b99bce566e65bdf, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 308
+    legacy:
+    - Wz_004
+    clips:
+    - {fileID: 8300000, guid: d2529ea11ce2f9544ab3c6eb720766ed, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 309
+    legacy:
+    - Wz_005
+    clips:
+    - {fileID: 8300000, guid: 95113d50ba1894345bf2413cc489fa9c, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 310
+    legacy:
+    - DB_001
+    clips:
+    - {fileID: 8300000, guid: 4647c87c42e47934882963741529ca78, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 311
+    legacy:
+    - DB_002
+    clips:
+    - {fileID: 8300000, guid: 6fe8602e5a13f1047a4ba56db9eb2745, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 312
+    legacy:
+    - DB_003
+    clips:
+    - {fileID: 8300000, guid: a674614b7e0a05e40993a889954c997d, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 313
+    legacy:
+    - SP_001
+    clips:
+    - {fileID: 8300000, guid: 74e543fab863e324a8beaf2a7522430a, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 314
+    legacy:
+    - SP_002
+    clips:
+    - {fileID: 8300000, guid: 3d1ab5ee81d060d4093ca268368042df, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30
+  - id: 315
+    legacy:
+    - SP_003
+    clips:
+    - {fileID: 8300000, guid: 621dddeb2ab75ea4e98b40d68fa7bb62, type: 3}
+    group: 2
+    space: 1
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 0
+    minInterval: 0
+    minDistance: 5
+    maxDistance: 30

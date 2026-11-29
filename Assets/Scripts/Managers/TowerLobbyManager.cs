@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
@@ -6,19 +6,19 @@ using UnityEngine.SceneManagement;
 
 public class TowerLobbyManager : MonoBehaviour
 {
-    [Header("µ¥ÀÌÅÍ ¹× ÇÁ¸®ÆÕ")]
+    [Header("ë°ì´í„° ë° í”„ë¦¬íŒ¹")]
     public TowerFloorSlot slotPrefab;
     public Transform slotContainer;
 
-    [Header("ÀÌµ¿ÇÒ ¾À ÀÌ¸§")]
+    [Header("ì´ë™í•  ì”¬ ì´ë¦„")]
     public string towerSceneName = "TowerScene";
 
-    [Header("¿ìÃø »ó¼¼ ÆĞ³Î")]
+    [Header("ìš°ì¸¡ ìƒì„¸ íŒ¨ë„")]
     public TextMeshProUGUI rightFloorName;
     public TextMeshProUGUI rightFloorDesc;
     public Image rightFloorImage;
 
-    [Header("ÆË¾÷ UI")]
+    [Header("íŒì—… UI")]
     public GameObject popupPanel;
     public Image popupFloorImage;
     public TextMeshProUGUI popupFloorName;
@@ -38,7 +38,7 @@ public class TowerLobbyManager : MonoBehaviour
             confirmBtn.onClick.AddListener(OnConfirmEnter);
 
         if (cancelBtn != null)
-            cancelBtn.onClick.AddListener(ClosePopup);
+            cancelBtn.onClick.AddListener(() => { SoundFx.PlayUI(SoundId.UICancel); ClosePopup(); });
 
         if (popupPanel != null)
             popupPanel.SetActive(false);
@@ -93,7 +93,7 @@ public class TowerLobbyManager : MonoBehaviour
         {
             if (floor == null)
             {
-                Debug.LogWarning("TowerFloorSO°¡ ºñ¾îÀÖ´Â Ä­ÀÌ ÀÖ½À´Ï´Ù.");
+                Debug.LogWarning("TowerFloorSOê°€ ë¹„ì–´ìˆëŠ” ì¹¸ì´ ìˆìŠµë‹ˆë‹¤.");
                 continue;
             }
 
@@ -139,10 +139,10 @@ public class TowerLobbyManager : MonoBehaviour
         _currentSelectedSlot = null;
 
         if (rightFloorName != null)
-            rightFloorName.text = "Å¸¿ö¸¦ ¿Ã¶ó°¡¼¼¿ä!";
+            rightFloorName.text = "íƒ€ì›Œë¥¼ ì˜¬ë¼ê°€ì„¸ìš”!";
 
         if (rightFloorDesc != null)
-            rightFloorDesc.text = "ÀÚ¿øÀ» ¾ò±â À§ÇÑ Å¸¿ö";
+            rightFloorDesc.text = "ìì›ì„ ì–»ê¸° ìœ„í•œ íƒ€ì›Œ";
 
         if (rightFloorImage != null)
             rightFloorImage.color = Color.white;
@@ -154,28 +154,30 @@ public class TowerLobbyManager : MonoBehaviour
             return;
 
         if (confirmBtnText != null)
-            confirmBtnText.text = "È®ÀÎ";
+            confirmBtnText.text = "í™•ì¸";
 
         if (cancelBtnText != null)
-            cancelBtnText.text = "³ª°¡±â";
+            cancelBtnText.text = "ë‚˜ê°€ê¸°";
 
         TowerFloorSO data = _currentSelectedSlot.myData;
 
         if (popupFloorName != null)
-            popupFloorName.text = $"{data.floorName} ÀÔÀå";
+            popupFloorName.text = $"{data.floorName} ì…ì¥";
 
         if (popupFloorDesc != null)
-            popupFloorDesc.text = $"{data.floorName}¿¡ µµÀüÇÏ½Ã°Ú½À´Ï±î?";
+            popupFloorDesc.text = $"{data.floorName}ì— ë„ì „í•˜ì‹œê² ìŠµë‹ˆê¹Œ?";
 
         if (popupFloorImage != null)
             popupFloorImage.sprite = data.floorLargeImage;
 
+        SoundFx.PlayUI(SoundId.UIPopupOpen);
         if (popupPanel != null)
             popupPanel.SetActive(true);
     }
 
     private void ClosePopup()
     {
+        SoundFx.PlayUI(SoundId.UIPopupClose);
         if (popupPanel != null)
             popupPanel.SetActive(false);
     }
@@ -187,6 +189,7 @@ public class TowerLobbyManager : MonoBehaviour
 
         TowerFloorSO data = _currentSelectedSlot.myData;
 
+        SoundFx.PlayUI(SoundId.UIEnter);
         TowerManager.Instance.SelectFloor(data.floor);
 
         if (DataManager.Instance != null)

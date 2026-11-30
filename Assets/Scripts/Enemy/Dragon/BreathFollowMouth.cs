@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class BreathFollowMouth : MonoBehaviour
 {
@@ -16,10 +16,10 @@ public class BreathFollowMouth : MonoBehaviour
         if (mouth == null)
             return;
 
-        // À§Ä¡´Â ÀÔ µû¶ó°¨
+        // ìœ„ì¹˜ëŠ” ì… ë”°ë¼ê°
         transform.position = mouth.position;
 
-        // ÀÔÀÇ ÁÂ¿ì ¹æÇâ¸¸ µû¶ó°¨, À§¾Æ·¡ ±â¿ï±â´Â Á¦°Å
+        // ì…ì˜ ì¢Œìš° ë°©í–¥ë§Œ ë”°ë¼ê°, ìœ„ì•„ë˜ ê¸°ìš¸ê¸°ëŠ” ì œê±°
         Vector3 dir = mouth.forward;
         dir.y = 0f;
 

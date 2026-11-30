@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEditor;
 using BansheeGz.BGDatabase;
 using DB_;
@@ -6,14 +6,14 @@ using System.IO;
 
 public class BgDbToPlayerSoConverterWindow : EditorWindow
 {
-    #region ¼³Á¤ ÇÊµå
+    #region ì„¤ì • í•„ë“œ
     private string m_outputFolder = "Assets/Resources/Player";
     private string m_fileName = "PlayerProfile";
 
     private bool m_verboseLog = true;
     #endregion
 
-    [MenuItem("Tools/BG DB ¡æ Create PlayerSO (Single)")]
+    [MenuItem("Tools/BG DB â†’ Create PlayerSO (Single)")]
     private static void OpenWindow()
     {
         var window = GetWindow<BgDbToPlayerSoConverterWindow>(true, "BG DB -> PlayerSO Converter");
@@ -22,13 +22,13 @@ public class BgDbToPlayerSoConverterWindow : EditorWindow
 
     private void OnGUI()
     {
-        EditorGUILayout.LabelField("BG Database ¡æ PlayerSO º¯È¯±â (´ÜÀÏ)", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("BG Database â†’ PlayerSO ë³€í™˜ê¸° (ë‹¨ì¼)", EditorStyles.boldLabel);
         EditorGUILayout.Space();
 
-        EditorGUILayout.LabelField("ÀúÀå °æ·Î (Assets/...)", EditorStyles.label);
+        EditorGUILayout.LabelField("ì €ì¥ ê²½ë¡œ (Assets/...)", EditorStyles.label);
         EditorGUILayout.BeginHorizontal();
         m_outputFolder = EditorGUILayout.TextField(m_outputFolder);
-        if (GUILayout.Button("¼±ÅÃ", GUILayout.Width(60)))
+        if (GUILayout.Button("ì„ íƒ", GUILayout.Width(60)))
         {
             string select = EditorUtility.OpenFolderPanel("Select Output Folder", Application.dataPath, "");
             if (!string.IsNullOrEmpty(select))
@@ -39,12 +39,12 @@ public class BgDbToPlayerSoConverterWindow : EditorWindow
         }
         EditorGUILayout.EndHorizontal();
 
-        m_fileName = EditorGUILayout.TextField("ÆÄÀÏ ÀÌ¸§", m_fileName);
-        m_verboseLog = EditorGUILayout.Toggle("»ó¼¼ ·Î±× Ãâ·Â", m_verboseLog);
+        m_fileName = EditorGUILayout.TextField("íŒŒì¼ ì´ë¦„", m_fileName);
+        m_verboseLog = EditorGUILayout.Toggle("ìƒì„¸ ë¡œê·¸ ì¶œë ¥", m_verboseLog);
 
         EditorGUILayout.Space();
 
-        if (GUILayout.Button("º¯È¯ ¹× »ı¼º (Overwrite)", GUILayout.Height(40)))
+        if (GUILayout.Button("ë³€í™˜ ë° ìƒì„± (Overwrite)", GUILayout.Height(40)))
         {
             ConvertPlayerSo();
         }
@@ -56,7 +56,7 @@ public class BgDbToPlayerSoConverterWindow : EditorWindow
         {
             if (DB_._Player.CountEntities == 0)
             {
-                EditorUtility.DisplayDialog("¿À·ù", "BGDatabaseÀÇ Player Å×ÀÌºí¿¡ µ¥ÀÌÅÍ°¡ ¾ø½À´Ï´Ù.", "È®ÀÎ");
+                EditorUtility.DisplayDialog("ì˜¤ë¥˜", "BGDatabaseì˜ Player í…Œì´ë¸”ì— ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤.", "í™•ì¸");
                 return;
             }
 
@@ -93,23 +93,23 @@ public class BgDbToPlayerSoConverterWindow : EditorWindow
             if (isNew)
             {
                 AssetDatabase.CreateAsset(so, assetPath);
-                if (m_verboseLog) Debug.Log($"[PlayerSO] »õ ÆÄÀÏ »ı¼ºµÊ: {assetPath}");
+                if (m_verboseLog) Debug.Log($"[PlayerSO] ìƒˆ íŒŒì¼ ìƒì„±ë¨: {assetPath}");
             }
             else
             {
                 EditorUtility.SetDirty(so);
-                if (m_verboseLog) Debug.Log($"[PlayerSO] ±âÁ¸ ÆÄÀÏ ¾÷µ¥ÀÌÆ®µÊ: {assetPath}");
+                if (m_verboseLog) Debug.Log($"[PlayerSO] ê¸°ì¡´ íŒŒì¼ ì—…ë°ì´íŠ¸ë¨: {assetPath}");
             }
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            EditorUtility.DisplayDialog("¿Ï·á", "ÇÃ·¹ÀÌ¾î µ¥ÀÌÅÍ º¯È¯ÀÌ ¿Ï·áµÇ¾ú½À´Ï´Ù.", "È®ÀÎ");
+            EditorUtility.DisplayDialog("ì™„ë£Œ", "í”Œë ˆì´ì–´ ë°ì´í„° ë³€í™˜ì´ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤.", "í™•ì¸");
         }
         catch (System.Exception ex)
         {
-            Debug.LogError($"º¯È¯ Áß ¿À·ù ¹ß»ı: {ex.Message}");
-            EditorUtility.DisplayDialog("½ÇÆĞ", "º¯È¯ Áß ¿À·ù°¡ ¹ß»ıÇß½À´Ï´Ù. ÄÜ¼ÖÀ» È®ÀÎÇÏ¼¼¿ä.", "È®ÀÎ");
+            Debug.LogError($"ë³€í™˜ ì¤‘ ì˜¤ë¥˜ ë°œìƒ: {ex.Message}");
+            EditorUtility.DisplayDialog("ì‹¤íŒ¨", "ë³€í™˜ ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤. ì½˜ì†”ì„ í™•ì¸í•˜ì„¸ìš”.", "í™•ì¸");
         }
     }
 }

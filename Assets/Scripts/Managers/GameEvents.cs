@@ -1,4 +1,4 @@
-public static class GameEvents
+ï»¿public static class GameEvents
 {
     public static System.Action<string> OnSceneChanged;
     public static System.Action<float> OnVolumeChanged;
@@ -6,21 +6,21 @@ public static class GameEvents
     public static System.Action OnGamePaused;
     public static System.Action OnGameResumed;
 
-    // ÀÌº¥Æ® È£Ãâ ¸Ş¼­µåµé
+    // ì´ë²¤íŠ¸ í˜¸ì¶œ ë©”ì„œë“œë“¤
     public static void SceneChanged(string sceneName) => OnSceneChanged?.Invoke(sceneName);
     public static void VolumeChanged(float volume) => OnVolumeChanged?.Invoke(volume);
     public static void ScoreChanged(int score) => OnScoreChanged?.Invoke(score);
     public static void GamePaused() => OnGamePaused?.Invoke();
     public static void GameResumed() => OnGameResumed?.Invoke();
 
-    // »õ·Î Ãß°¡µÈ ¼³Á¤ °ü·Ã ÀÌº¥Æ®
+    // ìƒˆë¡œ ì¶”ê°€ëœ ì„¤ì • ê´€ë ¨ ì´ë²¤íŠ¸
     public static System.Action<int> OnResolutionChanged;
     public static System.Action<bool> OnFullscreenChanged;
     public static System.Action<float> OnBrightnessChanged;
     public static System.Action<float> OnContrastChanged;
     public static System.Action<int> OnMotionBlurChanged;
 
-    // »õ·Î Ãß°¡µÈ ¼³Á¤ ÀÌº¥Æ® È£Ãâ ¸Ş¼­µåµé
+    // ìƒˆë¡œ ì¶”ê°€ëœ ì„¤ì • ì´ë²¤íŠ¸ í˜¸ì¶œ ë©”ì„œë“œë“¤
     public static void ResolutionChanged(int resolutionIndex) => OnResolutionChanged?.Invoke(resolutionIndex);
     public static void FullscreenChanged(bool isFullscreen) => OnFullscreenChanged?.Invoke(isFullscreen);
 }

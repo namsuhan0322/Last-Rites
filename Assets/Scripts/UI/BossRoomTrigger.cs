@@ -1,4 +1,4 @@
-using Cinemachine;
+ï»¿using Unity.Cinemachine; // [L1] Cinemachine 3 (ìœ ë‹ˆí‹° 6000.6 ë‚´ì¥) ì€ ë„¤ì„ìŠ¤í˜ì´ìŠ¤ê°€ Unity.Cinemachine â€” ì˜› CinemachineVirtualCamera ëŠ” ê·¸ëŒ€ë¡œ (ê²°ì • L1-15)
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,12 +7,12 @@ public class BossRoomTrigger : MonoBehaviour
     public BossHealthUI bossHealthUI;
     public GameObject doorObj;
 
-    [Header("º¸½º Àç»ı¼º(ÃÊ±âÈ­) ¼³Á¤")]
-    public GameObject bossPrefab;       // ÇÁ·ÎÁ§Æ® Ã¢¿¡ ÀÖ´Â º¸½º ¿øº» ÇÁ¸®ÆÕ
-    public Transform bossSpawnPoint;    // º¸½º°¡ »ı¼ºµÉ À§Ä¡ (ºó ¿ÀºêÁ§Æ® ±ÇÀå)
-    public GameObject currentBoss;      // ÇöÀç ¸Ê¿¡ »ì¾ÆÀÖ´Â º¸½º
+    [Header("ë³´ìŠ¤ ì¬ìƒì„±(ì´ˆê¸°í™”) ì„¤ì •")]
+    public GameObject bossPrefab;       // í”„ë¡œì íŠ¸ ì°½ì— ìˆëŠ” ë³´ìŠ¤ ì›ë³¸ í”„ë¦¬íŒ¹
+    public Transform bossSpawnPoint;    // ë³´ìŠ¤ê°€ ìƒì„±ë  ìœ„ì¹˜ (ë¹ˆ ì˜¤ë¸Œì íŠ¸ ê¶Œì¥)
+    public GameObject currentBoss;      // í˜„ì¬ ë§µì— ì‚´ì•„ìˆëŠ” ë³´ìŠ¤
 
-    [Header("Å×¸¶2 º¸½º Ä«¸Ş¶ó ¼³Á¤")]
+    [Header("í…Œë§ˆ2 ë³´ìŠ¤ ì¹´ë©”ë¼ ì„¤ì •")]
     public CinemachineVirtualCamera bossCamera;
 
     private PlayerController _player;

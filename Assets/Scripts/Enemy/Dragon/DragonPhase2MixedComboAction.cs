@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -57,21 +57,21 @@ public partial class DragonPhase2MixedComboAction : Action
 
         timer += Time.deltaTime;
 
-        // 1Å¸: ¿À¸¥ÂÊ ³»·ÁÂï±â
+        // 1íƒ€: ì˜¤ë¥¸ìª½ ë‚´ë ¤ì°ê¸°
         if (!playedFirst)
         {
             playedFirst = true;
             boss.PlayRightWingCrush();
         }
 
-        // 2Å¸: ¿ÞÂÊ ³¯°³ °ø°Ý
+        // 2íƒ€: ì™¼ìª½ ë‚ ê°œ ê³µê²©
         if (!playedSecond && timer >= boss.phase2MixedComboSecondDelay)
         {
             playedSecond = true;
             boss.PlayLeftWingSlam();
         }
 
-        // 3Å¸: ¿ÞÂÊ ³»·ÁÂï±â
+        // 3íƒ€: ì™¼ìª½ ë‚´ë ¤ì°ê¸°
         if (!playedThird && timer >= boss.phase2MixedComboThirdDelay)
         {
             playedThird = true;

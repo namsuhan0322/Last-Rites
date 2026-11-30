@@ -143,6 +143,8 @@ namespace LineworkLite.FreeOutline
                 internal readonly List<RendererListHandle> OutlineRendererListHandles = new();
                 // [Last-Rites 수정] 아웃라인마다 테두리를 그리는지 (MaskRendererListHandles와 같은 순서) — BossOutline.md 결정 O2
                 internal readonly List<bool> DrawsOutline = new();
+                // [L1] 임시 깊이 (MSAA 없음) 를 붙였으면 마스크 전에 스텐실을 0 으로 지운다 — 결정 L1-21
+                internal bool ClearStencilFirst;
             }
 
             // [Last-Rites 수정] 그리는 순서 — BossOutline.md 결정 O6 (테스트 후 추가)
@@ -163,10 +165,61 @@ namespace LineworkLite.FreeOutline
                     if (outline.occlusion == Occlusion.WhenNotOccluded) drawOrder.Add(outline);
                 }
             }
-            
+
+            // [L1] 깊이 복사 — URP 공개 CopyDepthPass 와 URP 자체 복사 셰이더 (UniversalRendererResources.copyDepthPS) 를 쓴다 (결정 L1-21).
+            //      (public 클래스지만 네임스페이스가 UnityEngine.Rendering.Universal.Internal 이라 전체 이름으로 쓴다)
+            private UnityEngine.Rendering.Universal.Internal.CopyDepthPass copyDepthPass;
+            private bool warnedDepthSkip; // [L1] 깊이 길 Skip 경고를 한 번만 (결정 L1-21)
+
+            // [L1] source (카메라 깊이, MSAA) 를 같은 크기 · 형식의 MSAA 없는 깊이로 복사한다. 복사 셰이더를 못 얻으면 false (결정 L1-21).
+            private bool TryCopyDepthWithoutMsaa(RenderGraph renderGraph, ContextContainer frameData, TextureHandle source, out TextureHandle copy)
+            {
+                copy = TextureHandle.nullHandle;
+                if (copyDepthPass == null)
+                {
+                    var resources = GraphicsSettings.GetRenderPipelineSettings<UniversalRendererResources>();
+                    if (resources == null || resources.copyDepthPS == null) return false;
+                    copyDepthPass = new UnityEngine.Rendering.Universal.Internal.CopyDepthPass(renderPassEvent, resources.copyDepthPS);
+                }
+
+                var desc = renderGraph.GetTextureDesc(source);
+                desc.name = "_FreeOutlineDepth";
+                desc.msaaSamples = MSAASamples.None;
+                desc.bindTextureMS = false;
+                desc.clearBuffer = false; // 복사가 깊이를 다 쓰고 (WriteAll), 스텐실은 아웃라인 패스가 지운다 (ClearStencilFirst)
+                copy = renderGraph.CreateTexture(desc);
+                copyDepthPass.Render(renderGraph, frameData, copy, source, false, "Copy Depth (Free Outline)");
+                return true;
+            }
+
             public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
             {
                 var resourceData = frameData.Get<UniversalResourceData>();
+
+                // [L1] 색 · 깊이의 MSAA 수가 다르면 한 패스에 붙일 수 없다 (렌더 그래프 오류 "Mismatch in number of MSAA samples").
+                //      유니티 6000.6 (URP 17.6) 은 Uber 앞 후처리 (예: 로비의 피사계 심도) 가 돌면 후처리 뒤 색을 MSAA 없이 만들고
+                //      카메라 깊이는 MSAA 그대로 둔다 (URP UberPostProcessPass 의 TODO 주석). 그때만 깊이를 MSAA 없는 임시 깊이로 복사해 붙인다.
+                //      같으면 지금처럼 카메라 깊이. 어느 길인지는 엔진 없는 규칙 OutlineDepthRule 이 고른다 (결정 L1-21 — 테스트 후 추가).
+                var colorSamples = renderGraph.GetRenderTargetInfo(resourceData.activeColorTexture).msaaSamples;
+                var depthSamples = renderGraph.GetRenderTargetInfo(resourceData.activeDepthTexture).msaaSamples;
+                var depthPath = OutlineDepthRule.Choose(colorSamples, depthSamples);
+                if (depthPath == OutlineDepthPath.Skip)
+                {
+                    // 복사로도 맞출 수 없는 어긋남 — 붙이지 않고 이 프레임은 건너뜀 (렌더 그래프 오류보다 낫다). 콘솔에 한 번만 알림.
+                    if (!warnedDepthSkip)
+                    {
+                        warnedDepthSkip = true;
+                        Debug.LogWarning($"[FreeOutline] 색 MSAA {colorSamples} · 깊이 MSAA {depthSamples} — 맞는 깊이를 만들 수 없어 아웃라인을 그리지 않음 (결정 L1-21)");
+                    }
+                    return;
+                }
+
+                var usesDepthCopy = depthPath == OutlineDepthPath.CopyWithoutMsaa;
+                var depthTexture = resourceData.activeDepthTexture;
+                if (usesDepthCopy && !TryCopyDepthWithoutMsaa(renderGraph, frameData, resourceData.activeDepthTexture, out depthTexture))
+                {
+                    return; // 복사 셰이더를 못 얻으면 이 프레임은 아웃라인을 건너뜀 — 렌더 그래프 오류로 그 카메라가 안 그려지는 것보다 낫다
+                }
 
                 // [Last-Rites 수정] 1. Mask + Outline, per outline in draw order — BossOutline.md 결정 O1·O2·O6
                 // 원래는 모든 아웃라인의 마스크를 먼저 칠한 뒤 모든 테두리를 그려서, 커서를 올린 보스의 마스크가
@@ -175,10 +228,11 @@ namespace LineworkLite.FreeOutline
                 using (var builder = renderGraph.AddRasterRenderPass<PassData>(ShaderPassName.Outline, out var passData))
                 {
                     builder.SetRenderAttachment(resourceData.activeColorTexture, 0);
-                    builder.SetRenderAttachmentDepth(resourceData.activeDepthTexture);
+                    builder.SetRenderAttachmentDepth(depthTexture); // [L1] 카메라 깊이 또는 임시 깊이 (결정 L1-21)
 
                     InitMaskRendererList(renderGraph, frameData, ref passData);
                     InitOutlineRendererLists(renderGraph, frameData, ref passData);
+                    passData.ClearStencilFirst = usesDepthCopy;
                     passData.DrawsOutline.Clear();
                     foreach (var outline in drawOrder)
                     {
@@ -198,6 +252,12 @@ namespace LineworkLite.FreeOutline
 
                     builder.SetRenderFunc((PassData data, RasterGraphContext context) =>
                     {
+                        // [L1] 깊이 복사는 깊이만 써서 임시 깊이의 스텐실 값을 믿을 수 없음 — 마스크 (스텐실 1) 전에 스텐실만 0 으로 (결정 L1-21)
+                        if (data.ClearStencilFirst)
+                        {
+                            context.cmd.ClearRenderTarget(RTClearFlags.Stencil, Color.clear, 1.0f, 0);
+                        }
+
                         var outlineIndex = 0;
                         for (var i = 0; i < data.MaskRendererListHandles.Count; i++)
                         {
@@ -212,7 +272,11 @@ namespace LineworkLite.FreeOutline
 
                 // 2. Clear stencil.
                 // -> Clear the stencil buffer.
-                RenderUtils.ClearStencil(renderGraph, resourceData, clear);
+                // [L1] 임시 깊이를 썼으면 카메라 깊이의 스텐실은 건드리지 않았고, 이 지우기 패스도 같은 MSAA 어긋남이 나므로 건너뛴다 (결정 L1-21)
+                if (!usesDepthCopy)
+                {
+                    RenderUtils.ClearStencil(renderGraph, resourceData, clear);
+                }
             }
 
             private void InitMaskRendererList(RenderGraph renderGraph, ContextContainer frameData, ref PassData passData)
@@ -329,6 +393,9 @@ namespace LineworkLite.FreeOutline
 #endif
             private RTHandle cameraDepthRTHandle;
             
+            // [L1] 유니티 6000.4 부터 URP 가 옛 패스 함수 (OnCameraSetup · Execute) 를 없앰 — 렌더 그래프 길 (RecordRenderGraph) 만 남김.
+            //      모션 블러 패키지 (MotionBlurRenderPass) 와 같은 막기 (결정 L1-13).
+#if !UNITY_6000_4_OR_NEWER
             #pragma warning disable 618, 672
             public override void OnCameraSetup(CommandBuffer cmd, ref RenderingData renderingData)
             {
@@ -458,7 +525,8 @@ namespace LineworkLite.FreeOutline
                 CommandBufferPool.Release(clearStencilCmd);
             }
             #pragma warning restore 618, 672
-            
+#endif
+
             public void SetTarget(RTHandle depth)
             {
                 cameraDepthRTHandle = depth;
@@ -477,6 +545,10 @@ namespace LineworkLite.FreeOutline
             public void Dispose()
             {
                 settings = null; // de-reference settings to allow them to be freed from memory
+#if UNITY_6000_0_OR_NEWER
+                copyDepthPass?.Dispose(); // [L1] 깊이 복사 재질 정리 (결정 L1-21)
+                copyDepthPass = null;
+#endif
             }
         }
 
@@ -530,6 +602,8 @@ namespace LineworkLite.FreeOutline
             if (render) renderer.EnqueuePass(freeOutlinePass);
         }
         
+        // [L1] SetupRenderPasses 도 유니티 6000.4 부터 없음 — 렌더 그래프 길은 깊이 대상을 frameData 에서 받음 (결정 L1-13).
+#if !UNITY_6000_4_OR_NEWER
         #pragma warning disable 618, 672
         public override void SetupRenderPasses(ScriptableRenderer renderer, in RenderingData renderingData)
         {
@@ -539,6 +613,7 @@ namespace LineworkLite.FreeOutline
             freeOutlinePass.SetTarget(renderer.cameraDepthTargetHandle);
         }
         #pragma warning restore 618, 672
+#endif
         
         /// <summary>
         /// Clean up resources allocated to the Scriptable Renderer Feature such as materials.

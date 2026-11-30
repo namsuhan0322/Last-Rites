@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- [역할] Assets/Scripts/Player/Rules 의 순수 규칙 클래스를 엔진 없이 실행해 확인한다.
+       [이유] 판정 규칙을 엔진 밖에서 테스트한다 (작업 방식 8장).
+       [근거] 명세 3.6-1, 결정 R6
+       LangVersion 9.0: Unity와 같은 문법만 쓰도록 강제 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UnityRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\'))</UnityRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="$(UnityRoot)Assets\Scripts\Player\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- 빌드 용량 순수 규칙 (에디터 폴더에 있지만 엔진을 쓰지 않음, 결정 S11) -->
+    <Compile Include="$(UnityRoot)Assets\Editor\BuildSize\TextureBudgetRule.cs" Link="Rules\TextureBudgetRule.cs" />
+    <!-- 투명 벽 장애물 대상 순수 규칙 (에디터 폴더에 있지만 엔진을 쓰지 않음, 결정 N11) -->
+    <Compile Include="$(UnityRoot)Assets\Editor\LobbyNav\ObstacleTargetRule.cs" Link="Rules\ObstacleTargetRule.cs" />
+    <!-- 셰이더 통일 순수 규칙 (셰이더 통일 명세 L13~L17) -->
+    <Compile Include="$(UnityRoot)Assets\Scripts\ShaderLook\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- 이펙트 밝기·색 맞추기 순수 규칙 (명세 E9·3.2) -->
+    <Compile Include="$(UnityRoot)Assets\Scripts\EffectLook\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- 사운드 공통 틀 순수 규칙 · 이름표 (사운드 전면 개편 명세 S11) -->
+    <Compile Include="$(UnityRoot)Assets\Scripts\Sound\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- 매니저 순수 규칙 (로딩 게이지, 결정 L2) -->
+    <Compile Include="$(UnityRoot)Assets\Scripts\Managers\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- 아웃라인 깊이 길 순수 규칙 (내장 패키지 Linework Lite 안 — 엔진을 쓰지 않음, game-pipeline 결정 L1-21) -->
+    <Compile Include="$(UnityRoot)Packages\dev.ameye.linework-lite\Runtime\FreeOutline\OutlineDepthRule.cs" Link="Rules\OutlineDepthRule.cs" />
+  </ItemGroup>
+</Project>

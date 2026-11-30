@@ -1,4 +1,4 @@
-// Shop Potion
+ï»¿// Shop Potion
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Potion", menuName = "GameData/Shop Potion")]
@@ -8,7 +8,7 @@ public class ShopPotionSO : ScriptableObject
     public int Max_Count;
     public int Heal_Percent;
 
-    [Header("ÇÊ¿ä Àç·á")]
+    [Header("í•„ìš” ìž¬ë£Œ")]
     public ItemDataSO Req_Mat_1;
     public int Req_Mat_Amt_1;
     public ItemDataSO Req_Mat_2;

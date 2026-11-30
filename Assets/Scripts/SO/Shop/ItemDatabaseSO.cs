@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ItemDatabase", menuName = "Database/ItemDatabase")]
@@ -35,7 +35,7 @@ public class ItemDatabaseSO : ScriptableObject
         return null;
     }
 
-    // Enum Å¸ÀÔÀ¸·Î ÇÊÅÍ¸µÇØ¼­ °¡Á®¿À´Â ÇÔ¼ö
+    // Enum íƒ€ì…ìœ¼ë¡œ í•„í„°ë§í•´ì„œ ê°€ì ¸ì˜¤ëŠ” í•¨ìˆ˜
     public List<ItemDataSO> GetItemsByType(ItemType type)
     {
         return itemSOs.FindAll(item => item.itemType == type);

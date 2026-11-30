@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -44,7 +44,7 @@ public partial class DragonBiteAction : Action
         timer = 0f;
 
         boss.StopMove();
-        boss.Idle(); // Ãß°¡
+        boss.Idle(); // ì¶”ê°€
         boss.DisableBiteHitbox();
         boss.PlayBite(moveType);
 
@@ -59,8 +59,8 @@ public partial class DragonBiteAction : Action
         {
             boss.DisableBiteHitbox();
 
-            boss.StartBiteCooldown();          // Bite¸¸ ÄðÅ¸ÀÓ
-            boss.StartGlobalAttackRecovery();  // ¸ðµç °ø°Ý °øÅë ÇöÅ¸
+            boss.StartBiteCooldown();          // Biteë§Œ ì¿¨íƒ€ìž„
+            boss.StartGlobalAttackRecovery();  // ëª¨ë“  ê³µê²© ê³µí†µ í˜„íƒ€
 
             boss.Idle();
 

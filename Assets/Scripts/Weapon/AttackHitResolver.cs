@@ -32,7 +32,8 @@ public class AttackHitResolver
         WeakPoint weakPoint = target as WeakPoint;
         Actor owner = weakPoint != null && weakPoint.Owner != null ? weakPoint.Owner : target;
 
-        SwingHitResult result = _registry.Register(target.GetInstanceID(), owner.GetInstanceID(), weakPoint != null);
+        // [L1] 6000.6 에서 GetInstanceID 가 오류 — EntityId 의 64비트 번호로 넘김 (결정 L1-18)
+        SwingHitResult result = _registry.Register(EntityId.ToULong(target.GetEntityId()), EntityId.ToULong(owner.GetEntityId()), weakPoint != null);
         if (result == SwingHitResult.Skip) return null;
 
         if (result == SwingHitResult.HitWithoutForward) weakPoint.TakeDamageWithoutForward(damage);

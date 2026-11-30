@@ -1,15 +1,15 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections;
 
 public class DamageTextEffect : MonoBehaviour
 {
-    [Header("ÀÌµ¿ ¼¼ÆÃ")]
+    [Header("ì´ë™ ì„¸íŒ…")]
     [SerializeField] private float minUpwardSpeed = 60f;
     [SerializeField] private float maxUpwardSpeed = 100f;
     private float _finalUpSpeed;
 
-    [Header("¼ö¸í ¼¼ÆÃ")]
+    [Header("ìˆ˜ëª… ì„¸íŒ…")]
     [SerializeField] private float lifeTime = 1.0f;
 
     private TextMeshProUGUI _textMesh;

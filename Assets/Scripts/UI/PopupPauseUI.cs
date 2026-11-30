@@ -1,13 +1,13 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 
 public enum PauseOption
 {
-    Continue,   // °è¼ÓÇÏ±â
-    Settings,   // ¼³Á¤
-    MainMenu,   // ¸ŞÀÎ ¸Ş´º
-    Lobby,      // ·Îºñ
-    QuitGame    // °ÔÀÓ Á¾·á
+    Continue,   // ê³„ì†í•˜ê¸°
+    Settings,   // ì„¤ì •
+    MainMenu,   // ë©”ì¸ ë©”ë‰´
+    Lobby,      // ë¡œë¹„
+    QuitGame    // ê²Œì„ ì¢…ë£Œ
 }
 
 public class PopupPauseUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
@@ -16,7 +16,7 @@ public class PopupPauseUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public GameObject Select_Bg;
     public GameObject UnSelect_Bg;
 
-    [Header("¹öÆ° ±â´É ¼³Á¤")]
+    [Header("ë²„íŠ¼ ê¸°ëŠ¥ ì„¤ì •")]
     public PauseOption myOption;
 
     private System.Action<PauseOption> onClickCallback;

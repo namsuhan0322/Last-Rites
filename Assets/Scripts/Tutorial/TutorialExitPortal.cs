@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class TutorialExitPortal : MonoBehaviour
 {
@@ -13,12 +13,12 @@ public class TutorialExitPortal : MonoBehaviour
             if (GameProgressManager.Instance.progressData.isTutorialCleared)
             {
                 _hasTriggered = true;
-                Debug.Log("Æ©Åä¸®¾ó Ãâ±¸ µµ´Ş! ·Îºñ·Î ÀÌµ¿ÇÕ´Ï´Ù.");
+                Debug.Log("íŠœí† ë¦¬ì–¼ ì¶œêµ¬ ë„ë‹¬! ë¡œë¹„ë¡œ ì´ë™í•©ë‹ˆë‹¤.");
                 ScenesManager.Instance.LoadLobbyScene();
             }
             else
             {
-                Debug.Log("¾ÆÁ÷ Æ©Åä¸®¾ó º¸½º¸¦ ÀâÁö ¾Ê¾Æ ³ª°¥ ¼ö ¾ø½À´Ï´Ù!");
+                Debug.Log("ì•„ì§ íŠœí† ë¦¬ì–¼ ë³´ìŠ¤ë¥¼ ì¡ì§€ ì•Šì•„ ë‚˜ê°ˆ ìˆ˜ ì—†ìŠµë‹ˆë‹¤!");
             }
         }
     }

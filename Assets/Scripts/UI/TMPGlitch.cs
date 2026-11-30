@@ -1,9 +1,9 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class TMPGlitch : MonoBehaviour      //ÀÌ°ÍµéÀº ±×³É TMP ±Û¸®Ä¡È¿°ú ÇÏ±â À§ÇÑ ½ºÅ©¸³Æ®
+public class TMPGlitch : MonoBehaviour      //ì´ê²ƒë“¤ì€ ê·¸ëƒ¥ TMP ê¸€ë¦¬ì¹˜íš¨ê³¼ í•˜ê¸° ìœ„í•œ ìŠ¤í¬ë¦½íŠ¸
 {
     TextMeshProUGUI tmp;
     Mesh mesh;

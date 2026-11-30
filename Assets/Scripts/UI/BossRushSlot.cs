@@ -1,9 +1,9 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class BossRushSlot : MonoBehaviour, IPointerClickHandler
 {
-    [Header("»óÅÂ ¿ÀºêÁ§Æ®")]
+    [Header("ìƒíƒœ ì˜¤ë¸Œì íŠ¸")]
     public GameObject activeObj;
     public GameObject inactiveObj;
 

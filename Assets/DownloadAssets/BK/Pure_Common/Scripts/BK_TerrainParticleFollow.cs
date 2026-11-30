@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace BKPureNature
 {
@@ -26,7 +26,7 @@ namespace BKPureNature
 
             particleSystem.GetParticles(particles);
 
-            // Check the particle system�s simulation space
+            // Check the particle system뭩 simulation space
             bool isWorldSpace = particleSystem.main.simulationSpace == ParticleSystemSimulationSpace.World;
 
             Vector3 particleSystemPosition = particleSystem.transform.position;

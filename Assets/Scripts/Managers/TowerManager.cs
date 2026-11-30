@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class TowerManager : SingletonMono<TowerManager>
@@ -47,7 +47,7 @@ public class TowerManager : SingletonMono<TowerManager>
             DataManager.Instance.CurrentGameData.towerData.highestClearedFloor = selectedFloor;
             DataManager.Instance.SaveAllData();
 
-            Debug.Log($"{selectedFloor}Ãş Å¬¸®¾î ÀúÀå ¿Ï·á");
+            Debug.Log($"{selectedFloor}ì¸µ í´ë¦¬ì–´ ì €ì¥ ì™„ë£Œ");
         }
     }
 
@@ -55,7 +55,7 @@ public class TowerManager : SingletonMono<TowerManager>
     {
         if (DataManager.Instance == null)
         {
-            Debug.LogWarning("DataManager°¡ ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("DataManagerê°€ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -70,7 +70,7 @@ public class TowerManager : SingletonMono<TowerManager>
         }
     }
 
-    //ÃÊ±âÈ­ (Å×½ºÆ®¿ë)
+    //ì´ˆê¸°í™” (í…ŒìŠ¤íŠ¸ìš©)
     public void ResetTowerProgress()
     {
         EnsureTowerData();
@@ -78,9 +78,9 @@ public class TowerManager : SingletonMono<TowerManager>
         DataManager.Instance.CurrentGameData.towerData.highestClearedFloor = 0;
         DataManager.Instance.SaveAllData();
 
-        Debug.Log("Å¸¿ö ÁøÇàµµ ÃÊ±âÈ­ ¿Ï·á");
+        Debug.Log("íƒ€ì›Œ ì§„í–‰ë„ ì´ˆê¸°í™” ì™„ë£Œ");
     }
-    //¹­¾î¼­
+    //ë¬¶ì–´ì„œ
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.K))

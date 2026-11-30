@@ -1,18 +1,18 @@
-// Shop Recipe
+ï»¿// Shop Recipe
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Recipe", menuName = "GameData/Shop Recipe")]
 public class ShopRecipeSO : ScriptableObject
 {
-    [Header("°á°ú¹°")]
+    [Header("ê²°ê³¼ë¬¼")]
     public ItemDataSO ResultItem;
     public int Result_Amt;
 
-    [Header("ÇÊ¿ä Àç·á")]
+    [Header("í•„ìš” ìž¬ë£Œ")]
     public ItemDataSO MatItem;
     public int Mat_Amt;
 
-    [Header("¼Ò¸ð ÀçÈ­")]
+    [Header("ì†Œëª¨ ìž¬í™”")]
     public ItemDataSO CostItem;
     public int Cost_Amt;
 }

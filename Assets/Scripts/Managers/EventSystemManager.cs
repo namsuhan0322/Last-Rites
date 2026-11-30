@@ -1,11 +1,11 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 
 public class EventSystemManager : SingletonMono<EventSystemManager>
 {
     public bool isEventPlaying = false;
 
-    // ÀÌº¥Æ® ½ÃÀÛ
+    // ì´ë²¤íŠ¸ ì‹œì‘
     public void StartEvent()
     {
         if (isEventPlaying) return;
@@ -13,10 +13,10 @@ public class EventSystemManager : SingletonMono<EventSystemManager>
         isEventPlaying = true;
         GameManager.Instance?.PauseGame();
 
-        Debug.Log("ÀÌº¥Æ® ½ÃÀÛ");
+        Debug.Log("ì´ë²¤íŠ¸ ì‹œì‘");
     }
 
-    // ÀÌº¥Æ® Á¾·á
+    // ì´ë²¤íŠ¸ ì¢…ë£Œ
     public void EndEvent()
     {
         if (!isEventPlaying) return;
@@ -24,10 +24,10 @@ public class EventSystemManager : SingletonMono<EventSystemManager>
         isEventPlaying = false;
         GameManager.Instance?.ResumeGame();
 
-        Debug.Log("ÀÌº¥Æ® Á¾·á");
+        Debug.Log("ì´ë²¤íŠ¸ ì¢…ë£Œ");
     }
 
-    // ÀÌº¥Æ® ¿¬Ãâ ¿¹Á¦
+    // ì´ë²¤íŠ¸ ì—°ì¶œ ì˜ˆì œ
     public void PlayCutscene(float duration)
     {
         StartCoroutine(CutsceneCoroutine(duration));
@@ -37,7 +37,7 @@ public class EventSystemManager : SingletonMono<EventSystemManager>
     {
         StartEvent();
 
-        Debug.Log($"{duration}ÃÊ ÄÆ½Å Àç»ı");
+        Debug.Log($"{duration}ì´ˆ ì»·ì‹  ì¬ìƒ");
         yield return new WaitForSecondsRealtime(duration);
 
         EndEvent();

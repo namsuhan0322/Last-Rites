@@ -72,7 +72,8 @@ public static class UISoundRules
     }
 
     /// 누른 대상과 뗀 대상이 같을 때만 클릭(버튼이 실제로 눌리는 조건과 같음). 대상 번호 0 = 없음
-    public static SoundId ClickSound(int pressedTarget, int releasedTarget, PointerKind releasedKind)
+    /// [L1] 번호는 ulong — 유니티 6000.6 에서 EntityId.ToULong 으로 얻은 64비트 값을 받음(결정 L1-18)
+    public static SoundId ClickSound(ulong pressedTarget, ulong releasedTarget, PointerKind releasedKind)
     {
         if (pressedTarget == 0 || pressedTarget != releasedTarget) return SoundId.None;
         switch (releasedKind)
@@ -84,7 +85,8 @@ public static class UISoundRules
     }
 
     /// 호버: 버튼을 누르고 있지 않을 때, 클릭할 수 있는 새 대상에 들어갔을 때만
-    public static bool ShouldHover(int previousTarget, int currentTarget, PointerKind currentKind, bool mouseHeld)
+    /// [L1] 대상 번호는 ClickSound 와 같은 ulong(EntityId.ToULong), 0 = 없음(결정 L1-18)
+    public static bool ShouldHover(ulong previousTarget, ulong currentTarget, PointerKind currentKind, bool mouseHeld)
         => !mouseHeld && currentTarget != 0 && currentTarget != previousTarget && currentKind == PointerKind.Clickable;
 
     public const int SliderSteps = 10;   // 볼륨 칸(0~10)과 같은 눈금 — 밝기 · 대비 같은 연속 값도 10칸으로 나눠 틱

@@ -1,0 +1,30 @@
+<Project>
+  <!-- [역할] Assets 안 런타임 코드(Assembly-CSharp와 같은 범위)를 Unity 없이 컴파일해 본다.
+       [이유] 에디터를 켜 둔 채로도 컴파일 오류를 바로 확인하기 위해.
+       [근거] 명세 3.6-1, 프로젝트 설정 결정 4
+       범위 규칙: Assets 아래 모든 .cs 중 Editor 폴더와 asmdef 폴더(Wingman) 제외.
+       2026-10-12 확인: 이 규칙의 파일 수(런타임 386, 에디터 46)가 Unity csproj 와 같음. -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="..\Generated\Runtime.props" />
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Assembly-CSharp</AssemblyName>
+    <OutputType>Library</OutputType>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\</OutputPath>
+    <!-- 오류만 보려고 경고는 끈다 (외부 에셋 코드의 경고가 수백 개라서) -->
+    <WarningLevel>0</WarningLevel>
+    <NoWarn>$(NoWarn);CS0108;CS0114;CS0162;CS0168;CS0169;CS0219;CS0414;CS0618;CS0649;CS1998;CS4014;CS8321;USG0001</NoWarn>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <UnityRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\'))</UnityRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(UnityRoot)Assets\**\*.cs"
+             Exclude="$(UnityRoot)Assets\**\Editor\**;$(UnityRoot)Assets\DownloadAssets\Wingman\**" />
+    <!-- 자체 점검용: dotnet build ... -p:VerifyExtraFile=<경로> 로 넘긴 파일을 함께 컴파일 -->
+    <Compile Include="$(VerifyExtraFile)" Condition="'$(VerifyExtraFile)' != ''" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

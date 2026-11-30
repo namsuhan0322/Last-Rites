@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ShopPotionDatabase", menuName = "Database/ShopPotionDatabase")]
@@ -18,6 +18,6 @@ public class ShopPotionDatabaseSO : ScriptableObject
     {
         if (potionByLevel == null) Initialize();
         if (potionByLevel.TryGetValue(level, out ShopPotionSO potion)) return potion;
-        return null; // ÇØ´ç ·¹º§ÀÇ Æ÷¼ÇÀÌ ¾øÀ¸¸é null
+        return null; // í•´ë‹¹ ë ˆë²¨ì˜ í¬ì…˜ì´ ì—†ìœ¼ë©´ null
     }
 }

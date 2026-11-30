@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
@@ -50,7 +50,7 @@ public partial class DragonFacePlayerOnceAction : Action
         if (Mathf.Abs(signedAngle) <= boss.faceFinishAngle)
         {
             boss.Idle();
-            return Status.Success; // Æ÷È¿·Î ³Ñ¾î°¡±â À§ÇØ Success
+            return Status.Success; // í¬íš¨ë¡œ ë„˜ì–´ê°€ê¸° ìœ„í•´ Success
         }
 
         if (signedAngle > 0f)

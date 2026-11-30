@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
 
@@ -15,29 +15,29 @@ public class KeyBindingsManager : MonoBehaviour
     {
         Debug.Log($"KeyBindingsManager Start {Time.realtimeSinceStartup}");
 
-        // ¸ğµç ¾ÆÀÌÅÛ ÃÊ±âÈ­
+        // ëª¨ë“  ì•„ì´í…œ ì´ˆê¸°í™”
         foreach (var item in keyItems)
         {
             item.Initialize(OnItemSelected);
         }
 
-        // Ã³À½¿¡ Ã¹ ¹øÂ° ¾ÆÀÌÅÛ(ESC) ¼±ÅÃ
+        // ì²˜ìŒì— ì²« ë²ˆì§¸ ì•„ì´í…œ(ESC) ì„ íƒ
         if (keyItems.Count > 0)
         {
             OnItemSelected(keyItems[0]);
         }
     }
 
-    // ¾ÆÀÌÅÛ ¼±ÅÃ ½Ã È£ÃâµÇ´Â ÇÔ¼ö
+    // ì•„ì´í…œ ì„ íƒ ì‹œ í˜¸ì¶œë˜ëŠ” í•¨ìˆ˜
     void OnItemSelected(KeyOptionItem selectedItem)
     {
-        // ¸ğµç ¾ÆÀÌÅÛ ¹è°æ °»½Å
+        // ëª¨ë“  ì•„ì´í…œ ë°°ê²½ ê°±ì‹ 
         foreach (var item in keyItems)
         {
             item.SetSelectedState(item == selectedItem);
         }
 
-        // ¿ìÃø ¼³¸í ÅØ½ºÆ® º¯°æ
+        // ìš°ì¸¡ ì„¤ëª… í…ìŠ¤íŠ¸ ë³€ê²½
         if (descriptionTitle != null)
             descriptionTitle.text = selectedItem.keyName;
 

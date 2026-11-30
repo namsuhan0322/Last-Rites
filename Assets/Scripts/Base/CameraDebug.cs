@@ -1,19 +1,19 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class CameraDebug : MonoBehaviour
 {
-    [Header("ÃßÀûÇÒ ´ë»óµé")]
+    [Header("ì¶”ì í•  ëŒ€ìƒë“¤")]
     public Transform mainCamera;
     public Transform player;
     public Transform cameraTarget;
 
-    [Header("µğ¹ö±× °¨µµ ¼³Á¤")]
+    [Header("ë””ë²„ê·¸ ê°ë„ ì„¤ì •")]
     public float jumpSpeedThreshold = 20f;
 
-    [Tooltip("Scene ºä¿¡ Áö³ª¿Â ±ËÀûÀ» ¼±À¸·Î ±×¸±Áö ¿©ºÎ")]
+    [Tooltip("Scene ë·°ì— ì§€ë‚˜ì˜¨ ê¶¤ì ì„ ì„ ìœ¼ë¡œ ê·¸ë¦´ì§€ ì—¬ë¶€")]
     public bool drawTrails = true;
 
-    // ÀÌÀü ÇÁ·¹ÀÓÀÇ À§Ä¡ ÀúÀå¿ë
+    // ì´ì „ í”„ë ˆì„ì˜ ìœ„ì¹˜ ì €ì¥ìš©
     private Vector3 _prevCamPos;
     private Vector3 _prevPlayerPos;
     private Vector3 _prevTargetPos;
@@ -23,7 +23,7 @@ public class CameraDebug : MonoBehaviour
         if (mainCamera == null && Camera.main != null)
             mainCamera = Camera.main.transform;
 
-        // ÃÊ±â À§Ä¡ ÀúÀå
+        // ì´ˆê¸° ìœ„ì¹˜ ì €ì¥
         if (mainCamera != null) _prevCamPos = mainCamera.position;
         if (player != null) _prevPlayerPos = player.position;
         if (cameraTarget != null) _prevTargetPos = cameraTarget.position;
@@ -31,9 +31,9 @@ public class CameraDebug : MonoBehaviour
 
     private void LateUpdate()
     {
-        CheckAndLogJump("Ä«¸Ş¶ó(Camera)", mainCamera, ref _prevCamPos, Color.red);
-        CheckAndLogJump("ÇÃ·¹ÀÌ¾î(Player)", player, ref _prevPlayerPos, Color.green);
-        CheckAndLogJump("Ä«¸Ş¶ó Å¸°Ù(Camera Body)", cameraTarget, ref _prevTargetPos, Color.cyan);
+        CheckAndLogJump("ì¹´ë©”ë¼(Camera)", mainCamera, ref _prevCamPos, Color.red);
+        CheckAndLogJump("í”Œë ˆì´ì–´(Player)", player, ref _prevPlayerPos, Color.green);
+        CheckAndLogJump("ì¹´ë©”ë¼ íƒ€ê²Ÿ(Camera Body)", cameraTarget, ref _prevTargetPos, Color.cyan);
     }
 
     private void CheckAndLogJump(string objName, Transform targetTransform, ref Vector3 prevPos, Color trailColor)
@@ -43,28 +43,28 @@ public class CameraDebug : MonoBehaviour
         Vector3 currentPos = targetTransform.position;
         float distance = Vector3.Distance(prevPos, currentPos);
 
-        // ÇÁ·¹ÀÓ°£ ÀÌµ¿ ¼Óµµ °è»ê (°Å¸® / °É¸° ½Ã°£)
+        // í”„ë ˆì„ê°„ ì´ë™ ì†ë„ ê³„ì‚° (ê±°ë¦¬ / ê±¸ë¦° ì‹œê°„)
         float speed = 0f;
         if (Time.deltaTime > 0)
         {
             speed = distance / Time.deltaTime;
         }
 
-        // Scene ºä¿¡ ±ËÀû ±×¸®±â (2ÃÊ µ¿¾È À¯ÁöµÊ)
+        // Scene ë·°ì— ê¶¤ì  ê·¸ë¦¬ê¸° (2ì´ˆ ë™ì•ˆ ìœ ì§€ë¨)
         if (drawTrails && distance > 0.01f)
         {
             Debug.DrawLine(prevPos, currentPos, trailColor, 2f);
         }
 
-        // ¼³Á¤ÇÑ ÀÓ°è°ªº¸´Ù ºñÁ¤»óÀûÀ¸·Î ºü¸£°Ô ¿òÁ÷¿´´Ù¸é ·Î±× Ãâ·Â
+        // ì„¤ì •í•œ ì„ê³„ê°’ë³´ë‹¤ ë¹„ì •ìƒì ìœ¼ë¡œ ë¹ ë¥´ê²Œ ì›€ì§ì˜€ë‹¤ë©´ ë¡œê·¸ ì¶œë ¥
         if (speed > jumpSpeedThreshold)
         {
             string hexColor = ColorUtility.ToHtmlStringRGB(trailColor);
-            Debug.Log($"<color=#{hexColor}><b>[ÁöÅÍ¸µ °¨Áö] {objName} Æ¦!</b></color>\n" +
-                      $"¼Óµµ: {speed:F1} | ÀÌµ¿ °Å¸®: {distance:F3} | À§Ä¡: {prevPos} -> {currentPos}");
+            Debug.Log($"<color=#{hexColor}><b>[ì§€í„°ë§ ê°ì§€] {objName} íŠ!</b></color>\n" +
+                      $"ì†ë„: {speed:F1} | ì´ë™ ê±°ë¦¬: {distance:F3} | ìœ„ì¹˜: {prevPos} -> {currentPos}");
         }
 
-        // ÇöÀç À§Ä¡¸¦ ´ÙÀ½ ÇÁ·¹ÀÓÀ» À§ÇØ ÀúÀå
+        // í˜„ì¬ ìœ„ì¹˜ë¥¼ ë‹¤ìŒ í”„ë ˆì„ì„ ìœ„í•´ ì €ì¥
         prevPos = currentPos;
     }
 }

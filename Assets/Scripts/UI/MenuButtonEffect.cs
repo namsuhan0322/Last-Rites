@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections;
@@ -6,14 +6,14 @@ using System.Collections;
 public class MenuButtonEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Target Object")]
-    public GameObject selectedLine; // ÄÑÁú ¹ØÁÙ ¿ÀºêÁ§Æ®
+    public GameObject selectedLine; // ì¼œì§ˆ ë°‘ì¤„ ì˜¤ë¸Œì íŠ¸
 
     [Header("Animation Settings")]
-    public float blinkSpeed = 4f;   // ±ôºıÀÌ´Â ¼Óµµ (³ôÀ»¼ö·Ï ºü¸§)
-    public float minAlpha = 0.2f;   // °¡Àå Åõ¸íÇÒ ¶§ÀÇ ¾ËÆÄ°ª (0~1)
-    public float maxAlpha = 1.0f;   // °¡Àå ÁøÇÒ ¶§ÀÇ ¾ËÆÄ°ª (0~1)
+    public float blinkSpeed = 4f;   // ê¹œë¹¡ì´ëŠ” ì†ë„ (ë†’ì„ìˆ˜ë¡ ë¹ ë¦„)
+    public float minAlpha = 0.2f;   // ê°€ì¥ íˆ¬ëª…í•  ë•Œì˜ ì•ŒíŒŒê°’ (0~1)
+    public float maxAlpha = 1.0f;   // ê°€ì¥ ì§„í•  ë•Œì˜ ì•ŒíŒŒê°’ (0~1)
 
-    private Image _lineImage;       // ÀÌ¹ÌÁö ÄÄÆ÷³ÍÆ® Ä³½Ì
+    private Image _lineImage;       // ì´ë¯¸ì§€ ì»´í¬ë„ŒíŠ¸ ìºì‹±
     private Coroutine _blinkCoroutine;
 
     private void Awake()
@@ -31,7 +31,7 @@ public class MenuButtonEffect : MonoBehaviour, IPointerEnterHandler, IPointerExi
         }
     }
 
-    // ¸¶¿ì½º°¡ µé¾î¿ÔÀ» ¶§
+    // ë§ˆìš°ìŠ¤ê°€ ë“¤ì–´ì™”ì„ ë•Œ
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (selectedLine != null)
@@ -43,7 +43,7 @@ public class MenuButtonEffect : MonoBehaviour, IPointerEnterHandler, IPointerExi
         }
     }
 
-    // ¸¶¿ì½º°¡ ³ª°¬À» ¶§
+    // ë§ˆìš°ìŠ¤ê°€ ë‚˜ê°”ì„ ë•Œ
     public void OnPointerExit(PointerEventData eventData)
     {
         if (selectedLine != null)

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class DragonBreathDamage : MonoBehaviour
@@ -10,7 +10,7 @@ public class DragonBreathDamage : MonoBehaviour
     private Actor owner;
     private BoxCollider boxCollider;
 
-    // ÇÑ ¹ø ½ºÄµÇÒ ¶§ °°Àº Actor Áßº¹ ¹æÁö
+    // í•œ ë²ˆ ìŠ¤ìº”í•  ë•Œ ê°™ì€ Actor ì¤‘ë³µ ë°©ì§€
     private HashSet<Actor> damagedThisFrame = new HashSet<Actor>();
 
     public void Init(Actor owner)

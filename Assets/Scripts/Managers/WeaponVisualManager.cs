@@ -1,21 +1,21 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class WeaponVisualManager : MonoBehaviour
 {
-    [Header("¹«±â ½ºÅ² ¸Ş½¬ ¿ÀºêÁ§Æ®")]
+    [Header("ë¬´ê¸° ìŠ¤í‚¨ ë©”ì‰¬ ì˜¤ë¸Œì íŠ¸")]
     [SerializeField] private GameObject _greatSwordModel;
     [SerializeField] private GameObject _spearModel;
     [SerializeField] private GameObject _wizardModel;
     [SerializeField] private GameObject _dualBladeModel;
 
-    [Header("¼Õ¿¡ µç ¹«±â ½ºÅ²")]
+    [Header("ì†ì— ë“  ë¬´ê¸° ìŠ¤í‚¨")]
     [SerializeField] private GameObject _greatSwordSkin;
     [SerializeField] private GameObject _LdualBladeSkin;
     [SerializeField] private GameObject _RdualBladeSkin;
     [SerializeField] private GameObject _wizardSkin;
     [SerializeField] private GameObject _spearSkin;
 
-    [Header("Ä®Áı/µî¿¡ ¸Ç ½ºÅ²")]
+    [Header("ì¹¼ì§‘/ë“±ì— ë§¨ ìŠ¤í‚¨")]
     [SerializeField] private GameObject _greatSwordSheathed;
     [SerializeField] private GameObject _greatSwordSheathedEmpty;
     [SerializeField] private GameObject _daggerScabbard_L_Empty;
@@ -78,7 +78,7 @@ public class WeaponVisualManager : MonoBehaviour
         if (_spearScabbard) _spearScabbard.SetActive(false);
     }
 
-    // [¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®] Ä®À» »Ì´Â ¼ø°£ È£Ãâ
+    // [ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸] ì¹¼ì„ ë½‘ëŠ” ìˆœê°„ í˜¸ì¶œ
     public void DrawWeapon()
     {
         switch (_currentWeaponType)
@@ -108,15 +108,15 @@ public class WeaponVisualManager : MonoBehaviour
         }
     }
 
-    // [¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®] Ä®À» ³Ö´Â ¼ø°£ È£Ãâ
+    // [ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸] ì¹¼ì„ ë„£ëŠ” ìˆœê°„ í˜¸ì¶œ
     public void StowWeapon()
     {
         switch (_currentWeaponType)
         {
             case WeaponType.GreatSword:
-                if (_greatSwordSkin) _greatSwordSkin.SetActive(false);         // ¼Õ¿¡ ÀÖ´Â°Å ²ô±â
-                if (_greatSwordSheathed) _greatSwordSheathed.SetActive(true);  // µî¿¡ ÀÖ´Â°Å ÄÑ±â
-                if (_greatSwordSheathedEmpty) _greatSwordSheathedEmpty.SetActive(false);  // µî¿¡ ÀÖ´Â°Å ÄÑ±â
+                if (_greatSwordSkin) _greatSwordSkin.SetActive(false);         // ì†ì— ìˆëŠ”ê±° ë„ê¸°
+                if (_greatSwordSheathed) _greatSwordSheathed.SetActive(true);  // ë“±ì— ìˆëŠ”ê±° ì¼œê¸°
+                if (_greatSwordSheathedEmpty) _greatSwordSheathedEmpty.SetActive(false);  // ë“±ì— ìˆëŠ”ê±° ì¼œê¸°
                 break;
             case WeaponType.DualBlade:
                 if (_daggerScabbard_L_Empty) _daggerScabbard_L_Empty.SetActive(false);

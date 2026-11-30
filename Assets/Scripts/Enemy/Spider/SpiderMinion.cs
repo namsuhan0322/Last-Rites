@@ -1,9 +1,9 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class SpiderMinion : Enemy
 {
-    [Header("·£´ı °ø°İ ¼³Á¤")]
+    [Header("ëœë¤ ê³µê²© ì„¤ì •")]
     public int attackPatternCount = 3;
     public float attackAnimTime = 1.0f;
     public float postAttackDelay = 1.5f;

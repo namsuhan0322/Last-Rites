@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.IO;
 
 public class SaveDataHolder : SingletonMono<SaveDataHolder>
@@ -6,7 +6,7 @@ public class SaveDataHolder : SingletonMono<SaveDataHolder>
     protected override bool DontDestroy => true;
 
     [Header("Data")]
-    public SaveData currentData; // ÇöÀç ¸Ş¸ğ¸®¿¡ ¿Ã¶ó¿Í ÀÖ´Â µ¥ÀÌÅÍ
+    public SaveData currentData; // í˜„ì¬ ë©”ëª¨ë¦¬ì— ì˜¬ë¼ì™€ ìˆëŠ” ë°ì´í„°
 
     public bool HasChanges = false;
 
@@ -20,21 +20,21 @@ public class SaveDataHolder : SingletonMono<SaveDataHolder>
         Load();
     }
 
-    // [Y] Å°·Î È£ÃâµÉ ÀúÀå ÇÔ¼ö
+    // [Y] í‚¤ë¡œ í˜¸ì¶œë  ì €ì¥ í•¨ìˆ˜
     public void Save()
     {
-        // currentData¸¦ JSON ¹®ÀÚ¿­·Î º¯È¯
+        // currentDataë¥¼ JSON ë¬¸ìì—´ë¡œ ë³€í™˜
         string json = JsonUtility.ToJson(currentData, true);
 
-        // ÆÄÀÏ ¾²±â
+        // íŒŒì¼ ì“°ê¸°
         File.WriteAllText(saveFilePath, json);
 
         HasChanges = false;
 
-        Debug.Log($"[SaveDataHolder] ÀúÀå ¿Ï·á: {saveFilePath}");
+        Debug.Log($"[SaveDataHolder] ì €ì¥ ì™„ë£Œ: {saveFilePath}");
     }
 
-    // °ÔÀÓ ½ÃÀÛ ½Ã È£ÃâµÉ ºÒ·¯¿À±â ÇÔ¼ö
+    // ê²Œì„ ì‹œì‘ ì‹œ í˜¸ì¶œë  ë¶ˆëŸ¬ì˜¤ê¸° í•¨ìˆ˜
     public void Load()
     {
         if (File.Exists(saveFilePath))
@@ -43,28 +43,28 @@ public class SaveDataHolder : SingletonMono<SaveDataHolder>
             {
                 string json = File.ReadAllText(saveFilePath);
                 currentData = JsonUtility.FromJson<SaveData>(json);
-                Debug.Log("[SaveDataHolder] ºÒ·¯¿À±â ¼º°ø");
+                Debug.Log("[SaveDataHolder] ë¶ˆëŸ¬ì˜¤ê¸° ì„±ê³µ");
             }
             catch
             {
-                Debug.LogError("[SaveDataHolder] µ¥ÀÌÅÍ ¼Õ»óµÊ, ±âº»°ª »ç¿ë");
+                Debug.LogError("[SaveDataHolder] ë°ì´í„° ì†ìƒë¨, ê¸°ë³¸ê°’ ì‚¬ìš©");
                 currentData = new SaveData();
             }
         }
         else
         {
-            Debug.Log("[SaveDataHolder] ÀúÀåµÈ ÆÄÀÏ ¾øÀ½, ±âº»°ª »ı¼º");
+            Debug.Log("[SaveDataHolder] ì €ì¥ëœ íŒŒì¼ ì—†ìŒ, ê¸°ë³¸ê°’ ìƒì„±");
             currentData = new SaveData();
         }
 
         HasChanges = false;
     }
 
-    // [R] Å°·Î È£ÃâµÉ ÃÊ±âÈ­ ÇÔ¼ö
+    // [R] í‚¤ë¡œ í˜¸ì¶œë  ì´ˆê¸°í™” í•¨ìˆ˜
     public void ResetData()
     {
         currentData = new SaveData();
-        Save(); // ÆÄÀÏµµ µ¤¾î¾²±â
-        Debug.Log("[SaveDataHolder] µ¥ÀÌÅÍ ÃÊ±âÈ­ ¿Ï·á");
+        Save(); // íŒŒì¼ë„ ë®ì–´ì“°ê¸°
+        Debug.Log("[SaveDataHolder] ë°ì´í„° ì´ˆê¸°í™” ì™„ë£Œ");
     }
 }

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEditor;
 using BansheeGz.BGDatabase;
 using DB_;
@@ -8,7 +8,7 @@ using System.IO;
 
 public class BgDbToAiSoConverterWindow : EditorWindow
 {
-    #region ¼³Á¤ ÇÊµå
+    #region ì„¤ì • í•„ë“œ
     private string m_outputFolder = "Assets/AISOs";
     private AIDatabaseSO m_targetDatabaseSo;       
 
@@ -17,7 +17,7 @@ public class BgDbToAiSoConverterWindow : EditorWindow
     private bool m_verboseLog = true;
     #endregion
 
-    [MenuItem("Tools/BG DB ¡æ Create AISO")]
+    [MenuItem("Tools/BG DB â†’ Create AISO")]
     private static void OpenWindow()
     {
         var window = GetWindow<BgDbToAiSoConverterWindow>(true, "BG DB -> AISO Converter");
@@ -26,13 +26,13 @@ public class BgDbToAiSoConverterWindow : EditorWindow
 
     private void OnGUI()
     {
-        EditorGUILayout.LabelField("BG Database ¡æ AISO º¯È¯±â", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("BG Database â†’ AISO ë³€í™˜ê¸°", EditorStyles.boldLabel);
         EditorGUILayout.Space();
 
-        EditorGUILayout.LabelField("Ãâ·Â Æú´õ (Assets/...)", EditorStyles.label);
+        EditorGUILayout.LabelField("ì¶œë ¥ í´ë” (Assets/...)", EditorStyles.label);
         EditorGUILayout.BeginHorizontal();
         m_outputFolder = EditorGUILayout.TextField(m_outputFolder);
-        if (GUILayout.Button("Æú´õ ¼±ÅÃ", GUILayout.Width(100)))
+        if (GUILayout.Button("í´ë” ì„ íƒ", GUILayout.Width(100)))
         {
             string select = EditorUtility.OpenFolderPanel("Select output folder", Application.dataPath, "");
             if (!string.IsNullOrEmpty(select))
@@ -40,7 +40,7 @@ public class BgDbToAiSoConverterWindow : EditorWindow
                 if (select.StartsWith(Application.dataPath))
                     m_outputFolder = "Assets" + select.Substring(Application.dataPath.Length);
                 else
-                    EditorUtility.DisplayDialog("¿À·ù", "¼±ÅÃÇÑ Æú´õ´Â ÇÁ·ÎÁ§Æ®ÀÇ Assets Æú´õ ³»ºÎ¿¡ ÀÖ¾î¾ß ÇÕ´Ï´Ù.", "È®ÀÎ");
+                    EditorUtility.DisplayDialog("ì˜¤ë¥˜", "ì„ íƒí•œ í´ë”ëŠ” í”„ë¡œì íŠ¸ì˜ Assets í´ë” ë‚´ë¶€ì— ìˆì–´ì•¼ í•©ë‹ˆë‹¤.", "í™•ì¸");
             }
         }
         EditorGUILayout.EndHorizontal();
@@ -49,14 +49,14 @@ public class BgDbToAiSoConverterWindow : EditorWindow
 
         m_targetDatabaseSo = (AIDatabaseSO)EditorGUILayout.ObjectField("Target AIDatabaseSO", m_targetDatabaseSo, typeof(AIDatabaseSO), false);
 
-        m_addToDatabase = EditorGUILayout.ToggleLeft("»ı¼ºµÈ SO¸¦ Database ¸®½ºÆ®¿¡ ÀÚµ¿ µî·Ï", m_addToDatabase);
-        m_overwriteExisting = EditorGUILayout.ToggleLeft("±âÁ¸ SO µ¤¾î¾²±â (ID/ÀÌ¸§ ÀÏÄ¡ ½Ã)", m_overwriteExisting);
-        m_verboseLog = EditorGUILayout.ToggleLeft("»ó¼¼ ·Î±× Ãâ·Â", m_verboseLog);
+        m_addToDatabase = EditorGUILayout.ToggleLeft("ìƒì„±ëœ SOë¥¼ Database ë¦¬ìŠ¤íŠ¸ì— ìë™ ë“±ë¡", m_addToDatabase);
+        m_overwriteExisting = EditorGUILayout.ToggleLeft("ê¸°ì¡´ SO ë®ì–´ì“°ê¸° (ID/ì´ë¦„ ì¼ì¹˜ ì‹œ)", m_overwriteExisting);
+        m_verboseLog = EditorGUILayout.ToggleLeft("ìƒì„¸ ë¡œê·¸ ì¶œë ¥", m_verboseLog);
 
         EditorGUILayout.Space();
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("º¯È¯ ½ÇÇà", GUILayout.Height(38)))
+        if (GUILayout.Button("ë³€í™˜ ì‹¤í–‰", GUILayout.Height(38)))
         {
             if (!Directory.Exists(m_outputFolder))
             {
@@ -67,14 +67,14 @@ public class BgDbToAiSoConverterWindow : EditorWindow
             ConvertAllBgAiToSo();
         }
 
-        if (GUILayout.Button("»õ DatabaseSO »ı¼º", GUILayout.Height(38), GUILayout.Width(180)))
+        if (GUILayout.Button("ìƒˆ DatabaseSO ìƒì„±", GUILayout.Height(38), GUILayout.Width(180)))
         {
             CreateNewDatabaseSo();
         }
         EditorGUILayout.EndHorizontal();
     }
 
-    #region º¯È¯ ·ÎÁ÷
+    #region ë³€í™˜ ë¡œì§
 
     private void ConvertAllBgAiToSo()
     {
@@ -84,13 +84,13 @@ public class BgDbToAiSoConverterWindow : EditorWindow
 
             if (entities.Count == 0)
             {
-                EditorUtility.DisplayDialog("¾Ë¸²", "BG Database¿¡¼­ AI µ¥ÀÌÅÍ¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.\nµ¥ÀÌÅÍ°¡ ºñ¾îÀÖ´ÂÁö È®ÀÎÇØÁÖ¼¼¿ä.", "È®ÀÎ");
+                EditorUtility.DisplayDialog("ì•Œë¦¼", "BG Databaseì—ì„œ AI ë°ì´í„°ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.\në°ì´í„°ê°€ ë¹„ì–´ìˆëŠ”ì§€ í™•ì¸í•´ì£¼ì„¸ìš”.", "í™•ì¸");
                 return;
             }
 
             if (m_addToDatabase && m_targetDatabaseSo == null)
             {
-                if (EditorUtility.DisplayDialog("DatabaseSO ¹ÌÁöÁ¤", "Target DatabaseSO°¡ ¾ø½À´Ï´Ù. »õ·Î »ı¼ºÇÏ½Ã°Ú½À´Ï±î?", "³×", "¾Æ´Ï¿ä"))
+                if (EditorUtility.DisplayDialog("DatabaseSO ë¯¸ì§€ì •", "Target DatabaseSOê°€ ì—†ìŠµë‹ˆë‹¤. ìƒˆë¡œ ìƒì„±í•˜ì‹œê² ìŠµë‹ˆê¹Œ?", "ë„¤", "ì•„ë‹ˆìš”"))
                     CreateNewDatabaseSo();
                 else
                     m_addToDatabase = false;
@@ -102,7 +102,7 @@ public class BgDbToAiSoConverterWindow : EditorWindow
 
             for (int i = 0; i < total; i++)
             {
-                EditorUtility.DisplayProgressBar("AISO º¯È¯ Áß...", $"Ã³¸® Áß: {i + 1}/{total}", (float)i / total);
+                EditorUtility.DisplayProgressBar("AISO ë³€í™˜ ì¤‘...", $"ì²˜ë¦¬ ì¤‘: {i + 1}/{total}", (float)i / total);
                 var entity = entities[i];
 
                 AISO tempSo = ScriptableObject.CreateInstance<AISO>();
@@ -120,12 +120,12 @@ public class BgDbToAiSoConverterWindow : EditorWindow
                 if (existing != null && m_overwriteExisting)
                 {
                     finalSo = existing;
-                    PopulateAiSOFromEntity(finalSo, entity); // µ¤¾î¾²±â
+                    PopulateAiSOFromEntity(finalSo, entity); // ë®ì–´ì“°ê¸°
                 }
                 else if (existing != null && !m_overwriteExisting)
                 {
                     finalSo = existing;
-                    if (m_verboseLog) Debug.Log($"½ºÅµµÊ(ÀÌ¹Ì Á¸Àç): {assetPath}");
+                    if (m_verboseLog) Debug.Log($"ìŠ¤í‚µë¨(ì´ë¯¸ ì¡´ì¬): {assetPath}");
                 }
                 else
                 {
@@ -138,7 +138,7 @@ public class BgDbToAiSoConverterWindow : EditorWindow
                 processed++;
             }
 
-            // DB ¸®½ºÆ® °»½Å
+            // DB ë¦¬ìŠ¤íŠ¸ ê°±ì‹ 
             if (m_addToDatabase && m_targetDatabaseSo != null)
             {
                 AddSOsToDatabase(createdSoList);
@@ -149,12 +149,12 @@ public class BgDbToAiSoConverterWindow : EditorWindow
             AssetDatabase.Refresh();
 
             EditorUtility.ClearProgressBar();
-            EditorUtility.DisplayDialog("¿Ï·á", $"º¯È¯ ¿Ï·á: ÃÑ {processed}°³ Ã³¸®µÊ.", "È®ÀÎ");
+            EditorUtility.DisplayDialog("ì™„ë£Œ", $"ë³€í™˜ ì™„ë£Œ: ì´ {processed}ê°œ ì²˜ë¦¬ë¨.", "í™•ì¸");
         }
         catch (Exception ex)
         {
             EditorUtility.ClearProgressBar();
-            Debug.LogError($"º¯È¯ Áß ¿À·ù ¹ß»ı: {ex}");
+            Debug.LogError($"ë³€í™˜ ì¤‘ ì˜¤ë¥˜ ë°œìƒ: {ex}");
         }
     }
 
@@ -172,7 +172,7 @@ public class BgDbToAiSoConverterWindow : EditorWindow
         }
         else
         {
-            Debug.LogWarning($"RoleType ÆÄ½Ì ½ÇÆĞ ({roleStr}). ±âº»°ª(0) »ç¿ë. ID: {entity.AiID}");
+            Debug.LogWarning($"RoleType íŒŒì‹± ì‹¤íŒ¨ ({roleStr}). ê¸°ë³¸ê°’(0) ì‚¬ìš©. ID: {entity.AiID}");
             so.roleType = RoleType.Tanker; 
         }
 
@@ -202,14 +202,14 @@ public class BgDbToAiSoConverterWindow : EditorWindow
         }
         catch (Exception ex)
         {
-            Debug.LogError($"DB Á¶È¸ ½ÇÆĞ: {ex.Message}");
+            Debug.LogError($"DB ì¡°íšŒ ì‹¤íŒ¨: {ex.Message}");
         }
         return result;
     }
 
     #endregion
 
-    #region À¯Æ¿¸®Æ¼
+    #region ìœ í‹¸ë¦¬í‹°
 
     private void AddSOsToDatabase(List<AISO> newSOs)
     {

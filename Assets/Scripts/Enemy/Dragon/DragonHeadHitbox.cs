@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class DragonHeadHitbox : MonoBehaviour
@@ -31,7 +31,7 @@ public class DragonHeadHitbox : MonoBehaviour
         if (target == null)
             return;
 
-        // ÀÚ±â ÀÚ½Å Á¦¿Ü
+        // ìê¸° ìì‹  ì œì™¸
         if (target.gameObject == transform.root.gameObject)
             return;
 

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class RespawnPoint : MonoBehaviour
 {
@@ -16,7 +16,7 @@ public class RespawnPoint : MonoBehaviour
 
             GameProgressManager.Instance.SaveRespawnPoint(savePos);
 
-            Debug.Log("<color=cyan>[Ã¼Å©Æ÷ÀÎÆ®] »õ·Î¿î ºÎÈ° ÁöÁ¡ÀÌ ÀúÀåµÇ¾ú½À´Ï´Ù!</color>");
+            Debug.Log("<color=cyan>[ì²´í¬í¬ì¸íŠ¸] ìƒˆë¡œìš´ ë¶€í™œ ì§€ì ì´ ì €ì¥ë˜ì—ˆìŠµë‹ˆë‹¤!</color>");
         }
     }
 }

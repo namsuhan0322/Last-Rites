@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -31,14 +31,14 @@ public class TowerFloorItem : MonoBehaviour
         bool unlocked = TowerManager.Instance.IsFloorUnlocked(floor);
         bool cleared = TowerManager.Instance.HighestClearedFloor >= floor;
 
-        floorText.text = $"{floor}Ãş";
+        floorText.text = $"{floor}ì¸µ";
 
         if (cleared)
-            stateText.text = "Å¬¸®¾î";
+            stateText.text = "í´ë¦¬ì–´";
         else if (unlocked)
-            stateText.text = "ÀÔÀå °¡´É";
+            stateText.text = "ì…ì¥ ê°€ëŠ¥";
         else
-            stateText.text = "Àá±è";
+            stateText.text = "ì ê¹€";
 
         button.interactable = unlocked;
 

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
@@ -28,14 +28,14 @@ public class GraphicsOptionItem : MonoBehaviour, IPointerEnterHandler, IPointerC
 
     public int CurrentIndex => currentIndex;
 
-    // ÃÊ±âÈ­
+    // ì´ˆê¸°í™”
     public void Initialize(List<string> optionList, int initialIndex, System.Action<int> callback)
     {
         options = optionList;
         currentIndex = initialIndex;
         onValueChanged = callback;
 
-        // ¹öÆ° ¸®½º³Ê ¿¬°á
+        // ë²„íŠ¼ ë¦¬ìŠ¤ë„ˆ ì—°ê²°
         leftButton.onClick.RemoveAllListeners();
         rightButton.onClick.RemoveAllListeners();
 
@@ -45,32 +45,32 @@ public class GraphicsOptionItem : MonoBehaviour, IPointerEnterHandler, IPointerC
         UpdateUI();
     }
 
-    // ÁÂÃø ¹öÆ° Å¬¸¯
+    // ì¢Œì¸¡ ë²„íŠ¼ í´ë¦­
     void OnLeftClick()
     {
         currentIndex--;
-        if (currentIndex < 0) currentIndex = options.Count - 1; // ¼øÈ¯ (³¡ -> Ã³À½)
+        if (currentIndex < 0) currentIndex = options.Count - 1; // ìˆœí™˜ (ë -> ì²˜ìŒ)
 
         UpdateUI();
-        onValueChanged?.Invoke(currentIndex); // ¸Å´ÏÀú¿¡°Ô º¯°æ ¾Ë¸²
+        onValueChanged?.Invoke(currentIndex); // ë§¤ë‹ˆì €ì—ê²Œ ë³€ê²½ ì•Œë¦¼
 
-        // ¹öÆ° ´­·¶À» ¶§µµ ÀÌ ÁÙÀ» ¼±ÅÃÇÑ °ÍÀ¸·Î Ã³¸®
+        // ë²„íŠ¼ ëˆŒë €ì„ ë•Œë„ ì´ ì¤„ì„ ì„ íƒí•œ ê²ƒìœ¼ë¡œ ì²˜ë¦¬
         onSelected?.Invoke(this);
     }
 
-    // ¿ìÃø ¹öÆ° Å¬¸¯
+    // ìš°ì¸¡ ë²„íŠ¼ í´ë¦­
     void OnRightClick()
     {
         currentIndex++;
-        if (currentIndex >= options.Count) currentIndex = 0; // ¼øÈ¯ (Ã³À½ -> ³¡)
+        if (currentIndex >= options.Count) currentIndex = 0; // ìˆœí™˜ (ì²˜ìŒ -> ë)
 
         UpdateUI();
-        onValueChanged?.Invoke(currentIndex); // ¸Å´ÏÀú¿¡°Ô º¯°æ ¾Ë¸²
+        onValueChanged?.Invoke(currentIndex); // ë§¤ë‹ˆì €ì—ê²Œ ë³€ê²½ ì•Œë¦¼
 
         onSelected?.Invoke(this);
     }
 
-    // UI °»½Å (ÅØ½ºÆ® º¯°æ)
+    // UI ê°±ì‹  (í…ìŠ¤íŠ¸ ë³€ê²½)
     void UpdateUI()
     {
         if (options.Count > 0)
@@ -79,20 +79,20 @@ public class GraphicsOptionItem : MonoBehaviour, IPointerEnterHandler, IPointerC
         }
     }
 
-    // ¼±ÅÃ »óÅÂ º¯°æ (¹è°æ ±³Ã¼)
+    // ì„ íƒ ìƒíƒœ ë³€ê²½ (ë°°ê²½ êµì²´)
     public void SetSelectedState(bool isSelected)
     {
         if (selectBg != null) selectBg.SetActive(isSelected);
         if (noSelectBg != null) noSelectBg.SetActive(!isSelected);
     }
 
-    // ¸¶¿ì½º ¿Ã·ÈÀ» ¶§ ÀÚµ¿ ¼±ÅÃ Ã³¸®
+    // ë§ˆìš°ìŠ¤ ì˜¬ë ¸ì„ ë•Œ ìë™ ì„ íƒ ì²˜ë¦¬
     public void OnPointerEnter(PointerEventData eventData)
     {
         onSelected?.Invoke(this);
     }
 
-    // Å¬¸¯ÇßÀ» ¶§ ¼±ÅÃ Ã³¸®
+    // í´ë¦­í–ˆì„ ë•Œ ì„ íƒ ì²˜ë¦¬
     public void OnPointerClick(PointerEventData eventData)
     {
         onSelected?.Invoke(this);

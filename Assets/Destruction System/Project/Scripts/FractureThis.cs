@@ -1,22 +1,22 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using Project.Scripts.Fractures;
 
 public class FractureThis : MonoBehaviour
 {
-    [Header("¿ÀºêÁ§Æ® ½º¿ÍÇÎ ¼¼ÆÃ")]
+    [Header("ì˜¤ë¸Œì íŠ¸ ìŠ¤ì™€í•‘ ì„¸íŒ…")]
     public GameObject originalModel;
     public GameObject fractureRoot;
     private GameObject _backupFractureRoot;
 
-    [Header("ÆÄÆí °ü¸®")]
-    [Tooltip("ÆÄÆíÀÌ ¸î ÃÊ µÚ¿¡ »ç¶óÁúÁö ¼³Á¤ÇÕ´Ï´Ù.")]
+    [Header("íŒŒí¸ ê´€ë¦¬")]
+    [Tooltip("íŒŒí¸ì´ ëª‡ ì´ˆ ë’¤ì— ì‚¬ë¼ì§ˆì§€ ì„¤ì •í•©ë‹ˆë‹¤.")]
     public float shardLifeTime = 7f;
 
     private void Start()
     {
         if (fractureRoot != null)
         {
-            // ÀÚ½ÄÀ¸·Î ³ÖÁö ¾Ê°í ¿øº»ÀÇ ºÎ¸ğ °èÃş¿¡ º¹»ç
+            // ìì‹ìœ¼ë¡œ ë„£ì§€ ì•Šê³  ì›ë³¸ì˜ ë¶€ëª¨ ê³„ì¸µì— ë³µì‚¬
             _backupFractureRoot = Instantiate(fractureRoot, fractureRoot.transform.parent);
 
             _backupFractureRoot.transform.position = fractureRoot.transform.position;

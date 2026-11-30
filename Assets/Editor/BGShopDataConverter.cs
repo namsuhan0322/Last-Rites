@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+ï»¿#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 using System.IO;
@@ -8,15 +8,15 @@ using DB_;
 public class BGShopDataConverter : EditorWindow
 {
     private const string ITEM_PATH = "Assets/Resources/GameData/ItemData";
-    private const string DB_PATH = "Assets/Resources/GameData/Databases"; // µ¥ÀÌÅÍº£ÀÌ½º SO°¡ ÀúÀåµÉ Æú´õ
+    private const string DB_PATH = "Assets/Resources/GameData/Databases"; // ë°ì´í„°ë² ì´ìŠ¤ SOê°€ ì €ì¥ë  í´ë”
 
-    [MenuItem("Tools/BGDatabase/»óÁ¡ ¹× Á¤ºñ´ë SO ÀüÃ¼ º¯È¯ (Database ÀÚµ¿µî·Ï)")]
+    [MenuItem("Tools/BGDatabase/ìƒì  ë° ì •ë¹„ëŒ€ SO ì „ì²´ ë³€í™˜ (Database ìë™ë“±ë¡)")]
     public static void ConvertAllShopData()
     {
-        // µ¥ÀÌÅÍº£ÀÌ½º°¡ ÀúÀåµÉ Æú´õ°¡ ¾øÀ¸¸é »ı¼º
+        // ë°ì´í„°ë² ì´ìŠ¤ê°€ ì €ì¥ë  í´ë”ê°€ ì—†ìœ¼ë©´ ìƒì„±
         if (!Directory.Exists(DB_PATH)) Directory.CreateDirectory(DB_PATH);
 
-        ConvertItemData(); // ¹«Á¶°Ç 1¼øÀ§ ½ÇÇà (´Ù¸¥ SOµéÀÌ ¾ÆÀÌÅÛÀ» ÂüÁ¶ÇØ¾ß ÇÏ¹Ç·Î)
+        ConvertItemData(); // ë¬´ì¡°ê±´ 1ìˆœìœ„ ì‹¤í–‰ (ë‹¤ë¥¸ SOë“¤ì´ ì•„ì´í…œì„ ì°¸ì¡°í•´ì•¼ í•˜ë¯€ë¡œ)
 
         ConvertShopRecipe();
         ConvertShopPotion();
@@ -26,7 +26,7 @@ public class BGShopDataConverter : EditorWindow
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        Debug.Log("<color=lime><b>[´ë¼º°ø] ¸ğµç SO »ı¼º ¹× Database ÀÚµ¿ µî·ÏÀÌ ¿Ïº®ÇÏ°Ô ³¡³µ½À´Ï´Ù!</b></color>");
+        Debug.Log("<color=lime><b>[ëŒ€ì„±ê³µ] ëª¨ë“  SO ìƒì„± ë° Database ìë™ ë“±ë¡ì´ ì™„ë²½í•˜ê²Œ ëë‚¬ìŠµë‹ˆë‹¤!</b></color>");
     }
 
     private static ItemDataSO GetItemSO(string itemId)
@@ -37,13 +37,13 @@ public class BGShopDataConverter : EditorWindow
         ItemDataSO foundSO = AssetDatabase.LoadAssetAtPath<ItemDataSO>(assetPath);
 
         if (foundSO == null)
-            Debug.LogWarning($"[ÂüÁ¶ °æ°í] '{itemId}' ¾ÆÀÌÅÛ ¿¡¼ÂÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.");
+            Debug.LogWarning($"[ì°¸ì¡° ê²½ê³ ] '{itemId}' ì•„ì´í…œ ì—ì…‹ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
 
         return foundSO;
     }
 
     // ==========================================================
-    // 1. ¾ÆÀÌÅÛ µ¥ÀÌÅÍ & Database °»½Å
+    // 1. ì•„ì´í…œ ë°ì´í„° & Database ê°±ì‹ 
     // ==========================================================
     private static void ConvertItemData()
     {
@@ -73,7 +73,7 @@ public class BGShopDataConverter : EditorWindow
             createdList.Add(so);
         });
 
-        // [µ¥ÀÌÅÍº£ÀÌ½º ¿¬µ¿]
+        // [ë°ì´í„°ë² ì´ìŠ¤ ì—°ë™]
         string dbFile = $"{DB_PATH}/ItemDatabase.asset";
         ItemDatabaseSO db = AssetDatabase.LoadAssetAtPath<ItemDatabaseSO>(dbFile);
         if (db == null) { db = ScriptableObject.CreateInstance<ItemDatabaseSO>(); AssetDatabase.CreateAsset(db, dbFile); }
@@ -82,7 +82,7 @@ public class BGShopDataConverter : EditorWindow
     }
 
     // ==========================================================
-    // 2. »óÁ¡ ·¹½ÃÇÇ & Database °»½Å
+    // 2. ìƒì  ë ˆì‹œí”¼ & Database ê°±ì‹ 
     // ==========================================================
     private static void ConvertShopRecipe()
     {
@@ -119,7 +119,7 @@ public class BGShopDataConverter : EditorWindow
     }
 
     // ==========================================================
-    // 3. »óÁ¡ Æ÷¼Ç & Database °»½Å
+    // 3. ìƒì  í¬ì…˜ & Database ê°±ì‹ 
     // ==========================================================
     private static void ConvertShopPotion()
     {
@@ -157,7 +157,7 @@ public class BGShopDataConverter : EditorWindow
     }
 
     // ==========================================================
-    // 4. AI µ¿·á ÇØ±İ & Database °»½Å
+    // 4. AI ë™ë£Œ í•´ê¸ˆ & Database ê°±ì‹ 
     // ==========================================================
     private static void ConvertShopAIUnlock()
     {
@@ -195,7 +195,7 @@ public class BGShopDataConverter : EditorWindow
     }
 
     // ==========================================================
-    // 5. ¹«±â °­È­ & Database °»½Å
+    // 5. ë¬´ê¸° ê°•í™” & Database ê°±ì‹ 
     // ==========================================================
     private static void ConvertBlacksmithEnhance()
     {
@@ -233,7 +233,7 @@ public class BGShopDataConverter : EditorWindow
     }
 
     // ==========================================================
-    // 6. ¼Ó¼º ºÎ¿©(ÀÎÇ»Àü) & Database °»½Å
+    // 6. ì†ì„± ë¶€ì—¬(ì¸í“¨ì „) & Database ê°±ì‹ 
     // ==========================================================
     private static void ConvertBlacksmithInfusion()
     {

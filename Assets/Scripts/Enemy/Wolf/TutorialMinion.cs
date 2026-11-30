@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -57,7 +57,7 @@ public class TutorialMinion : Enemy
         {
             missionCleared = true;
 
-            tutorialSystem.ShowMission("½ºÅ³ Æ©Åä¸®¾ó ¿Ï·á");
+            tutorialSystem.ShowMission("ìŠ¤í‚¬ íŠœí† ë¦¬ì–¼ ì™„ë£Œ");
             tutorialSystem.StartBossPhase();
         }
     }

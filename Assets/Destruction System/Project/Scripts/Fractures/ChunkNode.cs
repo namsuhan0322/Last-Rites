@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using System.Linq;
 using Project.Scripts.Utils;
 using UnityEngine;
@@ -115,7 +115,7 @@ namespace Project.Scripts.Fractures
             }
             else
             {
-                Debug.LogWarning("Debris ·¹ÀÌ¾î°¡ ¾ø½À´Ï´Ù! À¯´ÏÆ¼¿¡¼­ Ãß°¡ÇØÁÖ¼¼¿ä.");
+                Debug.LogWarning("Debris ë ˆì´ì–´ê°€ ì—†ìŠµë‹ˆë‹¤! ìœ ë‹ˆí‹°ì—ì„œ ì¶”ê°€í•´ì£¼ì„¸ìš”.");
                 rb.gameObject.layer = LayerMask.NameToLayer("Default");
             }
         }
@@ -135,7 +135,7 @@ namespace Project.Scripts.Fractures
             }
             else
             {
-                Debug.LogWarning("FrozenChunks ·¹ÀÌ¾î°¡ ¾ø½À´Ï´Ù! À¯´ÏÆ¼(Tags and Layers)¿¡¼­ Ãß°¡ÇØÁÖ¼¼¿ä.");
+                Debug.LogWarning("FrozenChunks ë ˆì´ì–´ê°€ ì—†ìŠµë‹ˆë‹¤! ìœ ë‹ˆí‹°(Tags and Layers)ì—ì„œ ì¶”ê°€í•´ì£¼ì„¸ìš”.");
             }
 
             frozenPos = rb.transform.position;

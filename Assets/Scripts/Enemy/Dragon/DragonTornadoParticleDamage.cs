@@ -1,15 +1,15 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class DragonTornadoParticleDamage : MonoBehaviour
 {
-    [Header("µ¥¹ÌÁö")]
+    [Header("ë°ë¯¸ì§€")]
     [SerializeField] private int damage = 30;
     [SerializeField] private float damageRadius = 3f;
     [SerializeField] private float damageCooldown = 0.5f;
     [SerializeField] private LayerMask targetLayer;
 
-    [Header("µğ¹ö±×")]
+    [Header("ë””ë²„ê·¸")]
     [SerializeField] private bool showDebugGizmos = true;
 
     private DragonBoss owner;
@@ -24,14 +24,14 @@ public class DragonTornadoParticleDamage : MonoBehaviour
     private readonly Dictionary<Actor, float> lastHitTime =
         new Dictionary<Actor, float>();
 
-    // ===== ÀÓ½Ã Áø´Ü (5°¥·¡ È¸¿À¸® ÇÇÇØ Á¶»ç¿ë, ¿øÀÎ È®Á¤ µÚ Áö¿ò) =====
+    // ===== ì„ì‹œ ì§„ë‹¨ (5ê°ˆë˜ íšŒì˜¤ë¦¬ í”¼í•´ ì¡°ì‚¬ìš©, ì›ì¸ í™•ì • ë’¤ ì§€ì›€) =====
     private Collider diagCol;
     private float diagStartTime;
     private float diagNextTime;
     private float diagNextTriggerLog;
     private ParticleSystem.Particle[] diagBuf;
 
-    // [Áø´Ü] ¹ß»ç µÚ 3ÃÊ µ¿¾È 0.2ÃÊ¸¶´Ù: »ì¾Æ ÀÖ´Â ÆÄÆ¼Å¬ Áß ÇÃ·¹ÀÌ¾î Ãæµ¹Ã¼¿¡ °¡Àå °¡±î¿î °Í°úÀÇ Æ´(0 ÀÌÇÏ¸é °ãÄ§)
+    // [ì§„ë‹¨] ë°œì‚¬ ë’¤ 3ì´ˆ ë™ì•ˆ 0.2ì´ˆë§ˆë‹¤: ì‚´ì•„ ìˆëŠ” íŒŒí‹°í´ ì¤‘ í”Œë ˆì´ì–´ ì¶©ëŒì²´ì— ê°€ì¥ ê°€ê¹Œìš´ ê²ƒê³¼ì˜ í‹ˆ(0 ì´í•˜ë©´ ê²¹ì¹¨)
     private void LateUpdate()
     {
         if (ps == null || diagCol == null || Time.time > diagStartTime + 3f || Time.time < diagNextTime)
@@ -55,7 +55,7 @@ public class DragonTornadoParticleDamage : MonoBehaviour
             if (d < best) { best = d; bestPos = p; bestRadius = r; }
         }
 
-        Debug.Log($"[DragonTornadoParticleDamage][Áø´Ü] {Time.time - diagStartTime:F1}ÃÊ ÆÄÆ¼Å¬={n} °¡Àå°¡±î¿îÆ´={(n > 0 ? best.ToString("F2") : "-")}(0 ÀÌÇÏ¸é °ãÄ§) ÆÄÆ¼Å¬À§Ä¡={bestPos} ¹İÁö¸§={bestRadius:F2} ÇÃ·¹ÀÌ¾îÁß½É={diagCol.bounds.center} ÄÑÁü={diagCol.enabled}");
+        Debug.Log($"[DragonTornadoParticleDamage][ì§„ë‹¨] {Time.time - diagStartTime:F1}ì´ˆ íŒŒí‹°í´={n} ê°€ì¥ê°€ê¹Œìš´í‹ˆ={(n > 0 ? best.ToString("F2") : "-")}(0 ì´í•˜ë©´ ê²¹ì¹¨) íŒŒí‹°í´ìœ„ì¹˜={bestPos} ë°˜ì§€ë¦„={bestRadius:F2} í”Œë ˆì´ì–´ì¤‘ì‹¬={diagCol.bounds.center} ì¼œì§={diagCol.enabled}");
     }
 
     public void Init(DragonBoss owner, int damage, LayerMask targetLayer)
@@ -81,7 +81,7 @@ public class DragonTornadoParticleDamage : MonoBehaviour
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player == null)
         {
-            Debug.LogWarning("Player ÅÂ±× ¿ÀºêÁ§Æ®¸¦ ¸ø Ã£À½");
+            Debug.LogWarning("Player íƒœê·¸ ì˜¤ë¸Œì íŠ¸ë¥¼ ëª» ì°¾ìŒ");
             return;
         }
 
@@ -98,7 +98,7 @@ public class DragonTornadoParticleDamage : MonoBehaviour
 
         if (col == null)
         {
-            Debug.LogWarning("Player Collider ¶Ç´Â CharacterController¸¦ ¸ø Ã£À½");
+            Debug.LogWarning("Player Collider ë˜ëŠ” CharacterControllerë¥¼ ëª» ì°¾ìŒ");
             return;
         }
 
@@ -111,14 +111,14 @@ public class DragonTornadoParticleDamage : MonoBehaviour
         trigger.enter = ParticleSystemOverlapAction.Callback;
         trigger.exit = ParticleSystemOverlapAction.Ignore;
 
-        Debug.Log("Åä³×ÀÌµµ Trigger Player µî·Ï ¿Ï·á: " + col.name);
+        Debug.Log("í† ë„¤ì´ë„ Trigger Player ë“±ë¡ ì™„ë£Œ: " + col.name);
 
-        // [Áø´Ü] µî·ÏÇÑ Ãæµ¹Ã¼¿Í Æ®¸®°Å ¼³Á¤
+        // [ì§„ë‹¨] ë“±ë¡í•œ ì¶©ëŒì²´ì™€ íŠ¸ë¦¬ê±° ì„¤ì •
         diagCol = col;
         diagStartTime = Time.time;
         diagNextTime = 0f;
         ParticleSystem.MainModule diagMain = ps.main;
-        Debug.Log($"[DragonTornadoParticleDamage][Áø´Ü] µî·Ï: Ãæµ¹Ã¼Á¾·ù={col.GetType().Name} ÄÑÁü={col.enabled} Å©±â={col.bounds.size} ÇÃ·¹ÀÌ¾î·¹ÀÌ¾î={col.gameObject.layer} ÇÇÇØ·¹ÀÌ¾î¿¡Æ÷ÇÔ={((1 << col.gameObject.layer) & targetLayer.value) != 0} Æ®¸®°ÅÄÑÁü={trigger.enabled} Ãæµ¹Ã¼¼ö={trigger.colliderCount} ¹İÁö¸§¹èÀ²={trigger.radiusScale} °ø°£={diagMain.simulationSpace} Å©±â¸ğµå={diagMain.scalingMode} ¹èÀ²={transform.lossyScale} ÆÇÁ¤¹İÁö¸§={damageRadius}");
+        Debug.Log($"[DragonTornadoParticleDamage][ì§„ë‹¨] ë“±ë¡: ì¶©ëŒì²´ì¢…ë¥˜={col.GetType().Name} ì¼œì§={col.enabled} í¬ê¸°={col.bounds.size} í”Œë ˆì´ì–´ë ˆì´ì–´={col.gameObject.layer} í”¼í•´ë ˆì´ì–´ì—í¬í•¨={((1 << col.gameObject.layer) & targetLayer.value) != 0} íŠ¸ë¦¬ê±°ì¼œì§={trigger.enabled} ì¶©ëŒì²´ìˆ˜={trigger.colliderCount} ë°˜ì§€ë¦„ë°°ìœ¨={trigger.radiusScale} ê³µê°„={diagMain.simulationSpace} í¬ê¸°ëª¨ë“œ={diagMain.scalingMode} ë°°ìœ¨={transform.lossyScale} íŒì •ë°˜ì§€ë¦„={damageRadius}");
     }
 
     private void OnParticleTrigger()
@@ -131,16 +131,16 @@ public class DragonTornadoParticleDamage : MonoBehaviour
             enterParticles
         );
 
-        if (Time.time >= diagNextTriggerLog)   // [Áø´Ü] Æ®¸®°Å Äİ¹éÀÌ ºÒ¸®´ÂÁö(0.2ÃÊ¿¡ ÇÑ ¹ø¸¸ ±â·Ï)
+        if (Time.time >= diagNextTriggerLog)   // [ì§„ë‹¨] íŠ¸ë¦¬ê±° ì½œë°±ì´ ë¶ˆë¦¬ëŠ”ì§€(0.2ì´ˆì— í•œ ë²ˆë§Œ ê¸°ë¡)
         {
             diagNextTriggerLog = Time.time + 0.2f;
-            Debug.Log($"[DragonTornadoParticleDamage][Áø´Ü] OnParticleTrigger ºÒ¸² µé¾î¿ÂÆÄÆ¼Å¬={count}");
+            Debug.Log($"[DragonTornadoParticleDamage][ì§„ë‹¨] OnParticleTrigger ë¶ˆë¦¼ ë“¤ì–´ì˜¨íŒŒí‹°í´={count}");
         }
 
         if (count <= 0)
             return;
 
-        Debug.Log("Åä³×ÀÌµµ ÆÄÆ¼Å¬ °¨Áö: " + count);
+        Debug.Log("í† ë„¤ì´ë„ íŒŒí‹°í´ ê°ì§€: " + count);
 
         debugPositions.Clear();
 
@@ -155,10 +155,10 @@ public class DragonTornadoParticleDamage : MonoBehaviour
                 targetLayer
             );
 
-            // [Áø´Ü] °¨ÁöµÈ ÆÄÆ¼Å¬ ÀÚ¸®¿¡¼­ Ã£Àº Ãæµ¹Ã¼
+            // [ì§„ë‹¨] ê°ì§€ëœ íŒŒí‹°í´ ìë¦¬ì—ì„œ ì°¾ì€ ì¶©ëŒì²´
             string diagHitNames = "";
-            foreach (Collider dh in hits) diagHitNames += $"{dh.name}({dh.GetType().Name}, ·¹ÀÌ¾î{dh.gameObject.layer}) ";
-            Debug.Log($"[DragonTornadoParticleDamage][Áø´Ü] °¨Áö ÀÚ¸®={particlePos} ¹İÁö¸§={damageRadius} ·¹ÀÌ¾î°ª={targetLayer.value} Ã£ÀºÃæµ¹Ã¼={hits.Length}°³: {diagHitNames}");
+            foreach (Collider dh in hits) diagHitNames += $"{dh.name}({dh.GetType().Name}, ë ˆì´ì–´{dh.gameObject.layer}) ";
+            Debug.Log($"[DragonTornadoParticleDamage][ì§„ë‹¨] ê°ì§€ ìë¦¬={particlePos} ë°˜ì§€ë¦„={damageRadius} ë ˆì´ì–´ê°’={targetLayer.value} ì°¾ì€ì¶©ëŒì²´={hits.Length}ê°œ: {diagHitNames}");
 
             foreach (Collider hit in hits)
             {
@@ -166,7 +166,7 @@ public class DragonTornadoParticleDamage : MonoBehaviour
 
                 if (actor == null || actor == owner)
                 {
-                    Debug.Log($"[DragonTornadoParticleDamage][Áø´Ü] °Ç³Ê¶Ü: {hit.name} ´ë»ó={(actor == null ? "Actor ¾øÀ½" : "¿ë ÀÚ½Å")}");   // [Áø´Ü]
+                    Debug.Log($"[DragonTornadoParticleDamage][ì§„ë‹¨] ê±´ë„ˆëœ€: {hit.name} ëŒ€ìƒ={(actor == null ? "Actor ì—†ìŒ" : "ìš© ìì‹ ")}");   // [ì§„ë‹¨]
                     continue;
                 }
 
@@ -174,15 +174,15 @@ public class DragonTornadoParticleDamage : MonoBehaviour
                 {
                     if (Time.time - lastTime < damageCooldown)
                     {
-                        Debug.Log($"[DragonTornadoParticleDamage][Áø´Ü] °Ç³Ê¶Ü: {actor.name} ÀçÇÇÇØ ´ë±â Áß({Time.time - lastTime:F2}ÃÊ < {damageCooldown})");   // [Áø´Ü]
+                        Debug.Log($"[DragonTornadoParticleDamage][ì§„ë‹¨] ê±´ë„ˆëœ€: {actor.name} ì¬í”¼í•´ ëŒ€ê¸° ì¤‘({Time.time - lastTime:F2}ì´ˆ < {damageCooldown})");   // [ì§„ë‹¨]
                         continue;
                     }
                 }
 
                 lastHitTime[actor] = Time.time;
-                int diagHpBefore = actor.CurrentHP;   // [Áø´Ü]
+                int diagHpBefore = actor.CurrentHP;   // [ì§„ë‹¨]
                 actor.TakeDamage(damage);
-                Debug.Log($"[DragonTornadoParticleDamage][Áø´Ü] ÇÇÇØ ÁÜ: {actor.name}({actor.GetType().Name}) ÇÇÇØ={damage} Ã¼·Â {diagHpBefore} -> {actor.CurrentHP}");   // [Áø´Ü]
+                Debug.Log($"[DragonTornadoParticleDamage][ì§„ë‹¨] í”¼í•´ ì¤Œ: {actor.name}({actor.GetType().Name}) í”¼í•´={damage} ì²´ë ¥ {diagHpBefore} -> {actor.CurrentHP}");   // [ì§„ë‹¨]
             }
         }
     }

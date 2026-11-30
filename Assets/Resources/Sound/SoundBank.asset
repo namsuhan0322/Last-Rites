@@ -14,12 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundBank
   mixer: {fileID: 24100000, guid: 263a0b6783e617d40839c9a9db1e63ee, type: 2}
   uiGroup: {fileID: 6437720664269852530, guid: 263a0b6783e617d40839c9a9db1e63ee, type: 2}
-  enemyGroup: {fileID: 8516805271770475115, guid: 263a0b6783e617d40839c9a9db1e63ee,
-    type: 2}
-  playerGroup: {fileID: 3549644003773052314, guid: 263a0b6783e617d40839c9a9db1e63ee,
-    type: 2}
-  bgmGroup: {fileID: 5286009159456646738, guid: 263a0b6783e617d40839c9a9db1e63ee,
-    type: 2}
+  enemyGroup: {fileID: 8516805271770475115, guid: 263a0b6783e617d40839c9a9db1e63ee, type: 2}
+  playerGroup: {fileID: 3549644003773052314, guid: 263a0b6783e617d40839c9a9db1e63ee, type: 2}
+  bgmGroup: {fileID: 5286009159456646738, guid: 263a0b6783e617d40839c9a9db1e63ee, type: 2}
   entries:
   - id: 400
     legacy:
@@ -1101,3 +1098,288 @@ MonoBehaviour:
     minInterval: 0
     minDistance: 5
     maxDistance: 30
+  - id: 101
+    legacy:
+    - UIHover
+    clips:
+    - {fileID: 8300000, guid: 61aa328a95e255f48813b6a062888b00, type: 3}
+    group: 0
+    space: 0
+    volume: 0.25
+    pitch: 1.6
+    pitchJitter: 0
+    loop: 0
+    voices: 2
+    minInterval: 0.05
+    minDistance: 0
+    maxDistance: 0
+  - id: 102
+    legacy:
+    - UIClick
+    clips:
+    - {fileID: 8300000, guid: 9bcaf16df8699754ca68514b804b79a8, type: 3}
+    group: 0
+    space: 0
+    volume: 1
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 2
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 103
+    legacy:
+    - UITab
+    clips:
+    - {fileID: 8300000, guid: 61aa328a95e255f48813b6a062888b00, type: 3}
+    group: 0
+    space: 0
+    volume: 0.7
+    pitch: 0.9
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 104
+    legacy:
+    - UISliderTick
+    clips:
+    - {fileID: 8300000, guid: 61aa328a95e255f48813b6a062888b00, type: 3}
+    group: 0
+    space: 0
+    volume: 0.4
+    pitch: 2
+    pitchJitter: 0
+    loop: 0
+    voices: 2
+    minInterval: 0.04
+    minDistance: 0
+    maxDistance: 0
+  - id: 105
+    legacy:
+    - UIPopupOpen
+    clips:
+    - {fileID: 8300000, guid: 61aa328a95e255f48813b6a062888b00, type: 3}
+    group: 0
+    space: 0
+    volume: 0.9
+    pitch: 0.6
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 106
+    legacy:
+    - UIPopupClose
+    clips:
+    - {fileID: 8300000, guid: 61aa328a95e255f48813b6a062888b00, type: 3}
+    group: 0
+    space: 0
+    volume: 0.8
+    pitch: 0.45
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 107
+    legacy:
+    - UIConfirm
+    clips:
+    - {fileID: 8300000, guid: 9bcaf16df8699754ca68514b804b79a8, type: 3}
+    group: 0
+    space: 0
+    volume: 1
+    pitch: 1.3
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 108
+    legacy:
+    - UICancel
+    clips:
+    - {fileID: 8300000, guid: 9bcaf16df8699754ca68514b804b79a8, type: 3}
+    group: 0
+    space: 0
+    volume: 1
+    pitch: 0.75
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 109
+    legacy:
+    - UIDeny
+    clips:
+    - {fileID: 8300000, guid: 9bcaf16df8699754ca68514b804b79a8, type: 3}
+    group: 0
+    space: 0
+    volume: 1
+    pitch: 0.5
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 110
+    legacy:
+    - UIPurchase
+    clips:
+    - {fileID: 8300000, guid: 3d1ab5ee81d060d4093ca268368042df, type: 3}
+    group: 0
+    space: 0
+    volume: 0.6
+    pitch: 1.3
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 111
+    legacy:
+    - UIEnhanceSuccess
+    clips:
+    - {fileID: 8300000, guid: 2d6a7766e1f935f4d942221ebe239b42, type: 3}
+    group: 0
+    space: 0
+    volume: 0.8
+    pitch: 1.2
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 112
+    legacy:
+    - UIEnhanceFail
+    clips:
+    - {fileID: 8300000, guid: c39854b522be97f4a8942e44eaddbe58, type: 3}
+    group: 0
+    space: 0
+    volume: 0.5
+    pitch: 0.8
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 113
+    legacy:
+    - UIEquip
+    clips:
+    - {fileID: 8300000, guid: 1ae9b2ef2404fe84ea564affac19b313, type: 3}
+    group: 0
+    space: 0
+    volume: 0.7
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 114
+    legacy:
+    - UIEnter
+    clips:
+    - {fileID: 8300000, guid: 48c9fb9ec8644254fb34ce4e1a6e4c20, type: 3}
+    group: 0
+    space: 0
+    volume: 0.6
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 115
+    legacy:
+    - UIBossClear
+    clips:
+    - {fileID: 8300000, guid: b0a46386f95ac0c4a93dc43720d3af22, type: 3}
+    group: 0
+    space: 0
+    volume: 0.6
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 116
+    legacy:
+    - UIFail
+    clips:
+    - {fileID: 8300000, guid: 82f9af1e69497f94fac80da911e6e4f5, type: 3}
+    group: 0
+    space: 0
+    volume: 0.5
+    pitch: 0.7
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 117
+    legacy:
+    - UICountdown
+    clips:
+    - {fileID: 8300000, guid: 9bcaf16df8699754ca68514b804b79a8, type: 3}
+    group: 0
+    space: 0
+    volume: 1
+    pitch: 0.9
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 118
+    legacy:
+    - UIFloorClear
+    clips:
+    - {fileID: 8300000, guid: 5146db0fcbd0d5e40b254f4d6ad873b2, type: 3}
+    group: 0
+    space: 0
+    volume: 0.5
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0
+  - id: 119
+    legacy:
+    - UILoading
+    clips:
+    - {fileID: 8300000, guid: 4119f56e33ed1d844a3b22f9d92c3a90, type: 3}
+    group: 0
+    space: 0
+    volume: 0.5
+    pitch: 1
+    pitchJitter: 0
+    loop: 0
+    voices: 1
+    minInterval: 0
+    minDistance: 0
+    maxDistance: 0

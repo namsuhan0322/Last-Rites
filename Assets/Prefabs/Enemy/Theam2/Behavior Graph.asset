@@ -15,7 +15,7 @@ MonoBehaviour:
   Graphs:
   - rid: 1076259303954055376
   m_DebugInfo: {fileID: 5319552792526597682}
-  m_WasCompileWithPlaceholderNode: 1
+  m_WasCompileWithPlaceholderNode: 0
   references:
     version: 2
     RefIds:
@@ -32,8 +32,8 @@ MonoBehaviour:
           rid: 1076259303954055377
         BlackboardGroupReferences: []
         Root:
-          rid: 2739859421841850368
-        m_VersionTimestamp: 639316670497915908
+          rid: 2739859423489425408
+        m_VersionTimestamp: 639316733340580531
     - rid: 1076259303954055377
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -53,7 +53,7 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 0}
-    - rid: 2739859421841850368
+    - rid: 2739859423489425408
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -64,10 +64,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 2739859421841850369
+          rid: 2739859423489425409
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 2739859421841850369
+    - rid: 2739859423489425409
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -76,13 +76,13 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850368
+          rid: 2739859423489425408
         m_Children:
-        - rid: 2739859421841850370
-        - rid: 2739859421841850371
-        - rid: 2739859421841850372
+        - rid: 2739859423489425410
+        - rid: 2739859423489425411
+        - rid: 2739859423489425412
         m_RegisteredObservers: []
-    - rid: 2739859421841850370
+    - rid: 2739859423489425410
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -91,11 +91,11 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850369
+          rid: 2739859423489425409
         m_Children:
-        - rid: 2739859421841850373
+        - rid: 2739859423489425413
         m_RegisteredObservers: []
-    - rid: 2739859421841850371
+    - rid: 2739859423489425411
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -104,11 +104,11 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850369
+          rid: 2739859423489425409
         m_Children:
-        - rid: 2739859421841850374
+        - rid: 2739859423489425414
         m_RegisteredObservers: []
-    - rid: 2739859421841850372
+    - rid: 2739859423489425412
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -117,11 +117,11 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850369
+          rid: 2739859423489425409
         m_Children:
-        - rid: 2739859421841850375
+        - rid: 2739859423489425415
         m_RegisteredObservers: []
-    - rid: 2739859421841850373
+    - rid: 2739859423489425413
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -130,10 +130,12 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850370
-        m_Children: []
+          rid: 2739859423489425410
+        m_Children:
+        - rid: 2739859423489425416
+        - rid: 2739859423489425417
         m_RegisteredObservers: []
-    - rid: 2739859421841850374
+    - rid: 2739859423489425414
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -142,11 +144,12 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850371
+          rid: 2739859423489425411
         m_Children:
-        - rid: 2739859421841850376
+        - rid: 2739859423489425418
+        - rid: 2739859423489425419
         m_RegisteredObservers: []
-    - rid: 2739859421841850375
+    - rid: 2739859423489425415
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -155,11 +158,48 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850372
+          rid: 2739859423489425412
         m_Children:
-        - rid: 2739859421841850377
+        - rid: 2739859423489425420
+        - rid: 2739859423489425421
         m_RegisteredObservers: []
-    - rid: 2739859421841850376
+    - rid: 2739859423489425416
+      type: {class: DragonFacePlayerOnceAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 11908556950883555258
+          m_Value1: 1192989811724423389
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425413
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425417
+      type: {class: DragonRoarAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 3236352357376970898
+          m_Value1: 14146082307408161163
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425413
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425418
+      type: {class: DragonCombatIdleAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 10563008269652617428
+          m_Value1: 6291124009042055846
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425414
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425419
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -168,14 +208,32 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850374
+          rid: 2739859423489425414
         m_Children:
-        - rid: 2739859421841850378
-        - rid: 2739859421841850379
-        - rid: 2739859421841850380
-        - rid: 2739859421841850381
+        - rid: 2739859423489425422
+        - rid: 2739859423489425423
+        - rid: 2739859423489425424
+        - rid: 2739859423489425425
+        - rid: 2739859423489425426
+        - rid: 2739859423489425427
+        - rid: 2739859423489425428
+        - rid: 2739859423489425429
+        - rid: 2739859423489425430
+        - rid: 2739859423489425431
         m_RegisteredObservers: []
-    - rid: 2739859421841850377
+    - rid: 2739859423489425420
+      type: {class: DragonIdleAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 16107081716191829566
+          m_Value1: 8824885401983919166
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425415
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425421
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -184,12 +242,84 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850375
+          rid: 2739859423489425415
         m_Children:
-        - rid: 2739859421841850382
-        - rid: 2739859421841850383
+        - rid: 2739859423489425432
+        - rid: 2739859423489425433
         m_RegisteredObservers: []
-    - rid: 2739859421841850378
+    - rid: 2739859423489425422
+      type: {class: DragonMeteorAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 8493306139273830607
+          m_Value1: 15392800240129517546
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425419
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425423
+      type: {class: DragonBreathChargeAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 1853920443511758795
+          m_Value1: 2157042942820687904
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425419
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425424
+      type: {class: DragonPhase2RoarAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 9086746571329499209
+          m_Value1: 16578561565661180646
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425419
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425425
+      type: {class: DragonTailAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 4392072785605178881
+          m_Value1: 17211277595152345590
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425419
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425426
+      type: {class: DragonWingSlamAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 9120272800146931206
+          m_Value1: 12642687165011351476
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425419
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425427
+      type: {class: DragonChargeAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 5764756820475647584
+          m_Value1: 4300531821484775577
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425419
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425428
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -198,11 +328,11 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850376
+          rid: 2739859423489425419
         m_Children:
-        - rid: 2739859421841850384
+        - rid: 2739859423489425434
         m_RegisteredObservers: []
-    - rid: 2739859421841850379
+    - rid: 2739859423489425429
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -211,11 +341,11 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850376
+          rid: 2739859423489425419
         m_Children:
-        - rid: 2739859421841850385
+        - rid: 2739859423489425435
         m_RegisteredObservers: []
-    - rid: 2739859421841850380
+    - rid: 2739859423489425430
       type: {class: RandomComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -224,10 +354,14 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850376
-        m_Children: []
+          rid: 2739859423489425419
+        m_Children:
+        - rid: 2739859423489425436
+        - rid: 2739859423489425437
+        - rid: 2739859423489425438
+        - rid: 2739859423489425439
         m_RegisteredObservers: []
-    - rid: 2739859421841850381
+    - rid: 2739859423489425431
       type: {class: RandomComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -236,13 +370,18 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850376
+          rid: 2739859423489425419
         m_Children:
-        - rid: 2739859421841850386
-        - rid: 2739859421841850387
-        - rid: 2739859421841850388
+        - rid: 2739859423489425440
+        - rid: 2739859423489425441
+        - rid: 2739859423489425442
+        - rid: 2739859423489425443
+        - rid: 2739859423489425444
+        - rid: 2739859423489425445
+        - rid: 2739859423489425446
+        - rid: 2739859423489425447
         m_RegisteredObservers: []
-    - rid: 2739859421841850382
+    - rid: 2739859423489425432
       type: {class: WaitAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -251,10 +390,10 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850377
+          rid: 2739859423489425421
         SecondsToWait:
-          rid: 2739859421841850389
-    - rid: 2739859421841850383
+          rid: 2739859423489425448
+    - rid: 2739859423489425433
       type: {class: RandomComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -263,10 +402,13 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850377
-        m_Children: []
+          rid: 2739859423489425421
+        m_Children:
+        - rid: 2739859423489425449
+        - rid: 2739859423489425450
+        - rid: 2739859423489425451
         m_RegisteredObservers: []
-    - rid: 2739859421841850384
+    - rid: 2739859423489425434
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -275,10 +417,12 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850378
-        m_Children: []
+          rid: 2739859423489425428
+        m_Children:
+        - rid: 2739859423489425452
+        - rid: 2739859423489425453
         m_RegisteredObservers: []
-    - rid: 2739859421841850385
+    - rid: 2739859423489425435
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -287,10 +431,60 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850379
-        m_Children: []
+          rid: 2739859423489425429
+        m_Children:
+        - rid: 2739859423489425454
+        - rid: 2739859423489425455
         m_RegisteredObservers: []
-    - rid: 2739859421841850386
+    - rid: 2739859423489425436
+      type: {class: DragonPhase2MixedComboAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 3758145902441709401
+          m_Value1: 13005409032316516601
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425430
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425437
+      type: {class: DragonJumpAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 4622108661873369265
+          m_Value1: 14031243638794667907
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425430
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425438
+      type: {class: DragonFiveTornadoAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 10088257562841205293
+          m_Value1: 9061320679141103630
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425430
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425439
+      type: {class: DragonPhase2CrushSlamComboAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 5116619584808088453
+          m_Value1: 1843191653376737417
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425430
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425440
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -299,11 +493,71 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850381
+          rid: 2739859423489425431
         m_Children:
-        - rid: 2739859421841850390
+        - rid: 2739859423489425456
         m_RegisteredObservers: []
-    - rid: 2739859421841850387
+    - rid: 2739859423489425441
+      type: {class: DragonFiveTornadoAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 7207509197392628580
+          m_Value1: 10121599590989719098
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425431
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425442
+      type: {class: DragonWingSlamBiteSideBreathComboAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 15517724255632901536
+          m_Value1: 14813841716955456619
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425431
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425443
+      type: {class: DragonJumpAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 706717759097966076
+          m_Value1: 3785548994195263602
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425431
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425444
+      type: {class: DragonWingSlamBiteComboAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 18429431572130513388
+          m_Value1: 6920779856507717779
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425431
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425445
+      type: {class: DragonWingCrushBreathComboAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 17867851017302504578
+          m_Value1: 13955459718477288899
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425431
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425446
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -312,11 +566,11 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850381
+          rid: 2739859423489425431
         m_Children:
-        - rid: 2739859421841850391
+        - rid: 2739859423489425457
         m_RegisteredObservers: []
-    - rid: 2739859421841850388
+    - rid: 2739859423489425447
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -325,11 +579,11 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850381
+          rid: 2739859423489425431
         m_Children:
-        - rid: 2739859421841850392
+        - rid: 2739859423489425458
         m_RegisteredObservers: []
-    - rid: 2739859421841850389
+    - rid: 2739859423489425448
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -337,7 +591,91 @@ MonoBehaviour:
           m_Value1: 0
         Name: 
         m_Value: 2
-    - rid: 2739859421841850390
+    - rid: 2739859423489425449
+      type: {class: DragonPatrolAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 14445254774130781293
+          m_Value1: 7492208387102415152
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425433
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425450
+      type: {class: DragonTurnLeftAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 7544451873043359367
+          m_Value1: 14219555623286565558
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425433
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425451
+      type: {class: DragonTurnRightAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 14678719550645627514
+          m_Value1: 8588924171672834784
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425433
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425452
+      type: {class: DragonFacePlayerForFireballAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 16835198071713242980
+          m_Value1: 11745097147152969299
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425434
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425453
+      type: {class: DragonFireballAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 6813144652000264800
+          m_Value1: 9703801278517834610
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425434
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425454
+      type: {class: DragonFacePlayerForAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 4253886189725205093
+          m_Value1: 13310879889242750986
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425435
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425455
+      type: {class: DragonBiteAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 7779980970434657754
+          m_Value1: 9205309554764255310
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425435
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425456
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -346,11 +684,12 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850386
+          rid: 2739859423489425440
         m_Children:
-        - rid: 2739859421841850393
+        - rid: 2739859423489425459
+        - rid: 2739859423489425460
         m_RegisteredObservers: []
-    - rid: 2739859421841850391
+    - rid: 2739859423489425457
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -359,10 +698,12 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850387
-        m_Children: []
+          rid: 2739859423489425446
+        m_Children:
+        - rid: 2739859423489425461
+        - rid: 2739859423489425462
         m_RegisteredObservers: []
-    - rid: 2739859421841850392
+    - rid: 2739859423489425458
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -371,11 +712,24 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850388
+          rid: 2739859423489425447
         m_Children:
-        - rid: 2739859421841850394
+        - rid: 2739859423489425463
+        - rid: 2739859423489425464
         m_RegisteredObservers: []
-    - rid: 2739859421841850393
+    - rid: 2739859423489425459
+      type: {class: DragonSideJumpAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 1474401223290763765
+          m_Value1: 4334969655690453184
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425456
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425460
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -384,11 +738,48 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850390
+          rid: 2739859423489425456
         m_Children:
-        - rid: 2739859421841850395
+        - rid: 2739859423489425465
+        - rid: 2739859423489425466
         m_RegisteredObservers: []
-    - rid: 2739859421841850394
+    - rid: 2739859423489425461
+      type: {class: DragonFacePlayerForAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 7312379274392787909
+          m_Value1: 7871078951417481556
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425457
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425462
+      type: {class: DragonWingComboAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 2497982517641684741
+          m_Value1: 16940140663660714841
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425457
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425463
+      type: {class: DragonSideJumpAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 3473175663989299663
+          m_Value1: 11234054991031382026
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425458
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425464
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -397,10 +788,12 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850392
-        m_Children: []
+          rid: 2739859423489425458
+        m_Children:
+        - rid: 2739859423489425467
+        - rid: 2739859423489425468
         m_RegisteredObservers: []
-    - rid: 2739859421841850395
+    - rid: 2739859423489425465
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -409,11 +802,47 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850393
+          rid: 2739859423489425460
         m_Children:
-        - rid: 2739859421841850396
+        - rid: 2739859423489425469
         m_RegisteredObservers: []
-    - rid: 2739859421841850396
+    - rid: 2739859423489425466
+      type: {class: DragonTailAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 5629706117696603449
+          m_Value1: 8894108557516834690
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425460
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425467
+      type: {class: DragonFacePlayerForAttackAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 3806029620078774485
+          m_Value1: 13811893843694743836
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425464
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425468
+      type: {class: DragonFireBreathAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 5416499674492543341
+          m_Value1: 11708035573706194609
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425464
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425469
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -422,9 +851,35 @@ MonoBehaviour:
         Graph:
           rid: 1076259303954055376
         m_Parent:
-          rid: 2739859421841850395
-        m_Children: []
+          rid: 2739859423489425465
+        m_Children:
+        - rid: 2739859423489425470
+        - rid: 2739859423489425471
         m_RegisteredObservers: []
+    - rid: 2739859423489425470
+      type: {class: DragonFacePlayerForFireballAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 7715540276700070782
+          m_Value1: 18438685657753726676
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425469
+        Self:
+          rid: 1076259871478513896
+    - rid: 2739859423489425471
+      type: {class: DragonFireballAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 911709549651264087
+          m_Value1: 10458904767668005103
+        Graph:
+          rid: 1076259303954055376
+        m_Parent:
+          rid: 2739859423489425469
+        Self:
+          rid: 1076259871478513896
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -521,7 +976,7 @@ MonoBehaviour:
   - rid: 6659080094922310168
   - rid: 6659080284965175397
   - rid: 6659080284965175592
-  m_VersionTimestamp: 639316670497915908
+  m_VersionTimestamp: 639316733340580531
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: 5319552792526597682}
   m_RuntimeGraph: {fileID: -4209857644097750514}
@@ -554,7 +1009,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Idle
     Story: '[Self] changes to dragon idle state'
     RuntimeTypeString: DragonIdleAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -567,7 +1022,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Turn Left
     Story: '[Self] changes to dragon turn left state'
     RuntimeTypeString: DragonTurnLeftAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -580,7 +1035,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Turn Right
     Story: '[Self] changes to dragon turn right state'
     RuntimeTypeString: DragonTurnRightAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -593,7 +1048,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Sequence
     Story: 
     RuntimeTypeString: Unity.Behavior.SequenceComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -646,7 +1101,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Roar
     Story: '[Self] roars'
     RuntimeTypeString: DragonRoarAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -659,7 +1114,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Face Player Once
     Story: '[Self] faces player once'
     RuntimeTypeString: DragonFacePlayerOnceAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -672,7 +1127,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Bite
     Story: '[Self] uses bite attack'
     RuntimeTypeString: DragonBiteAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -685,7 +1140,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Face Player For Attack
     Story: '[Self] faces locked attack position'
     RuntimeTypeString: DragonFacePlayerForAttackAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -698,7 +1153,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Wing Slam
     Story: '[Self] uses wing slam'
     RuntimeTypeString: DragonWingSlamAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -711,7 +1166,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Tail Attack
     Story: '[Self] uses tail attack'
     RuntimeTypeString: DragonTailAttackAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -724,7 +1179,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Face Player For Fireball
     Story: '[Self] faces player for fireball'
     RuntimeTypeString: DragonFacePlayerForFireballAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -737,7 +1192,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Fireball
     Story: '[Self] uses fireball'
     RuntimeTypeString: DragonFireballAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -750,7 +1205,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Wing Combo
     Story: '[Self] uses left and right wing combo'
     RuntimeTypeString: DragonWingComboAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -763,7 +1218,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Jump Attack
     Story: '[Self] uses jump attack'
     RuntimeTypeString: DragonJumpAttackAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -776,7 +1231,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Wing Crush Breath Combo
     Story: '[Self] faces target, uses random wing crush combo, then breath'
     RuntimeTypeString: DragonWingCrushBreathComboAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -789,7 +1244,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Wing Slam Bite Combo
     Story: '[Self] uses random wing slams then bite'
     RuntimeTypeString: DragonWingSlamBiteComboAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -802,7 +1257,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: DragonWingSlamBiteSideBreathComboAction
     Story: uses wing slams, bite, then side breath
     RuntimeTypeString: DragonWingSlamBiteSideBreathComboAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -815,7 +1270,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Side Jump
     Story: '[Self] jumps left or right'
     RuntimeTypeString: DragonSideJumpAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -828,7 +1283,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Side Breath
     Story: '[Self] uses side breath'
     RuntimeTypeString: DragonSideBreathAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -841,7 +1296,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Fire Breath
     Story: '[Self] uses fire breath'
     RuntimeTypeString: DragonFireBreathAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -854,7 +1309,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Breath Charge
     Story: '[Self] casts breath then charges'
     RuntimeTypeString: DragonBreathChargeAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -867,7 +1322,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Phase2 Roar
     Story: '[Self] phase2 roars'
     RuntimeTypeString: DragonPhase2RoarAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -880,7 +1335,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Charge Attack
     Story: '[Self] uses charge attack'
     RuntimeTypeString: DragonChargeAttackAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -893,7 +1348,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Meteor Attack
     Story: '[Self] flies up, casts meteors, then lands with jump attack'
     RuntimeTypeString: DragonMeteorAttackAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -906,7 +1361,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Phase2 Mixed Combo
     Story: '[Self] uses right crush, left wing slam, left crush combo'
     RuntimeTypeString: DragonPhase2MixedComboAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -919,7 +1374,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Phase2 Crush Slam Combo
     Story: '[Self] uses right crush, left crush, right wing slam, left wing slam'
     RuntimeTypeString: DragonPhase2CrushSlamComboAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -932,7 +1387,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   - Name: Dragon Five Tornado
     Story: '[Self] uses five tornado attack'
     RuntimeTypeString: DragonFiveTornadoAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -945,7 +1400,7 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
-    IsPlaceholder: 1
+    IsPlaceholder: 0
   m_Blackboards: []
   m_MainBlackboardAuthoringAsset: {fileID: 3428315631554557483}
   m_CommandBuffer:
@@ -953,7 +1408,7 @@ MonoBehaviour:
   m_SubgraphsInfo: []
   m_BlackboardMissingManagedRef: 0
   m_GraphMissingManagedRef: 0
-  m_HasMissingTypeInManagedRef: 1
+  m_HasMissingTypeInManagedRef: 0
   m_EnumDependencyCache:
     Entries: []
   references:

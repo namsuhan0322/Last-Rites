@@ -28,6 +28,7 @@ public static class Program
         ShaderLookRulesTests.Register();
         SoundRulesTests.Register();
         UISoundRulesTests.Register();
+        OutlineDepthRuleTests.Register();
         return T.RunAll();
     }
 }

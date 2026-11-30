@@ -27,5 +27,7 @@
     <Compile Include="$(UnityRoot)Assets\Scripts\Sound\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- 매니저 순수 규칙 (로딩 게이지, 결정 L2) -->
     <Compile Include="$(UnityRoot)Assets\Scripts\Managers\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- 아웃라인 깊이 길 순수 규칙 (내장 패키지 Linework Lite 안 — 엔진을 쓰지 않음, game-pipeline 결정 L1-21) -->
+    <Compile Include="$(UnityRoot)Packages\dev.ameye.linework-lite\Runtime\FreeOutline\OutlineDepthRule.cs" Link="Rules\OutlineDepthRule.cs" />
   </ItemGroup>
 </Project>

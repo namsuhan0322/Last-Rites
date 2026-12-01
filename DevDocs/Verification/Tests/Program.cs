@@ -29,6 +29,7 @@ public static class Program
         SoundRulesTests.Register();
         UISoundRulesTests.Register();
         OutlineDepthRuleTests.Register();
+        HudLayoutRuleTests.Register();
         return T.RunAll();
     }
 }

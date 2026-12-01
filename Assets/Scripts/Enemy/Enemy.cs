@@ -581,7 +581,7 @@ public class Enemy : Actor
         BossClearManager bossClearManager = FindAnyObjectByType<BossClearManager>();
         if (bossClearManager != null)
         {
-            bossClearManager.ShowClearSequence();
+            bossClearManager.ShowClearSequence(this);   // [L3] 죽은 보스를 넘겨 클리어 배너에 그 보스 이름 (결정 L3-3)
         }
 
         StartCoroutine(DieRoutine());

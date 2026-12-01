@@ -15,7 +15,8 @@ using UnityEngine.UI;
 ///        클리어 패널은 씬 셋에 따로 있어 씬을 저장하지 않고 실행 중에 배너를 붙인다(HudClearBanner.ShowOn). 다시 눌러도 같은 결과 · 되돌리기는 git.
 ///        글자를 미리 더하는 까닭: 동적 글꼴은 없는 글자를 실행 중에 더하며 글꼴 파일을 바꾼다(L2 조사) — 메뉴에서 한 번에 더해 PC 가 커밋한다.
 /// [근거] game-pipeline 결정 L3-2 (새 배치 B — 사용자 "b로 하는데") · L3-3 (클리어 글 — 사용자) · L3-4 (자리 = ScreenLookRule, Claude 제안) ·
-///        L3-5 (일시정지는 메뉴 · 클리어는 Resources 배너 — Claude 제안) · L3-6 (글꼴에 "어" 더하기 — Claude 제안)
+///        L3-5 (일시정지는 메뉴 · 클리어는 Resources 배너 — Claude 제안) · L3-6 (글꼴에 "어" 더하기 — Claude 제안) ·
+///        L3-10 (테스트 후 추가 — 일시정지 정렬 A: 버튼마다 같은 너비 판 · 금테 · 간격 정돈, 사용자 "A로 하자")
 /// </summary>
 public static partial class HudLookPrefabTool
 {
@@ -32,6 +33,8 @@ public static partial class HudLookPrefabTool
     private static readonly Color Dim = new Color(0.03f, 0.03f, 0.04f, 0.75f);         // 일시정지 바탕 (옛 검정 87% → 75%)
     private static readonly Color GlowTint = new Color(1f, 1f, 1f, 0.9f);
     private static readonly Color HintColor = new Color(0.94f, 0.88f, 0.75f, 0.6f);    // 크림색 60%
+    private static readonly Color PlateColor = new Color(0f, 0f, 0f, 0.55f);            // 버튼 판 (L2 막대 바탕 그림 · 검정 55%)
+    private static readonly Color FrameColor = new Color(1f, 1f, 1f, 0.6f);             // 판 금테 (L2 막대 테두리 그림 · 60%)
 
     [MenuItem("SuHan/HudLook/3 일시정지 · 클리어 새 모양")]
     public static void ApplyScreens()
@@ -100,13 +103,15 @@ public static partial class HudLookPrefabTool
         if (dimImg == null || panelImg == null || plateImg == null || titleTmp == null || layout == null) return;
 
         // 버튼 — Buttons 바로 아래 자식 중 PopupPauseUI 가 붙은 것 (씬 · 로비 캔버스가 가리키는 그 부품)
-        var items = new List<(RectTransform btn, PopupPauseUI ui, RectTransform sel, Image unselImg, RectTransform text, TextMeshProUGUI tmp)>();
+        var items = new List<(RectTransform btn, PopupPauseUI ui, Image plate, RectTransform sel, Image unselImg, RectTransform text, TextMeshProUGUI tmp)>();
         foreach (Transform c in buttons)
         {
             var ui = c.GetComponent<PopupPauseUI>();
             if (ui == null) continue;
             var btn = AsRect(c);
             if (btn == null) return;
+            var btnPlate = Img(btn);   // 버튼 자기 그림 — 판으로 씀 (눌림 칸 · Button 의 targetGraphic)
+            if (btnPlate == null) return;
             var sel = NeedChild(btn, "Select_Image");
             var unsel = NeedChild(btn, "UnSelect_Image");
             var text = NeedChild(btn, "Text (TMP)");
@@ -120,14 +125,14 @@ public static partial class HudLookPrefabTool
                 Missing.Add(PathOf(btn) + " (PopupPauseUI 의 Select_Bg · UnSelect_Bg 가 Select_Image · UnSelect_Image 가 아님)");
                 return;
             }
-            items.Add((btn, ui, sel, unselImg, text, tmp));
+            items.Add((btn, ui, btnPlate, sel, unselImg, text, tmp));
         }
         if (items.Count != 4)
         {
             Missing.Add($"{PathOf(buttons)} (PopupPauseUI 버튼 {items.Count}개 — 4개여야 함)");
             return;
         }
-        foreach (var sp in new[] { SpSelectedLine, SpGlow })   // 그림도 고치기 전에 확인
+        foreach (var sp in new[] { SpSelectedLine, SpGlow, SpBarBg, SpFrame })   // 그림도 고치기 전에 확인
         {
             if (AssetDatabase.LoadAssetAtPath<Sprite>(sp) != null) continue;
             Missing.Add(sp);
@@ -152,26 +157,39 @@ public static partial class HudLookPrefabTool
         SetImage(deco, SpSelectedLine, Color.white, preserveAspect: false);
         deco.SetSiblingIndex(title.GetSiblingIndex() + 1);
 
-        // 버튼 묶음 — 윗변 고정 · 높이 = 버튼 수 x 84, 세로 줄 맞춤이 위에서부터 간격 0 으로 놓음 (씬의 버튼 자리 덮어쓰기도 줄 맞춤이 다시 정함)
+        // 버튼 묶음 — 윗변 고정 · 높이 = 판 수 x 66 + 판 사이 18, 세로 줄 맞춤이 위에서부터 간격 18 로 놓음 (씬의 버튼 자리 덮어쓰기도 줄 맞춤이 다시 정함)
         SetBox(buttons, ScreenLookRule.PauseButtons(items.Count));
         layout.padding = new RectOffset(0, 0, 0, 0);
-        layout.spacing = 0f;
+        layout.spacing = ScreenLookRule.PauseButtonGap;
         layout.childAlignment = TextAnchor.UpperCenter;
         layout.childControlWidth = false;
         layout.childControlHeight = false;
         layout.childForceExpandWidth = false;
         layout.childForceExpandHeight = false;
+        var plateSprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpBarBg);   // 위에서 확인한 그림
         foreach (var it in items)
         {
             it.btn.sizeDelta = new Vector2(ScreenLookRule.PauseButtonWidth, ScreenLookRule.PauseButtonHeight);   // 자리는 줄 맞춤이 정함 (HudLayoutFit 목록에 넣지 않음)
             it.btn.localScale = Vector3.one;
             _changed++;
+            // 판 = 버튼 자기 그림 (옛 알파 0 그림) — 눌림 칸이라 raycastTarget 은 켠 채 (SetImage 는 끄므로 쓰지 않음)
+            it.plate.sprite = plateSprite;
+            it.plate.type = Image.Type.Simple;
+            it.plate.color = PlateColor;
+            it.plate.preserveAspect = false;
+            it.plate.raycastTarget = true;
             Stretch(it.sel, new Vector2(-ScreenLookRule.PauseGlowPadX, -ScreenLookRule.PauseGlowPadY), new Vector2(ScreenLookRule.PauseGlowPadX, ScreenLookRule.PauseGlowPadY));
             SetImage(it.sel, SpGlow, GlowTint, preserveAspect: false);
-            it.sel.SetAsFirstSibling();    // 빛이 글자 뒤
+            it.sel.SetAsFirstSibling();    // 빛이 판 위 · 금테 · 글자 뒤
+            var frame = Child(it.btn, "HudPauseFrame", typeof(Image));
+            if (frame == null || Img(frame) == null) return;
+            Stretch(frame, new Vector2(-ScreenLookRule.PauseFramePad, -ScreenLookRule.PauseFramePad), new Vector2(ScreenLookRule.PauseFramePad, ScreenLookRule.PauseFramePad));
+            SetImage(frame, SpFrame, FrameColor, preserveAspect: false);
+            frame.SetSiblingIndex(it.sel.GetSiblingIndex() + 1);
             it.unselImg.enabled = false;   // 옛 비활성 틀 — 그림만 끔 (PopupPauseUI 가 오브젝트를 켜고 끄는 것은 그대로)
             Stretch(it.text, Vector2.zero, Vector2.zero);
-            SetText(it.tmp, 42f, TextAlignmentOptions.Center, Cream);
+            it.text.SetAsLastSibling();    // 글자가 맨 위
+            SetText(it.tmp, 40f, TextAlignmentOptions.Center, Cream);
             it.tmp.characterSpacing = 6f;
             it.ui.label = it.tmp;          // 고른 칸 글자는 금색 (PopupPauseUI.SetSelectedState)
             it.ui.labelNormal = Cream;

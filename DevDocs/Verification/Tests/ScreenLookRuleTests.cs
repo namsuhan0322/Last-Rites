@@ -1,6 +1,6 @@
 ﻿/// <summary>
 /// [역할] 일시정지 · 클리어 화면 규칙 테스트: ScreenLookRule (글 · 칸 자리 · 겹침 · 화면 안 · 차례 · 클리어 위 작은 줄).
-/// [근거] game-pipeline 결정 L3-2 (새 배치 B) · L3-3 (클리어 글) · L3-4 (자리 숫자 = 시안 B)
+/// [근거] game-pipeline 결정 L3-2 (새 배치 B) · L3-3 (클리어 글) · L3-4 (자리 숫자 = 시안 B) · L3-10 (일시정지 정렬 A — 테스트 후 추가)
 /// </summary>
 public static class ScreenLookRuleTests
 {
@@ -29,7 +29,7 @@ public static class ScreenLookRuleTests
             }
             // 대조 — 장식 선을 제목 자리에 두면 한 쌍이 겹치고 "제목이 선 위" 가 거짓 (차례 검사가 늘 참이어도 통과하지 않게)
             var m = ScreenLookRule.PauseMain(1080f);
-            var lineAtTitle = new HudLayoutRule.Box("PauseLine", 0.5f, 0.5f, 0.5f, 0.5f, 0f, 210f, 440f, 36f);
+            var lineAtTitle = new HudLayoutRule.Box("PauseLine", 0.5f, 0.5f, 0.5f, 0.5f, 0f, 225f, 520f, 36f);
             T.Equal(1, HudLayoutRule.OverlapPairs(new[] { ScreenLookRule.PauseTitleBox, lineAtTitle }, m).Count, "제목 자리의 선은 한 쌍");
             T.False(P(ScreenLookRule.PauseTitleBox, m).YMin >= P(lineAtTitle, m).YMax, "제목 자리의 선은 제목 아래가 아님");
         });
@@ -70,35 +70,65 @@ public static class ScreenLookRuleTests
             var old = new HudLayoutRule.Box("OldDim", 0.5f, 0.5f, 0.5f, 0.5f, 0f, 0f, 1920f, 1080f);
             T.False(HudLayoutRule.Inside(HudLayoutRule.Canvas(1200f), P(old, ScreenLookRule.PauseMain(1200f))), "1920 x 1080 은 16:10 을 다 못 덮음");
         });
-        T.Add("S4 일시정지(L3-4): 버튼 칸 넷 — 84 간격 · 묶음 안 · 서로 맞닿음 · 자리 숫자", () =>
+        T.Add("S4 일시정지(L3-10): 버튼 판 넷 — 66 판 · 84 간격 · 묶음 안 · 자리 숫자", () =>
         {
             var g = ScreenLookRule.PauseButtons(4);
-            T.Near(-74f, g.Y, 0.001f, "버튼 묶음 가운데 y (윗변 94 · 높이 336)");
-            T.Near(336f, g.H, 0.001f, "버튼 묶음 높이 = 4 x 84");
+            T.Near(-42f, g.Y, 0.001f, "버튼 묶음 가운데 y (윗변 117 · 높이 318)");
+            T.Near(318f, g.H, 0.001f, "버튼 묶음 높이 = 4 x 66 + 3 x 18");
             T.Near(520f, g.W, 0.001f, "버튼 묶음 너비");
+            T.Near(84f, ScreenLookRule.PauseButtonPitch, 0.001f, "판 가운데 사이 84");
             var three = ScreenLookRule.PauseButtons(3);
-            T.Near(94f, three.Y + three.H / 2f, 0.001f, "버튼 셋이어도 윗변 94 그대로");
+            T.Near(117f, three.Y + three.H / 2f, 0.001f, "판 셋이어도 윗변 117 그대로");
+            T.Near(234f, three.H, 0.001f, "판 셋 높이 = 3 x 66 + 2 x 18");
             var main = ScreenLookRule.PauseMain(1080f);
             var group = P(g, main);
-            float[] centers = { 52f, -32f, -116f, -200f };
+            float[] centers = { 84f, 0f, -84f, -168f };
             for (int i = 0; i < 4; i++)
             {
                 var b = ScreenLookRule.PauseButton(i);
-                T.Near(centers[i], b.Y, 0.001f, $"버튼 {i} 가운데 y");
-                var r = P(b, main);
-                T.True(HudLayoutRule.Inside(r, group), $"버튼 {i} 이 묶음 안");
-                if (i < 3)
-                {
-                    var next = P(ScreenLookRule.PauseButton(i + 1), main);
-                    T.Near(r.YMin, next.YMax, 0.001f, $"버튼 {i} 아랫변 = 버튼 {i + 1} 윗변 (간격 0)");
-                }
+                T.Near(centers[i], b.Y, 0.001f, $"판 {i} 가운데 y");
+                T.Near(66f, b.H, 0.001f, $"판 {i} 높이");
+                T.True(HudLayoutRule.Inside(P(b, main), group), $"판 {i} 이 묶음 안");
             }
-            // 화면 사각형 숫자 (16:9) — 제목 660 ~ 1260 · 705 ~ 795, 안내 660 ~ 1260 · 200 ~ 240
+            // 화면 사각형 숫자 (16:9) — 제목 660 ~ 1260 · 725 ~ 805, 안내 275 ~ 315
             var title = P(ScreenLookRule.PauseTitleBox, main);
             T.Near(660f, title.XMin, 0.001f, "제목 XMin"); T.Near(1260f, title.XMax, 0.001f, "제목 XMax");
-            T.Near(705f, title.YMin, 0.001f, "제목 YMin"); T.Near(795f, title.YMax, 0.001f, "제목 YMax");
+            T.Near(725f, title.YMin, 0.001f, "제목 YMin"); T.Near(805f, title.YMax, 0.001f, "제목 YMax");
             var hint = P(ScreenLookRule.PauseHintBox, main);
-            T.Near(200f, hint.YMin, 0.001f, "안내 YMin"); T.Near(240f, hint.YMax, 0.001f, "안내 YMax");
+            T.Near(275f, hint.YMin, 0.001f, "안내 YMin"); T.Near(315f, hint.YMax, 0.001f, "안내 YMax");
+        });
+        T.Add("S8 일시정지 정렬(L3-10): 선 · 판 넷의 양 끝이 같은 세로 줄 · 판 사이 18 · 무리 간격 24 (제목–선 8)", () =>
+        {
+            foreach (float h in Heights)
+            {
+                var main = ScreenLookRule.PauseMain(h);
+                var line = P(ScreenLookRule.PauseLine, main);
+                var title = P(ScreenLookRule.PauseTitleBox, main);
+                var group = P(ScreenLookRule.PauseButtons(4), main);
+                var hint = P(ScreenLookRule.PauseHintBox, main);
+                for (int i = 0; i < 4; i++)
+                {
+                    var b = P(ScreenLookRule.PauseButton(i), main);
+                    T.Near(line.XMin, b.XMin, 0.001f, $"세로 {h} 판 {i} 왼쪽 끝 = 선 왼쪽 끝");
+                    T.Near(line.XMax, b.XMax, 0.001f, $"세로 {h} 판 {i} 오른쪽 끝 = 선 오른쪽 끝");
+                    if (i < 3)
+                    {
+                        var next = P(ScreenLookRule.PauseButton(i + 1), main);
+                        T.Near(ScreenLookRule.PauseButtonGap, b.YMin - next.YMax, 0.001f, $"세로 {h} 판 {i} 과 {i + 1} 사이 18");
+                    }
+                }
+                T.Near(ScreenLookRule.PauseTitleLineGap, title.YMin - line.YMax, 0.001f, $"세로 {h} 제목–선 8");
+                T.Near(ScreenLookRule.PauseGroupGap, line.YMin - group.YMax, 0.001f, $"세로 {h} 선–버튼 24");
+                T.Near(ScreenLookRule.PauseGroupGap, group.YMin - hint.YMax, 0.001f, $"세로 {h} 버튼–안내 24");
+                T.Near((title.XMin + title.XMax) / 2f, (line.XMin + line.XMax) / 2f, 0.001f, $"세로 {h} 제목 · 선 가로 가운데 같음");
+            }
+            T.Near(24f, ScreenLookRule.PauseGroupGap, 0.001f, "무리 간격 24");
+            T.Near(8f, ScreenLookRule.PauseTitleLineGap, 0.001f, "제목–선 8");
+            T.Near(18f, ScreenLookRule.PauseButtonGap, 0.001f, "판 사이 18");
+            // 대조 — 처음 판의 선 (너비 440) 은 판 (520) 과 양 끝이 다름 (끝 검사가 늘 참이어도 통과하지 않게)
+            var m = ScreenLookRule.PauseMain(1080f);
+            var oldLine = P(new HudLayoutRule.Box("OldLine", 0.5f, 0.5f, 0.5f, 0.5f, 0f, 142f, 440f, 36f), m);
+            T.False(System.Math.Abs(oldLine.XMin - P(ScreenLookRule.PauseButton(0), m).XMin) < 0.001f, "너비 440 선은 판 왼쪽 끝과 다름");
         });
         T.Add("S5 클리어 배너(L3-4): 위 작은 줄 → 클리어 → 장식 선 차례 · 겹침 0 · 배너 안 · 화면 안", () =>
         {

@@ -30,12 +30,22 @@ public class BossClearManager : MonoBehaviour
         if (clearPanel != null) clearPanel.SetActive(false);
     }
 
-    public void ShowClearSequence()
+    // [L3] 클리어 배너 위 작은 줄 — 부를 때 그 보스로 바로 정해 루틴에 넘김 (대기 중에 보스가 지워져도 그대로, 결정 L3-3)
+    // 클리어 연출은 한 번만 — 연출 중에 다시 불리면 루틴을 더 시작하지 않음 (첫 부름의 이름이 그대로 · 로비 이동도 한 번, 관문 1 판 2 지적)
+    private bool _clearing;
+
+    public void ShowClearSequence() => ShowClearSequence(null);   // 옛 부름 (인자 없음) 그대로 — 보스 이름 줄만 끔
+
+    public void ShowClearSequence(Enemy boss)
     {
-        StartCoroutine(ClearRoutine());
+        if (_clearing) return;
+        _clearing = true;
+        // EnemyData 의 .name = 에셋 파일 이름 (L2 BossHealthUI 와 같음) — 테마 씬에서 이 부름에 닿는 적은 보스뿐 (씬에 보스 하나 · 적을 만드는 부품 없음)
+        string subtitle = ScreenLookRule.ClearSubtitle(false, boss != null && boss.data != null ? ((Object)boss.data).name : null);
+        StartCoroutine(ClearRoutine(subtitle));
     }
 
-    private IEnumerator ClearRoutine()
+    private IEnumerator ClearRoutine(string subtitle)
     {
         yield return new WaitForSeconds(startDelay);
 
@@ -43,6 +53,8 @@ public class BossClearManager : MonoBehaviour
 
         SoundFx.PlayUI(SoundId.UIBossClear);
         clearPanel.SetActive(true);
+        // [L3] 새 클리어 배너 — 메뉴 3 이 만든 Resources 프리팹 (없으면 옛 글 그대로, 결정 L3-5)
+        HudClearBanner.ShowOn(clearPanel, subtitle);
         canvasGroup.alpha = 0f;
         panelTransform.localScale = Vector3.one * startScale;
 

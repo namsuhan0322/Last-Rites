@@ -12,13 +12,14 @@ using UnityEngine.UI;
 ///        자리 · 그림 · 글자만 배치 규칙(HudLayoutRule)대로 바꾸고, 없는 칸(초상 틀 · 무기 그림 · 키 글자 판 · V 금테 · 보스 이름 · 장식)만 새로 만든다.
 ///        바꾼 자리는 뿌리의 HudLayoutFit 목록에도 적어 — 씬이 덮어쓴 자리(뿌리 · Thema2 보스바 자식)를 실행 중에 이긴다.
 ///        메뉴 "SuHan/HudLook/2 보스 러시 타이머": BossRushScene 의 타이머 상자를 오른쪽 위로 옮기고 시계 그림을 더한다.
+///        메뉴 "SuHan/HudLook/3 일시정지 · 클리어 새 모양" 은 같은 클래스의 다른 파일 (HudLookScreenTool.cs — 도움 함수를 함께 씀, L3).
 /// [이유] 씬 다섯 곳의 UICooldown · PlayerHUD · BossHealthUI 가 프리팹 안 오브젝트를 직접 가리키므로, 오브젝트를 새로 만들면 연결이 끊긴다 —
 ///        이름으로 찾아 값만 고친다. 다시 눌러도 같은 결과(새 칸은 없을 때만 만듦). 되돌리기는 git(PC 에서 변경 버리기).
 ///        에셋은 에디터 메뉴로만 고친다(작업 규칙 9장). 그림은 지금 UI 전체가 쓰는 GUI 묶음 그대로(새 그림 없음).
 /// [근거] game-pipeline 결정 L2-1 (시안 B — 사용자 "B로 하자") · L2-2 (에디터 메뉴로 프리팹 고치기 · 있는 오브젝트 유지 — Claude 제안) ·
 ///        L2-3 (자리는 HudLayoutFit 이 실행 중에 다시 넣음) · L2-4 (자리 숫자) · L2-8 (그림 · 글자 크기 — 시안 B)
 /// </summary>
-public static class HudLookPrefabTool
+public static partial class HudLookPrefabTool
 {
     public const string PlayerPrefab = "Assets/Prefabs/UI/PlayerState.prefab";
     public const string BossPrefab = "Assets/Prefabs/UI/Enemy_HpBar.prefab";

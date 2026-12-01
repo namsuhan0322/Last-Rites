@@ -37,6 +37,8 @@ public class BossRushClearManager : MonoBehaviour
 
         SoundFx.PlayUI(SoundId.UIBossClear);
         clearPanel.SetActive(true);
+        // [L3] 새 클리어 배너 — 위 작은 줄 "보스 러시" (메뉴 3 이 만든 Resources 프리팹 — 없으면 옛 글 그대로, 결정 L3-5)
+        HudClearBanner.ShowOn(clearPanel, ScreenLookRule.ClearSubtitle(true, null));
         if (canvasGroup != null) canvasGroup.alpha = 0f;
         if (panelTransform != null) panelTransform.localScale = Vector3.one * startScale;
 

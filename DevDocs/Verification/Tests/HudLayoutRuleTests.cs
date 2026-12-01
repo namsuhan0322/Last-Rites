@@ -147,6 +147,18 @@ public static class HudLayoutRuleTests
             T.False(HudLayoutRule.Overlaps(icon, bar), "아이콘 ↔ 막대");
             T.True(name.YMin >= bar.YMax, "이름이 막대 위");
         });
+        T.Add("H11 보스 숫자(L2 ①-2): 현재 HP · \"/\" · 최대 HP 는 막대 안에서 왼쪽부터 차례로 붙음 (사이 2) · 최대 HP 칸은 60 이상", () =>
+        {
+            var bar = HudLayoutRule.Place(HudLayoutRule.BossBar, HudLayoutRule.Place(HudLayoutRule.BossRoot, HudLayoutRule.Canvas(1080f)));
+            var cur = HudLayoutRule.Place(HudLayoutRule.BossCurrent, bar);
+            var div = HudLayoutRule.Place(HudLayoutRule.BossDivider, bar);
+            var max = HudLayoutRule.Place(HudLayoutRule.BossMax, bar);
+            foreach (var r in new[] { cur, div, max })
+                T.True(HudLayoutRule.Inside(r, bar), "숫자 칸이 막대 안");
+            T.Near(2f, div.XMin - cur.XMax, 0.001f, "현재 HP 와 \"/\" 사이");
+            T.Near(2f, max.XMin - div.XMax, 0.001f, "\"/\" 와 최대 HP 사이 (처음 판은 70 남짓 벌어짐)");
+            T.True(max.XMax - max.XMin >= 60f, "최대 HP 칸이 \"999,999\" 를 담음");
+        });
         T.Add("B1 보스 이름(L2-5): Thema1Boss · BR_Thema1Boss → 늑대의 왕, DragonBoss · BR_DragonBoss → 빙결의 용", () =>
         {
             T.Equal("늑대의 왕", BossNameRule.DisplayName("Thema1Boss"), "테마1");

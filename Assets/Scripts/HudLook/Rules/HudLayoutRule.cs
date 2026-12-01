@@ -62,6 +62,11 @@ public static class HudLayoutRule
     // 보스 아이콘 — 지금 씬들이 보스바의 "Image" 칸에 넣는 그림 (Thema1 · Thema2 Boss Icon) 을 막대 왼쪽 끝에 그대로 둠
     public static readonly Box BossIcon = new Box("BossIcon", 0.5f, 1f, 0.5f, 0.5f, -455f, -53f, 72f, 72f);
     public static readonly Box[] BossBoxes = { BossName, BossBar, BossOrnament, BossIcon };
+    // 보스 숫자 세 칸 — BossBar 사각형 안 (기준점 오른쪽 가운데): 현재 HP 오른쪽 맞춤 · "/" 가운데 · 최대 HP 왼쪽 맞춤 — "8285 / 9000" 으로 붙여 읽힘
+    // (처음 판은 최대 HP 를 110 칸 오른쪽 끝 -10 에 오른쪽 맞춤으로 붙여 "/" 와 사이가 70 남짓 벌어졌다 — L2 ①-2, 테스트 후 추가)
+    public static readonly Box BossCurrent = new Box("BossCurrent", 1f, 0.5f, 1f, 0.5f, -86f, 0f, 110f, 26f);
+    public static readonly Box BossDivider = new Box("BossDivider", 1f, 0.5f, 0.5f, 0.5f, -78f, 0f, 12f, 26f);
+    public static readonly Box BossMax = new Box("BossMax", 1f, 0.5f, 0f, 0.5f, -70f, 0f, 64f, 26f);
 
     // ── 보스 러시 타이머 (보스 러시 씬의 오른쪽 위 상자) ──
     public static readonly Box Timer = new Box("Timer", 1f, 1f, 1f, 1f, -30f, -30f, 230f, 62f);

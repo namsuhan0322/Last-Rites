@@ -364,9 +364,9 @@ public static class HudLookPrefabTool
 
         Anchor(group, new Vector2(bb.AnchorX, bb.AnchorY), new Vector2(bb.PivotX, bb.PivotY), new Vector2(bb.X, bb.Y), new Vector2(bb.W, bb.H));
         group.SetAsLastSibling();
-        BossNumber(group, "HP_Max", -10f, 110f, TextAlignmentOptions.Right);
-        BossNumber(group, "HP_Divider", -122f, 14f, TextAlignmentOptions.Center);
-        BossNumber(group, "HP_Current", -138f, 110f, TextAlignmentOptions.Right);
+        BossNumber(group, "HP_Max", HudLayoutRule.BossMax, TextAlignmentOptions.Left);            // ①-2 — "/" 바로 뒤에 붙임
+        BossNumber(group, "HP_Divider", HudLayoutRule.BossDivider, TextAlignmentOptions.Center);
+        BossNumber(group, "HP_Current", HudLayoutRule.BossCurrent, TextAlignmentOptions.Right);
 
         // 아이콘은 그림을 그대로 두고 자리만 막대 왼쪽 끝으로
         SetBox(icon, HudLayoutRule.BossIcon);
@@ -375,12 +375,12 @@ public static class HudLookPrefabTool
         img.raycastTarget = false;
     }
 
-    private static void BossNumber(RectTransform group, string name, float x, float w, TextAlignmentOptions align)
+    private static void BossNumber(RectTransform group, string name, HudLayoutRule.Box box, TextAlignmentOptions align)
     {
         var t = NeedChild(group, name);
         var tmp = t != null ? Tmp(t) : null;
         if (tmp == null) return;
-        Anchor(t, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(x, 0f), new Vector2(w, HudLayoutRule.BossBar.H));
+        SetBox(t, box);   // 자리 = 배치 규칙 표 (HP_Text_Group 은 보스 막대와 같은 사각형) — L2 ①-2
         SetText(tmp, 17f, align, Color.white);
     }
 

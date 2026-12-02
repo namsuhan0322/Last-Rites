@@ -1,6 +1,7 @@
 ﻿/// <summary>
-/// [역할] 일시정지 · 클리어 화면 규칙 테스트: ScreenLookRule (글 · 칸 자리 · 겹침 · 화면 안 · 차례 · 클리어 위 작은 줄).
-/// [근거] game-pipeline 결정 L3-2 (새 배치 B) · L3-3 (클리어 글) · L3-4 (자리 숫자 = 시안 B) · L3-10 (일시정지 정렬 A — 테스트 후 추가)
+/// [역할] 일시정지 · 클리어 · 메인 메뉴 · 로딩 화면 규칙 테스트: ScreenLookRule (글 · 칸 자리 · 겹침 · 화면 안 · 차례 · 클리어 위 작은 줄 · 정렬).
+/// [근거] game-pipeline 결정 L3-2 (새 배치 B) · L3-3 (클리어 글) · L3-4 (자리 숫자 = 시안 B) · L3-10 (일시정지 정렬 A — 테스트 후 추가) ·
+///        L4-3 (메인 메뉴 · 로딩 시안 B — 글만 · 가운데 한 축) · L4-4 (메인 버튼 글) · L4-5 (메인 · 로딩 자리 숫자)
 /// </summary>
 public static class ScreenLookRuleTests
 {
@@ -8,6 +9,9 @@ public static class ScreenLookRuleTests
     private static readonly float[] Heights = { 1080f, 1200f, 1920f * 9f / 21f };
 
     private static HudLayoutRule.Rect P(HudLayoutRule.Box box, HudLayoutRule.Rect parent) => HudLayoutRule.Place(box, parent);
+
+    /// 사각형을 좌우 x · 위아래 y 만큼 넓힘 (고른 칸 빛)
+    private static HudLayoutRule.Rect Grow(HudLayoutRule.Rect r, float x, float y) => new HudLayoutRule.Rect(r.XMin - x, r.YMin - y, r.XMax + x, r.YMax + y);
 
     public static void Register()
     {
@@ -168,6 +172,87 @@ public static class ScreenLookRuleTests
             foreach (string s in new[] { ScreenLookRule.PauseTitle, ScreenLookRule.PauseHint, ScreenLookRule.ClearTitle, ScreenLookRule.BossRushSubtitle, BossNameRule.WolfKing, BossNameRule.FrostDragon })
                 T.True(ScreenLookRule.RequiredText.Contains(s), $"글꼴 확인 글에 \"{s}\"");
             T.True(ScreenLookRule.RequiredText.IndexOf('어') >= 0, "\"어\" (지금 글꼴에 없는 글자) 가 확인 글에 있음");
+        });
+        T.Add("S9 메인 메뉴(L4-5): 버튼 셋 — 한 세로 줄 · 가운데 사이 84 (칸 사이 18) · 로고 아래 · 고른 칸 빛까지 화면 안 · 금장식 선은 빛 안", () =>
+        {
+            foreach (float h in Heights)
+            {
+                var canvas = HudLayoutRule.Canvas(h);   // Main 은 캔버스 가운데 100 x 100 — 가운데 기준 칸은 캔버스 가운데와 같은 자리
+                float mid = h / 2f;
+                for (int i = 0; i < 3; i++)
+                {
+                    var b = P(ScreenLookRule.MenuButton(i), canvas);
+                    T.Near(780f, b.XMin, 0.001f, $"세로 {h} 버튼 {i} 왼쪽 끝 780 (가운데 축 · 너비 360)");
+                    T.Near(1140f, b.XMax, 0.001f, $"세로 {h} 버튼 {i} 오른쪽 끝 1140");
+                    T.Near(66f, b.YMax - b.YMin, 0.001f, $"세로 {h} 버튼 {i} 높이 66");
+                    var glow = Grow(b, ScreenLookRule.MenuGlowPadX, ScreenLookRule.MenuGlowPadY);
+                    T.Near(420f, glow.XMax - glow.XMin, 0.001f, $"세로 {h} 버튼 {i} 빛 너비 420");
+                    T.Near(100f, glow.YMax - glow.YMin, 0.001f, $"세로 {h} 버튼 {i} 빛 높이 100");
+                    T.True(HudLayoutRule.Inside(glow, canvas), $"세로 {h} 버튼 {i} 고른 칸 빛 화면 밖");
+                    T.True(glow.YMax <= mid + ScreenLookRule.MenuLogoBottom, $"세로 {h} 버튼 {i} 빛이 로고 아래 끝보다 아래");
+                    var line = P(ScreenLookRule.MenuLine, b);
+                    T.True(HudLayoutRule.Inside(line, glow), $"세로 {h} 버튼 {i} 금장식 선이 빛 안");
+                    if (i < 2)
+                    {
+                        var next = P(ScreenLookRule.MenuButton(i + 1), canvas);
+                        T.Near(84f, (b.YMin + b.YMax) / 2f - (next.YMin + next.YMax) / 2f, 0.001f, $"세로 {h} 버튼 {i} 과 {i + 1} 가운데 사이 84");
+                        T.Near(18f, b.YMin - next.YMax, 0.001f, $"세로 {h} 버튼 {i} 과 {i + 1} 칸 사이 18");
+                        T.False(HudLayoutRule.Overlaps(line, next), $"세로 {h} 버튼 {i} 금장식 선이 다음 버튼과 겹침");
+                    }
+                }
+            }
+            T.Near(-186f, ScreenLookRule.MenuButton(0).Y, 0.001f, "시작하기 y");
+            T.Near(-270f, ScreenLookRule.MenuButton(1).Y, 0.001f, "설정 y (묶음 가운데)");
+            T.Near(-354f, ScreenLookRule.MenuButton(2).Y, 0.001f, "나가기 y");
+            // 대조 — 묶음 가운데를 -300 에 두면 21:9 (세로 약 823) 에서 나가기 (-384) 빛이 화면 밖 (그래서 -270)
+            float wide = 1920f * 9f / 21f;
+            var low = new HudLayoutRule.Box("Low", 0.5f, 0.5f, 0.5f, 0.5f, 0f, -384f, ScreenLookRule.MenuButtonWidth, ScreenLookRule.MenuButtonHeight);
+            var lowGlow = Grow(P(low, HudLayoutRule.Canvas(wide)), ScreenLookRule.MenuGlowPadX, ScreenLookRule.MenuGlowPadY);
+            T.False(HudLayoutRule.Inside(lowGlow, HudLayoutRule.Canvas(wide)), "-384 의 나가기 빛은 21:9 화면 밖");
+        });
+        T.Add("S10 로딩(L4-5): 그림 → 팁 → 막대 → % 차례 · 간격 30 / 50 / 14 · 한 세로 축 · 팁 양 끝 = 막대 양 끝 · 화면 안", () =>
+        {
+            foreach (float h in Heights)
+            {
+                var canvas = HudLayoutRule.Canvas(h);
+                var img = P(ScreenLookRule.LoadImage, canvas);
+                var tip = P(ScreenLookRule.LoadTip, canvas);
+                var bar = P(ScreenLookRule.LoadBar, canvas);
+                var pct = P(ScreenLookRule.LoadPercent, canvas);
+                T.Near(30f, img.YMin - tip.YMax, 0.001f, $"세로 {h} 그림–팁 30");
+                T.Near(50f, tip.YMin - bar.YMax, 0.001f, $"세로 {h} 팁–막대 50");
+                T.Near(14f, bar.YMin - pct.YMax, 0.001f, $"세로 {h} 막대–% 14");
+                T.Near(410f, bar.XMin, 0.001f, $"세로 {h} 막대 왼쪽 끝 410 (너비 1100)");
+                T.Near(1510f, bar.XMax, 0.001f, $"세로 {h} 막대 오른쪽 끝 1510");
+                var pairs = HudLayoutRule.OverlapPairs(ScreenLookRule.LoadBoxes, canvas);
+                T.Equal(0, pairs.Count, $"세로 {h} 겹침: {string.Join(", ", pairs)}");
+                foreach (var box in ScreenLookRule.LoadBoxes)
+                {
+                    var r = P(box, canvas);
+                    T.Near(960f, (r.XMin + r.XMax) / 2f, 0.001f, $"세로 {h} · {box.Id} 가로 가운데 (한 세로 축)");
+                    T.True(HudLayoutRule.Inside(r, canvas), $"세로 {h} · {box.Id} 화면 밖");
+                }
+                T.Near(bar.XMin, tip.XMin, 0.001f, $"세로 {h} 팁 왼쪽 끝 = 막대 왼쪽 끝");
+                T.Near(bar.XMax, tip.XMax, 0.001f, $"세로 {h} 팁 오른쪽 끝 = 막대 오른쪽 끝");
+                T.Near(h / 2f, (img.YMax + pct.YMin) / 2f, 0.001f, $"세로 {h} 쌓은 무리 (그림 위 ~ % 아래) 가 캔버스 세로 가운데");
+            }
+            var ids = string.Join(",", System.Linq.Enumerable.Select(ScreenLookRule.LoadBoxes, b => b.Id));
+            T.Equal("LoadImage,LoadTip,LoadBar,LoadPercent", ids, "로딩 칸 넷이 위에서 아래 차례로 한 번씩");
+            // 대조 — 옛 팁 칸 (가운데에서 오른쪽 17 · 너비 970) 은 가로 가운데 · 양 끝이 막대와 다르고,
+            //        시안 그대로의 그림 상자 (640 x 480 · 가운데 위 190) 는 21:9 에서 화면 밖 (그래서 높이 440 · 가운데 위 134)
+            var c = HudLayoutRule.Canvas(1080f);
+            var oldTip = P(new HudLayoutRule.Box("OldTip", 0.5f, 0.5f, 0.5f, 0.5f, 17f, -218f, 970.1204f, 50f), c);
+            T.False(System.Math.Abs((oldTip.XMin + oldTip.XMax) / 2f - 960f) < 0.001f, "옛 팁 칸은 가운데 축에서 17 벗어남");
+            T.False(System.Math.Abs(oldTip.XMin - P(ScreenLookRule.LoadBar, c).XMin) < 0.001f, "옛 팁 칸 왼쪽 끝은 막대와 다름");
+            float wide = 1920f * 9f / 21f;
+            var mockImg = new HudLayoutRule.Box("MockImage", 0.5f, 0.5f, 0.5f, 0.5f, 0f, 190f, 640f, 480f);
+            T.False(HudLayoutRule.Inside(P(mockImg, HudLayoutRule.Canvas(wide)), HudLayoutRule.Canvas(wide)), "시안 그림 상자 (위 190 · 높이 480) 는 21:9 화면 밖");
+        });
+        T.Add("S11 메인 메뉴 글(L4-4): 버튼 글 셋 차례 · 글꼴 확인 글에 들어 있음", () =>
+        {
+            T.Equal("시작하기,설정,나가기", string.Join(",", ScreenLookRule.MenuLabels), "버튼 글 (GameStart · Setting · Quit 차례)");
+            foreach (string s in ScreenLookRule.MenuLabels)
+                T.True(ScreenLookRule.RequiredText.Contains(s), $"글꼴 확인 글에 \"{s}\"");
         });
     }
 }

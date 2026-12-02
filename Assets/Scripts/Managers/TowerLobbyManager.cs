@@ -157,7 +157,7 @@ public class TowerLobbyManager : MonoBehaviour
             confirmBtnText.text = "확인";
 
         if (cancelBtnText != null)
-            cancelBtnText.text = "나가기";
+            cancelBtnText.text = ScreenLookRule.HintClose;   // 팝업 표시 [Esc] 닫기 — 다른 로비 팝업과 같은 글 (옛 "나가기", game-pipeline 결정 L5-6)
 
         TowerFloorSO data = _currentSelectedSlot.myData;
 

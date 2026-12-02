@@ -1,7 +1,8 @@
 ﻿/// <summary>
 /// [역할] 일시정지 · 클리어 · 메인 메뉴 · 로딩 화면 규칙 테스트: ScreenLookRule (글 · 칸 자리 · 겹침 · 화면 안 · 차례 · 클리어 위 작은 줄 · 정렬).
 /// [근거] game-pipeline 결정 L3-2 (새 배치 B) · L3-3 (클리어 글) · L3-4 (자리 숫자 = 시안 B) · L3-10 (일시정지 정렬 A — 테스트 후 추가) ·
-///        L4-3 (메인 메뉴 · 로딩 시안 B — 글만 · 가운데 한 축) · L4-4 (메인 버튼 글) · L4-5 (메인 · 로딩 자리 숫자)
+///        L4-3 (메인 메뉴 · 로딩 시안 B — 글만 · 가운데 한 축) · L4-4 (메인 버튼 글) · L4-5 (메인 · 로딩 자리 숫자) ·
+///        L5-4 (설정 글) · L5-5 (로비 판 아래 키 표시) · L5-6 (로비 팝업 표시) · L5-7 (강화 확률 칸)
 /// </summary>
 public static class ScreenLookRuleTests
 {
@@ -253,6 +254,125 @@ public static class ScreenLookRuleTests
             T.Equal("시작하기,설정,나가기", string.Join(",", ScreenLookRule.MenuLabels), "버튼 글 (GameStart · Setting · Quit 차례)");
             foreach (string s in ScreenLookRule.MenuLabels)
                 T.True(ScreenLookRule.RequiredText.Contains(s), $"글꼴 확인 글에 \"{s}\"");
+        });
+        T.Add("S12 설정 글(L5-4): 제목 · 탭 셋 · 키 줄 12 (서로 다름 · Q W E 번호) · 그래픽 값 개수 그대로 · 영어 없음 · 글꼴 확인 글에 들어 있음", () =>
+        {
+            T.Equal("설정", ScreenLookRule.SettingTitle, "제목");
+            T.Equal("그래픽,조작 키,사운드", string.Join(",", ScreenLookRule.SettingTabLabels), "탭 (GamePlay · Key Bindings · Audio 차례)");
+            T.Equal(12, ScreenLookRule.KeyRowLabels.Length, "키 줄 12 (ESC · Q · W · E · R · V · F1 · 왼쪽 · 오른쪽 클릭 · Space · Save · Reset)");
+            T.Equal(12, System.Linq.Enumerable.Count(System.Linq.Enumerable.Distinct(ScreenLookRule.KeyRowLabels)), "키 줄 글이 서로 다름 (옛 \"스킬 키\" 다섯 · \"무기 스킬\" 셋처럼 겹치지 않음)");
+            T.Equal("무기 스킬 1,무기 스킬 2,무기 스킬 3", string.Join(",", ScreenLookRule.KeyRowLabels, 1, 3), "Q · W · E 줄");
+            T.Equal("특수 기술,궁극기", string.Join(",", ScreenLookRule.KeyRowLabels, 4, 2), "R · V 줄");
+            T.Equal(3, ScreenLookRule.DisplayModeLabels.Length, "디스플레이 값 3 (저장 번호 0 · 1 · 2 그대로)");
+            T.Equal(2, ScreenLookRule.MotionBlurLabels.Length, "모션블러 값 2 (저장 번호 0 · 1 그대로)");
+            T.Equal("전체 화면,켜기", ScreenLookRule.DisplayModeLabels[0] + "," + ScreenLookRule.MotionBlurLabels[0], "번호 0 = 옛 Full Screen · ON");
+            var all = new System.Collections.Generic.List<string> { ScreenLookRule.SettingTitle, ScreenLookRule.HintConfirm, ScreenLookRule.HintBack, ScreenLookRule.HintClose };
+            all.AddRange(ScreenLookRule.SettingTabLabels);
+            all.AddRange(ScreenLookRule.KeyRowLabels);
+            all.AddRange(ScreenLookRule.DisplayModeLabels);
+            all.AddRange(ScreenLookRule.MotionBlurLabels);
+            foreach (string s in all)
+                T.False(System.Text.RegularExpressions.Regex.IsMatch(s, "[A-Za-z]"), $"\"{s}\" 에 영어 없음");
+            foreach (string s in new[] { ScreenLookRule.SettingTitle, ScreenLookRule.HintConfirm, ScreenLookRule.HintBack, ScreenLookRule.HintClose })
+                T.True(ScreenLookRule.RequiredBoldText.Contains(s), $"굵은 글꼴 확인 글에 \"{s}\"");
+            foreach (string s in ScreenLookRule.SettingTabLabels)
+                T.True(ScreenLookRule.RequiredBoldText.Contains(s), $"굵은 글꼴 확인 글에 탭 \"{s}\"");
+            T.True(ScreenLookRule.RequiredBoldText.StartsWith(ScreenLookRule.RequiredText), "메뉴 5 굵은 확인 글 = 메뉴 3 · 4 확인 글 + L5 글");
+            T.False(ScreenLookRule.RequiredText.Contains(ScreenLookRule.HintBack), "메뉴 3 · 4 확인 글 (RequiredText) 은 옛 것 그대로 — L5 글 (뒤로가기의 \"뒤\") 이 없음");
+            foreach (string s in ScreenLookRule.KeyRowLabels)
+            {
+                T.True(ScreenLookRule.RequiredBoldText.Contains(s), $"굵은 글꼴 확인 글에 키 이름 \"{s}\" (설명 칸 제목)");
+                T.True(ScreenLookRule.RequiredRegularText.Contains(s), $"보통 글꼴 확인 글에 키 줄 \"{s}\"");
+            }
+            foreach (string s in System.Linq.Enumerable.Concat(ScreenLookRule.DisplayModeLabels, ScreenLookRule.MotionBlurLabels))
+                T.True(ScreenLookRule.RequiredRegularText.Contains(s), $"보통 글꼴 확인 글에 값 \"{s}\"");
+        });
+        T.Add("S13 로비 판 아래 줄(L5-5): 오른쪽 끝 [Esc] 뒤로가기 → 74 → [Enter] 확인 · 그림 → 16 → 글 · 그림 비율 · 줄 안 · 판 안 · 16:9 · 16:10 화면 안", () =>
+        {
+            T.Near(92f, ScreenLookRule.HintTextWidth(ScreenLookRule.HintConfirm), 0.001f, "확인 글 너비 92 (HeirofLightBold.ttf 46 으로 잼)");
+            T.Near(184f, ScreenLookRule.HintTextWidth(ScreenLookRule.HintBack), 0.001f, "뒤로가기 글 너비 184");
+            T.Near(92f, ScreenLookRule.HintTextWidth(ScreenLookRule.HintClose), 0.001f, "닫기 글 너비 92");
+            T.True(System.Math.Abs(ScreenLookRule.HintEnterIconWidth / ScreenLookRule.HintIconHeight / (299f / 126f) - 1f) < 0.01f, "Enter 그림 비율 (Enter_1.png 299 x 126 — 상대 1% 안)");
+            T.True(System.Math.Abs(ScreenLookRule.HintEscIconWidth / ScreenLookRule.HintIconHeight / (129f / 126f) - 1f) < 0.01f, "Esc 그림 비율 (Esc.png 129 x 126 — 상대 1% 안)");
+            var panel = new HudLayoutRule.Rect(0f, 0f, 3840f, 2160f);   // 판 단위 (판 3840 x 2160 · 배율 0.5 — 화면 1920 x 1080)
+            var bar = P(ScreenLookRule.HintBar, panel);
+            var back = P(ScreenLookRule.HintBackBox, bar);
+            var confirm = P(ScreenLookRule.HintConfirmBox, bar);
+            T.True(HudLayoutRule.Inside(bar, panel), "줄이 판 안");
+            T.Near(bar.XMax, back.XMax, 0.001f, "뒤로가기 표시 오른쪽 끝 = 줄 오른쪽 끝");
+            T.Near(74f, back.XMin - confirm.XMax, 0.001f, "확인 표시 → 뒤로가기 표시 74");
+            T.True(HudLayoutRule.Inside(back, bar) && HudLayoutRule.Inside(confirm, bar), "두 표시가 줄 안");
+            foreach (var (hint, icon, label) in new[] { (back, ScreenLookRule.HintEscIconWidth, ScreenLookRule.HintBack), (confirm, ScreenLookRule.HintEnterIconWidth, ScreenLookRule.HintConfirm) })
+            {
+                var i = P(ScreenLookRule.HintIcon(icon), hint);
+                var t = P(ScreenLookRule.HintText(icon, label), hint);
+                T.Near(hint.XMin, i.XMin, 0.001f, $"{label} 그림 왼쪽 끝 = 표시 왼쪽 끝");
+                T.Near(16f, t.XMin - i.XMax, 0.001f, $"{label} 그림 → 글 16");
+                T.Near(hint.XMax, t.XMax, 0.001f, $"{label} 글 오른쪽 끝 = 표시 오른쪽 끝");
+                T.True(HudLayoutRule.Inside(i, hint) && HudLayoutRule.Inside(t, hint), $"{label} 그림 · 글이 표시 안");
+                T.Near((hint.YMin + hint.YMax) / 2f, (i.YMin + i.YMax) / 2f, 0.001f, $"{label} 그림 세로 가운데 = 글 세로 가운데 (한 줄)");
+                T.Near((i.YMin + i.YMax) / 2f, (t.YMin + t.YMax) / 2f, 0.001f, $"{label} 그림 · 글 세로 가운데 같음");
+            }
+            foreach (float h in new[] { 1080f, 1200f })   // 가로 맞춤 캔버스 — 판은 가운데 1920 x 1080 (21:9 는 판 위 탭 · 아래 줄이 화면 밖 — 판 배치 그대로 둔 미룬 항목 L5-10)
+            {
+                var canvas = HudLayoutRule.Canvas(h);
+                float y0 = h / 2f - 540f;   // 판 아래 끝 (화면 단위 — 판 왼쪽 끝은 화면 왼쪽 끝 0)
+                var onScreen = new HudLayoutRule.Rect(bar.XMin * 0.5f, y0 + bar.YMin * 0.5f, bar.XMax * 0.5f, y0 + bar.YMax * 0.5f);
+                T.True(HudLayoutRule.Inside(onScreen, canvas), $"세로 {h} 줄이 화면 안");
+            }
+            // 대조 — 옛 씬 표시: Enter 그림 (299 x 126 · 배율 0.587) 이 칸 왼쪽 -53.5 에서 시작해 표시 칸 밖으로 나감 (그래서 그림 칸 = 표시 왼쪽 끝 0)
+            var oldConfirm = P(new HudLayoutRule.Box("OldConfirm", 0f, 0.5f, 0f, 0.5f, 459f, 0f, 329.3f, 130f), bar);
+            var oldIcon = P(new HudLayoutRule.Box("OldIcon", 0f, 0.5f, 0f, 0.5f, -53.5f, 0f, 299f * 0.58722097f, 126f * 0.58722097f), oldConfirm);
+            T.False(HudLayoutRule.Inside(oldIcon, oldConfirm), "옛 Enter 그림은 표시 칸 밖");
+        });
+        T.Add("S14 로비 팝업 표시(L5-6): [Esc] 닫기 하나 · 팝업 가운데 축 · 확인 · 아니오 버튼 아래 · 팝업 판 안", () =>
+        {
+            var main = new HudLayoutRule.Rect(-982.5f, -624.5f, 982.5f, 624.5f);   // 팝업 Main 1965 x 1249 (가운데 0)
+            float bgBottom = 624.5f - 1249f * 0.878769f;                               // Image_PopUp_Bg (위 기준 · 세로 배율 0.879) 아래 끝 −473.1
+            // 버튼 아래 끝 — 팝업 넷 (가공 · AI 해금 · 속성 부여 · 탑) 은 Bottom · Bottom (1) (가운데 −230 · 높이 106), 강화 결과는 Bottom 하나 (씬 덮어쓰기 가운데 −269.9).
+            // 판 · Main · 배경 · Border 는 다섯 모두 같음 (메인이 LobbyCanvas · LobbyScene 에서 확인)
+            float[] buttonsBottoms = { -230f - 53f, -269.9f - 53f };
+            var raw = P(ScreenLookRule.PopupHintBar, main);
+            float cx = (raw.XMin + raw.XMax) / 2f, cy = (raw.YMin + raw.YMax) / 2f, s = ScreenLookRule.PopupHintScale;
+            var bar = new HudLayoutRule.Rect(cx + (raw.XMin - cx) * s, cy + (raw.YMin - cy) * s, cx + (raw.XMax - cx) * s, cy + (raw.YMax - cy) * s);   // 가운데 피벗 배율
+            T.Near(0.62f, ScreenLookRule.PopupHintScale, 0.0001f, "표시 칸 배율 0.62");
+            T.Near(-463.2f, raw.YMin, 0.001f, "배율 전 아래 끝 −463.2");
+            T.Near(-333.2f, raw.YMax, 0.001f, "배율 전 위 끝 −333.2");
+            T.Near(80.6f, bar.YMax - bar.YMin, 0.001f, "배율 뒤 높이 80.6 (130 x 0.62 — 표시가 사라지지 않음)");
+            T.Near(0f, cx, 0.001f, "표시가 팝업 가로 가운데 (확인 · 아니오 묶음 · 돌아가기 버튼과 같은 축)");
+            foreach (float b in buttonsBottoms)
+                T.True(bar.YMax < b, $"표시가 버튼 (아래 끝 {b}) 아래");
+            T.True(bar.YMax < -624.5f + 269f, "표시가 버튼 아래 줄 (Border — Main 아래에서 269) 아래");
+            T.True(bar.YMin > bgBottom, "표시가 팝업 판 안 (아래 끝 위)");
+            var close = P(ScreenLookRule.PopupHintClose, raw);
+            T.Near(raw.XMin, close.XMin, 0.001f, "닫기 표시가 칸을 가득 (왼쪽)");
+            T.Near(raw.XMax, close.XMax, 0.001f, "닫기 표시가 칸을 가득 (오른쪽)");
+            T.Near(raw.YMin, close.YMin, 0.001f, "닫기 표시가 칸을 가득 (아래 — 배율 전 −463.2)");
+            T.Near(raw.YMax, close.YMax, 0.001f, "닫기 표시가 칸을 가득 (위 — 배율 전 −333.2)");
+            T.Near(210f, raw.XMax - raw.XMin, 0.001f, "칸 너비 210 (Esc 그림 102 + 16 + 닫기 글 92 — 숫자 그대로)");
+            T.Near(ScreenLookRule.HintWidth(ScreenLookRule.HintEscIconWidth, ScreenLookRule.HintClose), raw.XMax - raw.XMin, 0.001f, "칸 너비 = Esc 그림 + 16 + 닫기 글");
+        });
+        T.Add("S15 강화 확률 칸(L5-7): 화살표 축 가운데 · 가장 긴 글보다 넓음 · 양쪽 무기 틀 · 화살표와 겹치지 않음 · Side 안", () =>
+        {
+            var side = new HudLayoutRule.Rect(-1763.5f, -846.55f, 1763.5f, 846.55f);    // Side 3527 x 1693.1 (가운데 0)
+            var box = P(ScreenLookRule.EnhanceChance, side);
+            var current = new HudLayoutRule.Rect(-1320.5f, 320.19f - 327.75f, -665f, 320.19f + 327.75f);   // Current Weapon (왼쪽 443 · 230 x 2.85)
+            var next = new HudLayoutRule.Rect(695.5f, 320.19f - 327.75f, 1351f, 320.19f + 327.75f);        // Next Level Weapon (왼쪽 2459)
+            var arrow = new HudLayoutRule.Rect(-183f, 315f - 173f, 183f, 315f + 173f);                     // Arrow Image (가운데 0, 315 · 366 x 346)
+            T.Near(0f, (box.XMin + box.XMax) / 2f, 0.001f, "칸 가로 가운데 = 화살표 축 0");
+            T.True(box.XMax - box.XMin >= 947f, "칸 너비가 가장 긴 실행 중 글 (\"강화 확률 : 100% (기운: 100%)\" — ttf 67 로 947) 이상");
+            T.False(HudLayoutRule.Overlaps(box, current), "왼쪽 무기 틀과 겹치지 않음");
+            T.False(HudLayoutRule.Overlaps(box, next), "오른쪽 무기 틀과 겹치지 않음");
+            T.False(HudLayoutRule.Overlaps(box, arrow), "화살표와 겹치지 않음");
+            T.True(box.YMin > arrow.YMax, "칸이 화살표 위");
+            T.True(HudLayoutRule.Inside(box, side), "Side 안");
+            // 대조 — 옛 칸 (200 x 50 · 가운데에서 왼쪽 184) 은 글 오른쪽 여백 −381.9973 으로 글 영역이 x −284 ~ 297.9973 (너비 581.9973 · 가운데 약 7) —
+            //        가장 짧은 글 ("최대 레벨 도달" 430) 은 들어가지만 가장 긴 글 (947) 은 넘쳐 줄이 접힘
+            var old = P(new HudLayoutRule.Box("OldChance", 0.5f, 1f, 0.5f, 1f, -184f, -161f, 200f, 50f), side);
+            float oldTextMax = old.XMax + 381.9973f;
+            T.Near(581.9973f, oldTextMax - old.XMin, 0.001f, "옛 글 영역 너비 (칸 200 + 오른쪽 여백 381.9973)");
+            T.True(430f <= oldTextMax - old.XMin && oldTextMax - old.XMin < 947f, "옛 글 영역은 가장 짧은 글은 들고 가장 긴 글은 넘침");
+            T.Near(6.99865f, (old.XMin + oldTextMax) / 2f, 0.001f, "옛 글 영역 가운데 약 7 (화살표 축에서 7 벗어남)");
         });
     }
 }

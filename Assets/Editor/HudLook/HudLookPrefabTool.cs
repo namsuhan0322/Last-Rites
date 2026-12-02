@@ -14,6 +14,7 @@ using UnityEngine.UI;
 ///        메뉴 "SuHan/HudLook/2 보스 러시 타이머": BossRushScene 의 타이머 상자를 오른쪽 위로 옮기고 시계 그림을 더한다.
 ///        메뉴 "SuHan/HudLook/3 일시정지 · 클리어 새 모양" 은 같은 클래스의 다른 파일 (HudLookScreenTool.cs — 도움 함수를 함께 씀, L3).
 ///        메뉴 "SuHan/HudLook/4 메인 메뉴 · 로딩 새 모양" 도 같은 클래스의 다른 파일 (HudLookMenuTool.cs — 씬 둘을 직접 열어 고침, L4).
+///        메뉴 "SuHan/HudLook/5 설정 · 로비 글 · 키 표시" 도 같은 클래스의 다른 파일 (HudLookLobbyTool.cs — 설정 프리팹 · 로비 씬, L5).
 /// [이유] 씬 다섯 곳의 UICooldown · PlayerHUD · BossHealthUI 가 프리팹 안 오브젝트를 직접 가리키므로, 오브젝트를 새로 만들면 연결이 끊긴다 —
 ///        이름으로 찾아 값만 고친다. 다시 눌러도 같은 결과(새 칸은 없을 때만 만듦). 되돌리기는 git(PC 에서 변경 버리기).
 ///        에셋은 에디터 메뉴로만 고친다(작업 규칙 9장). 그림은 지금 UI 전체가 쓰는 GUI 묶음 그대로(새 그림 없음).
@@ -392,7 +393,9 @@ public static partial class HudLookPrefabTool
     ///   저장 호출 자체의 예외 → SaveUnknown ("저장 여부 미확인 — git status"). 닫기 예외 → CleanupFailed.
     ///   저장 성공 뒤 연결 표를 못 만들거나 id · 경로 · 형식이 바뀜 → VerifyFailed ("저장됨 — git 으로 되돌릴 것").
     ///   어느 경우든 다음 프리팹 처리와 마지막 보고는 계속한다. 같은 이름 SkillSlotBg 다섯은 아이콘 자식 이름으로 구별.
-    private static void EditPrefab(string path, System.Action<GameObject> edit)
+    /// layoutFit = 바꾼 자리를 뿌리의 HudLayoutFit 목록에 적어 실행 중에 다시 넣음 (기본 — 메뉴 1 · 3). 글만 바꾸는 프리팹 (메뉴 5 의 설정) 은 false —
+    /// 뿌리에 HudLayoutFit 을 더하지 않음 (game-pipeline 결정 L5-8)
+    private static void EditPrefab(string path, System.Action<GameObject> edit, bool layoutFit = true)
     {
         Dictionary<long, string> before;
         string why;
@@ -418,13 +421,16 @@ public static partial class HudLookPrefabTool
         bool saved = false;
         try
         {
-            _recorded = new List<HudLayoutFit.Entry>();
+            _recorded = layoutFit ? new List<HudLayoutFit.Entry>() : null;
             edit(root);
-            stage = "배치 목록";
-            var fit = root.GetComponent<HudLayoutFit>();
-            if (fit == null) fit = root.AddComponent<HudLayoutFit>();
-            fit.entries = new List<HudLayoutFit.Entry>(_recorded);
-            fit.Apply();
+            if (layoutFit)
+            {
+                stage = "배치 목록";
+                var fit = root.GetComponent<HudLayoutFit>();
+                if (fit == null) fit = root.AddComponent<HudLayoutFit>();
+                fit.entries = new List<HudLayoutFit.Entry>(_recorded);
+                fit.Apply();
+            }
             if (Missing.Count > missingBefore)
             {
                 SaveFailed.Add(path + " (못 찾은 칸이 있어 저장하지 않음)");
@@ -589,13 +595,16 @@ public static partial class HudLookPrefabTool
     }
 
     /// 글꼴을 메뉴 시작 때 한 번 불러온다. 못 불러오면 아무것도 고치지 않고 멈춘다 (다른 글꼴로 저장되지 않게)
-    private static bool LoadFont()
+    private static bool LoadFont() => LoadFontAt(FontBold, out _font);
+
+    /// 글꼴 에셋 하나를 불러온다 (굵게 · 보통 — 메뉴 5 는 보통 글꼴에도 글자를 더함). 못 불러오면 오류 줄을 남기고 false
+    private static bool LoadFontAt(string path, out TMP_FontAsset font)
     {
         string why = "없음";
-        try { _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontBold); }
-        catch (System.Exception e) { _font = null; why = "예외 — " + e.Message; }
-        if (_font != null) return true;
-        Debug.LogError($"[HudLook] 글꼴을 못 불러옴: {FontBold} ({why}) — 아무것도 고치지 않고 멈춤");
+        try { font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path); }
+        catch (System.Exception e) { font = null; why = "예외 — " + e.Message; }
+        if (font != null) return true;
+        Debug.LogError($"[HudLook] 글꼴을 못 불러옴: {path} ({why}) — 아무것도 고치지 않고 멈춤");
         return false;
     }
 

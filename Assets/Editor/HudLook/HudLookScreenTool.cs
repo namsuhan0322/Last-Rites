@@ -56,27 +56,32 @@ public static partial class HudLookPrefabTool
         Report("3 일시정지 · 클리어");
     }
 
-    /// 글꼴에 없는 글자를 더하고 저장한다. 글자표를 못 읽거나 하나라도 못 더하면 false (아무 프리팹도 고치지 않음)
-    private static bool EnsureGlyphs()
+    /// 굵은 글꼴에 없는 글자를 더하고 저장한다. 글자표를 못 읽거나 하나라도 못 더하면 false (아무 프리팹도 고치지 않음)
+    private static bool EnsureGlyphs() => EnsureGlyphsIn(_font, FontBold, ScreenLookRule.RequiredText);
+
+    /// 글꼴 하나에 글 text 의 없는 글자를 더하고 저장한다 (메뉴 3 · 4 = 굵게 · 메뉴 5 = 굵게 + 보통). 글자표를 못 읽거나 하나라도 못 더하면 false.
+    /// saved 를 주면 글자를 더해 저장한 글꼴 경로를 적는다 (메뉴 5 — 다음 글꼴이 실패할 때 이미 바뀐 파일을 보고에 적으려고)
+    private static bool EnsureGlyphsIn(TMP_FontAsset font, string path, string text, List<string> saved = null)
     {
         // 글자 조회표를 먼저 만듦 — 6000.6 TMP_FontAsset.characterLookupTable 도 비어 있으면 이것을 부르지만 (HasCharacters 앞) 드러내 둠
-        _font.ReadFontAssetDefinition();
-        bool all = _font.HasCharacters(ScreenLookRule.RequiredText, out List<char> missing);
+        font.ReadFontAssetDefinition();
+        bool all = font.HasCharacters(text, out List<char> missing);
         if (missing == null)
         {
-            Missing.Add(FontBold + " (글자표를 못 읽음)");
+            Missing.Add(path + " (글자표를 못 읽음)");
             return false;
         }
         if (all || missing.Count == 0) return true;
         string add = new string(missing.Distinct().ToArray());
-        if (!_font.TryAddCharacters(add, out string still) || !string.IsNullOrEmpty(still))
+        if (!font.TryAddCharacters(add, out string still) || !string.IsNullOrEmpty(still))
         {
-            Missing.Add($"{FontBold} (글자를 못 더함: {still})");
+            Missing.Add($"{path} (글자를 못 더함: {still})");
             return false;
         }
-        EditorUtility.SetDirty(_font);
-        AssetDatabase.SaveAssetIfDirty(_font);
-        Debug.Log($"[HudLook] 글꼴에 글자를 더함: {add} ({FontBold} — PC 커밋에 함께)");
+        EditorUtility.SetDirty(font);
+        AssetDatabase.SaveAssetIfDirty(font);
+        saved?.Add(path);
+        Debug.Log($"[HudLook] 글꼴에 글자를 더함: {add} ({path} — PC 커밋에 함께)");
         return true;
     }
 

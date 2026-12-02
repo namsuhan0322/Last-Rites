@@ -13,6 +13,7 @@ using UnityEngine.UI;
 ///        바꾼 자리는 뿌리의 HudLayoutFit 목록에도 적어 — 씬이 덮어쓴 자리(뿌리 · Thema2 보스바 자식)를 실행 중에 이긴다.
 ///        메뉴 "SuHan/HudLook/2 보스 러시 타이머": BossRushScene 의 타이머 상자를 오른쪽 위로 옮기고 시계 그림을 더한다.
 ///        메뉴 "SuHan/HudLook/3 일시정지 · 클리어 새 모양" 은 같은 클래스의 다른 파일 (HudLookScreenTool.cs — 도움 함수를 함께 씀, L3).
+///        메뉴 "SuHan/HudLook/4 메인 메뉴 · 로딩 새 모양" 도 같은 클래스의 다른 파일 (HudLookMenuTool.cs — 씬 둘을 직접 열어 고침, L4).
 /// [이유] 씬 다섯 곳의 UICooldown · PlayerHUD · BossHealthUI 가 프리팹 안 오브젝트를 직접 가리키므로, 오브젝트를 새로 만들면 연결이 끊긴다 —
 ///        이름으로 찾아 값만 고친다. 다시 눌러도 같은 결과(새 칸은 없을 때만 만듦). 되돌리기는 git(PC 에서 변경 버리기).
 ///        에셋은 에디터 메뉴로만 고친다(작업 규칙 9장). 그림은 지금 UI 전체가 쓰는 GUI 묶음 그대로(새 그림 없음).
@@ -577,7 +578,7 @@ public static partial class HudLookPrefabTool
     private static void Report(string what)
     {
         string miss = Missing.Count == 0 ? "없음" : string.Join(", ", Missing);
-        string failed = SaveFailed.Count == 0 ? "" : $" · 저장 안 함 {string.Join(", ", SaveFailed)} (그 프리팹은 바뀌지 않음)";
+        string failed = SaveFailed.Count == 0 ? "" : $" · 저장 안 함 {string.Join(", ", SaveFailed)} (그 파일은 바뀌지 않음 — 프리팹 · 씬)";
         string unknown = SaveUnknown.Count == 0 ? "" : $" · 저장 여부 미확인 {string.Join(", ", SaveUnknown)}";
         string verify = VerifyFailed.Count == 0 ? "" : $" · 저장 뒤 연결 확인 실패 {string.Join(", ", VerifyFailed)}";
         string cleanup = CleanupFailed.Count == 0 ? "" : $" · 닫기 실패 {string.Join(", ", CleanupFailed)}";

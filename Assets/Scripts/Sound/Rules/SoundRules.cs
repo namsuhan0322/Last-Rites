@@ -15,9 +15,10 @@ public enum SoundSpace { TwoD = 0, ThreeD = 1 }
 
 /// <summary>
 /// [역할] 소리 공통 틀의 판정 규칙(엔진 없음): 볼륨 칸(0~10) → dB, 언제 게임 소리를 멈추는지, 그룹별 일시정지 무시,
-///        빈 BGM 이름, 같은 소리 동시 재생 수 · 최소 간격, 음높이 흔들림, 표 글자(그룹 · 2D/3D) 읽기.
+///        빈 BGM 이름, 같은 소리 동시 재생 수 · 최소 간격, 음높이 흔들림, 표 글자(그룹 · 2D/3D) 읽기,
+///        새 소리 파일 이름(GenClip — L6 ElevenLabs 로 새로 만든 소리).
 /// [이유] 재생기(SoundPlayer)는 엔진에 묶여 있어 엔진 밖에서 테스트할 수 없다. 판단만 여기 모아 dotnet 테스트로 확인한다(전역 8장).
-/// [근거] 사운드 전면 개편 명세 S11 · S13 · 3.1 · 3.3
+/// [근거] 사운드 전면 개편 명세 S11 · S13 · 3.1 · 3.3 · game-pipeline L6-12 (새 소리 이름)
 /// </summary>
 public static class SoundRules
 {
@@ -91,6 +92,16 @@ public static class SoundRules
     /// 그룹별 이름표 번호대(UI 100 · 적 200 · 플레이어 300 · BGM 400, 각 100칸)
     public static int GroupBase(SoundGroup group) => 100 + 100 * (int)group;
     public static bool NumberInGroup(int number, SoundGroup group) => number >= GroupBase(group) && number < GroupBase(group) + 100;
+
+    /// 새 소리 폴더(Assets/Sound 아래) — L6 에 ElevenLabs 로 새로 만든 소리는 줄마다 파일 하나 "Gen/<번호>_<id>.mp3"
+    public const string GenFolder = "Gen/";
+
+    /// 줄의 새 소리 파일 이름(표 clips 칸 꼴 — Assets/Sound 기준). 예: 212 · Tornado → "Gen/212_Tornado.mp3"
+    public static string GenClip(int number, string id) => GenFolder + number + "_" + id + ".mp3";
+
+    /// 표 클립이 새 소리 이름 규칙에 맞는지: Gen/ 밖(옛 파일)은 이 규칙 밖이라 참, Gen/ 안이면 그 줄의 GenClip 과 같아야 참
+    public static bool IsGenClipOk(string clip, int number, string id)
+        => clip == null || !clip.StartsWith(GenFolder, StringComparison.Ordinal) || clip == GenClip(number, id);
 }
 
 /// <summary>

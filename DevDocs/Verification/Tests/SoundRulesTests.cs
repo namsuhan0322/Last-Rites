@@ -139,6 +139,25 @@ public static class SoundRulesTests
             }
             T.Equal(0, ix.Problems.Count, "옛 이름 문제: " + string.Join(" / ", ix.Problems));
         });
+        T.Add("소리 이름 규칙(L6): 새 소리는 Gen/<번호>_<id>.mp3 · Gen/ 밖 옛 파일은 규칙 밖", () =>
+        {
+            T.Equal("Gen/212_Tornado.mp3", SoundRules.GenClip(212, "Tornado"), "회오리");
+            T.Equal("Gen/400_MainBGM.mp3", SoundRules.GenClip(400, "MainBGM"), "메인 곡");
+            T.True(SoundRules.IsGenClipOk("Gen/212_Tornado.mp3", 212, "Tornado"), "맞는 이름");
+            T.False(SoundRules.IsGenClipOk("Gen/205_WolfTornado.mp3", 212, "Tornado"), "다른 줄 이름");
+            T.False(SoundRules.IsGenClipOk("Gen/212_Tornado.wav", 212, "Tornado"), "확장자 다름");
+            T.True(SoundRules.IsGenClipOk("BossSFX/Thema1/회오리.wav", 212, "Tornado"), "옛 파일은 규칙 밖");
+        });
+        T.Add("소리 표(L6): Gen/ 클립은 모두 그 줄 이름 · 서로 겹치지 않음", () =>
+        {
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var r in LoadTable())
+                foreach (var c in r.Clips)
+                {
+                    T.True(SoundRules.IsGenClipOk(c, r.Number, r.Id), $"{r.Id} 새 소리 이름 틀림: {c} (규칙 {SoundRules.GenClip(r.Number, r.Id)})");
+                    if (c.StartsWith(SoundRules.GenFolder, StringComparison.Ordinal)) T.True(seen.Add(c), $"새 소리 겹침: {c}");
+                }
+        });
         T.Add("소리 표: 지금 들리는 값 그대로 — WolfSlam 0.4(씬 실제), 빠졌던 17개 있음(0.4), 3D 는 5~30", () =>
         {
             var rows = LoadTable().ToDictionary(r => r.Id);

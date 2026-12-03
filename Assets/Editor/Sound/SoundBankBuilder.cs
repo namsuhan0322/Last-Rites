@@ -11,7 +11,9 @@ using UnityEngine.Audio;
 ///        실제 소리 표 Assets/Resources/Sound/SoundBank.asset 를 만든다(이미 있으면 내용을 새로 채움 — 자산 guid 는 그대로).
 ///        믹서 그룹 UI · Enemy · Player 가 아직 없으면 SFX 로 대신 넣고 알린다(메뉴 1 을 먼저 누르면 됨).
 /// [이유] 숫자 원본을 json 한곳에 두고 메뉴 한 번으로 다시 만든다(전역 9장). 저장은 이 자산만(SaveAssetIfDirty).
-/// [근거] 사운드 전면 개편 명세 S11 · S12 · 3.2
+///        L6 부터 소리 표 원본은 이 json 이다 — 새 소리(Gen/) 경로 · 값은 json 을 고친다.
+///        DevDocs/Tools/sound/make_sound_table.py 로 json 을 다시 만들면 새 소리 경로가 옛 파일로 돌아가니 돌리지 말 것.
+/// [근거] 사운드 전면 개편 명세 S11 · S12 · 3.2 · game-pipeline L6-3 · L6-12
 /// </summary>
 public static class SoundBankBuilder
 {

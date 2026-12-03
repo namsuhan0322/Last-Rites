@@ -158,6 +158,12 @@ public static class SoundRulesTests
                     if (c.StartsWith(SoundRules.GenFolder, StringComparison.Ordinal)) T.True(seen.Add(c), $"새 소리 겹침: {c}");
                 }
         });
+        T.Add("소리 표(L6): 새 소리(Gen/) 아닌 줄은 탑 적 232 ~ 247 뿐", () =>
+        {
+            // [이유] 탑 적 16줄은 탑을 막아 둬서 이번에 새 소리를 받지 않음 (game-pipeline 결정 L6-17). 탑을 열 때 이 예외를 지운다.
+            var old = LoadTable().Where(r => (r.Number < 232 || r.Number > 247) && r.Clips.Any(c => !c.StartsWith(SoundRules.GenFolder, StringComparison.Ordinal))).Select(r => r.Id).ToList();
+            T.Equal(0, old.Count, "옛 클립 줄: " + string.Join(", ", old));
+        });
         T.Add("소리 표: 지금 들리는 값 그대로 — WolfSlam 0.4(씬 실제), 빠졌던 17개 있음(0.4), 3D 는 5~30", () =>
         {
             var rows = LoadTable().ToDictionary(r => r.Id);

@@ -21,8 +21,9 @@ public class GraphicsSettingsManager : MonoBehaviour
     private List<string> resolutionOptionStrings = new List<string>();
 
     private readonly List<string> frameRateOptions = new List<string> { "60", "120", "144", "제한 없음" };
-    private readonly List<string> displayModeOptions = new List<string> { "Full Screen", "Borderless", "Windowed" };
-    private readonly List<string> motionBlurOptions = new List<string> { "ON", "OFF" };
+    // 값 글은 한글 (ScreenLookRule — 전체 화면 · 테두리 없음 · 창 모드 / 켜기 · 끄기). 저장은 번호라 차례 · 개수는 옛 것 그대로 (game-pipeline 결정 L5-4)
+    private readonly List<string> displayModeOptions = new List<string>(ScreenLookRule.DisplayModeLabels);
+    private readonly List<string> motionBlurOptions = new List<string>(ScreenLookRule.MotionBlurLabels);
 
     // 해상도 타겟 데이터
     private (int w, int h)[] resTargets = { (3840, 2160), (2560, 1440), (1920, 1080), (1280, 720) };
